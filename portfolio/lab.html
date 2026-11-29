@@ -26,6 +26,8 @@
     background:#ffffff;
     color:var(--ink);
     font-family:var(--font-main);
+    word-break:keep-all;
+    overflow-wrap:break-word;
   }
 
   .topbar{
@@ -194,6 +196,7 @@
     text-transform:uppercase;
     color:rgba(255,255,255,.75);
     transition:opacity .2s ease;
+    text-shadow:0 1px 3px rgba(0,0,0,.55);
   }
 
   /* ── 항상 보이는 제목 바(하단 고정) ── */
@@ -212,6 +215,20 @@
     line-height:1.4;
     color:#ffffff;
     margin:0;
+    word-break:keep-all;
+  }
+
+  /* ── 항상 보이는 한 줄 설명(모바일 포함) ── */
+  .lab-card-summary{
+    font-size:.72rem;
+    line-height:1.5;
+    color:rgba(255,255,255,.82);
+    margin:6px 0 0;
+    word-break:keep-all;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
   }
 
   /* ── 호버 시에만 올라오는 설명 오버레이 ── */
@@ -264,6 +281,7 @@
     line-height:1.4;
     color:#ffffff;
     margin:0 0 8px;
+    word-break:keep-all;
   }
 
   .lab-card-desc{
@@ -271,6 +289,7 @@
     line-height:1.55;
     color:rgba(255,255,255,.82);
     margin:0 0 10px;
+    word-break:keep-all;
   }
 
   .lab-card-tags{
@@ -361,6 +380,7 @@
     .lab-card-titlebar{ padding:8px 6px; }
     .lab-card-num{ font-size:.6rem; padding:1px 5px; top:6px; left:6px; }
     .lab-card-domain-tag{ display:none; }
+    .lab-card-summary{ display:none; }
     /* 모바일은 호버가 없으므로 오버레이 숨기고 제목만 */
     .lab-card-overlay{ display:none; }
   }
@@ -388,15 +408,16 @@
         <span class="lab-card-thumb">
           <img class="lab-card-thumb-img" src="./it-team-sim/thumbnail.jpg" alt="" loading="lazy">
           <span class="lab-card-num">01</span>
-          <span class="lab-card-domain-tag">Incident Operations</span>
+          <span class="lab-card-domain-tag">Operations Org</span>
         </span>
         <span class="lab-card-titlebar">
-          <span class="lab-card-title">IT 인시던트 대응 시뮬레이터</span>
+          <span class="lab-card-title">전산실 조직 운영 시뮬레이터</span>
+          <p class="lab-card-summary">전산실 12개 역할 조직도. 사건을 고르면 담당자가 움직이고 결과가 갈립니다.</p>
         </span>
         <span class="lab-card-overlay">
-          <span class="lab-card-overlay-domain">Incident Operations</span>
-          <span class="lab-card-overlay-title">IT 인시던트 대응 시뮬레이터</span>
-          <p class="lab-card-desc">12명 전산실 조직에서 장애 유형별 초동 대응자와 협업 경로, 권한을 넘는 상황의 에스컬레이션을 직접 판단합니다.</p>
+          <span class="lab-card-overlay-domain">Operations Org</span>
+          <span class="lab-card-overlay-title">전산실 조직 운영 시뮬레이터</span>
+          <p class="lab-card-desc">전산실 12개 역할 조직도. 사건을 고르면 담당자가 움직이고, 선택에 따라 결과가 갈립니다.</p>
           <span class="lab-card-tags">
             <span class="lab-tag">조직 설계</span>
             <span class="lab-tag">RACI</span>
@@ -404,7 +425,7 @@
             <span class="lab-tag">IAM/SOC</span>
           </span>
           <span class="lab-card-footer">
-            <span class="lab-card-type">직접 구현 · 프로토타입</span>
+            <span class="lab-card-type">가상 시나리오</span>
             <span class="lab-card-arrow">→</span>
           </span>
         </span>
@@ -418,6 +439,7 @@
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-title">엔터프라이즈 클라우드 기술 지도</span>
+          <p class="lab-card-summary">8개 영역 · 68개 서비스를 프로젝트 경험과 연결해 정리한 지도.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">Cloud Architecture</span>
@@ -443,6 +465,7 @@
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-title">Terraform · K8s 배포 파이프라인</span>
+          <p class="lab-card-summary">Git push부터 AKS 롤링 업데이트·복구까지 재생합니다.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">K8s · CI/CD · IaC</span>
@@ -468,6 +491,7 @@
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-title">AI 에이전트 오케스트레이션</span>
+          <p class="lab-card-summary">7개 병렬 채널 지식수집 과제의 구현과 재설계 회고.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">AI Agent Orchestration</span>
@@ -523,6 +547,7 @@
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-title">금융 인증·거래 신뢰성 시뮬레이터</span>
+          <p class="lab-card-summary">로그인부터 T+2 결제까지 앱 화면과 내부 원장이 같이 움직입니다.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">Financial Platform</span>

@@ -381,23 +381,23 @@
 
 
   .stack-intro{
-    font-size:.82rem;
-    line-height:1.6;
+    font-size:.76rem;
+    line-height:1.5;
     color:var(--ink-soft);
-    margin:0 0 16px;
+    margin:0 0 8px;
   }
 
   .stack-legend{
     display:flex;
-    gap:16px;
-    margin:0 0 18px;
+    gap:12px;
+    margin:0 0 14px;
   }
 
   .stack-legend-item{
     display:inline-flex;
     align-items:center;
     gap:7px;
-    font-size:.82rem;
+    font-size:.74rem;
     color:var(--ink-soft);
   }
 
@@ -412,44 +412,48 @@
   .stack-dot.lab{ background:#c9a227; }
 
   .stack-group{
-    margin:0 0 16px;
+    margin:0 0 12px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
   }
 
   .stack-group-title{
-    font-size:.72rem;
+    font-size:.73rem;
     font-weight:700;
-    color:var(--ink-faint);
+    color:var(--ink-soft);
     letter-spacing:.03em;
     margin:0 0 7px;
   }
 
   .stack-tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
+    font-size:.75rem;
+    line-height:1.85;
   }
 
   .stack-tag{
     position:relative;
-    font-size:.68rem;
-    font-weight:600;
-    padding:3px 8px;
-    border-radius:999px;
+    font-size:inherit;
+    font-weight:500;
+    padding:0;
+    border:0;
     cursor:default;
-    border:1.2px solid transparent;
-    line-height:1.4;
+    line-height:inherit;
   }
 
   .stack-tag.work{
-    background:var(--blue-soft, #eff4fd);
     color:var(--accent);
-    border-color:rgba(23,60,120,.18);
   }
 
   .stack-tag.lab{
-    background:#fbf6e8;
     color:#8a6d1c;
-    border-color:rgba(201,162,39,.3);
+    font-weight:600;
+  }
+
+  .stack-tag + .stack-tag::before{
+    content:"·";
+    color:var(--ink-faint);
+    margin:0 5px 0 2px;
+    font-weight:400;
   }
 
   .stack-tag::after{
@@ -517,6 +521,8 @@
   @media (max-width:560px){
     .topbar{ height:auto; padding:16px 20px; flex-wrap:wrap; gap:10px; }
     .timeline-item{ grid-template-columns:1fr; gap:6px; }
+    .stack-group{ margin-bottom:10px; }
+    .stack-tags{ font-size:.8rem; }
   }
 </style>
 </head>
