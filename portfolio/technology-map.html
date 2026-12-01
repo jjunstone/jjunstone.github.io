@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -19,35 +19,42 @@
   </script>
   <style>
     :root {
-      --sidebar-w: 280px;
+      --sidebar-w: 304px;
       --topbar-h: 64px;
       --bg: #f8fafc;
       --bg-panel: #ffffff;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --text-muted: #64748b;
-      --text-light: #94a3b8;
+      --text-muted: #475569;
+      --text-light: #64748b;
       --bg-sidebar: #ffffff;
       --accent: #173c78;
-      --accent-light: #eff1f6;
+      --accent-light: #eef3fb;
       --accent-dark: #112a56;
-      --gold: #d4af6a;
 
-      /* 8-category accent colors */
-      --c-identity:   #3b82f6;
+      /* 8-category restrained enterprise colors */
+      --c-identity:   #2563eb;
       --c-network:    #d97706;
-      --c-security:   #ef4444;
+      --c-security:   #dc2626;
       --c-hybrid:     #ea580c;
-      --c-devops:     #a855f7;
-      --c-data:       #8b5cf6;
-      --c-ops:        #0ea5e9;
-      --c-workplace:  #10b981;
+      --c-devops:     #7c3aed;
+      --c-data:       #4f46e5;
+      --c-ops:        #0284c7;
+      --c-workplace:  #059669;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: "Pretendard", "Inter", system-ui, sans-serif; color: var(--text); background: var(--bg); overflow: hidden; }
+    html, body {
+      height: 100%; font-family: "Pretendard", "Inter", system-ui, sans-serif;
+      color: var(--text); background: var(--bg); overflow: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ── Topbar — index.html/career.html과 같은 디자인 언어 ── */
+    /* ── Topbar — 사이트 공통 화이트 상단바 ── */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
       background: #ffffff;
@@ -55,19 +62,16 @@
       box-shadow: none;
       display: flex; align-items: center; justify-content: center; z-index: 100; padding: 0 32px;
     }
-.topbar-brand {
+    .topbar-brand {
       font-weight: 800; text-decoration: none; font-size: 16.8px; letter-spacing: .02em;
       position: absolute; left: 32px;
       color: #141414;
     }
-    .brand-info { line-height: 1.2; }
-
     .topbar-links { display: flex; align-items: center; justify-content: center; gap: 24px; flex: 0 0 auto; }
     .topbar-links a { position: relative; color: #141414; text-decoration: none; font-size: 15.2px; font-weight: 600; padding-bottom: 2px; }
     .topbar-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1.5px; background: #141414; transition: right .22s cubic-bezier(.4,0,.2,1); }
     .topbar-links a:hover::after { right: 0; }
     .topbar-links a:hover { color: #141414; }
-
 
     /* ── Sidebar ── */
     .sidebar {
@@ -76,9 +80,23 @@
       border-right: 1px solid var(--border); overflow-y: auto;
       display: flex; flex-direction: column; z-index: 50;
     }
+    .sidebar-mobile-head {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg);
+      font-size: 12px; font-weight: 700; color: var(--text);
+    }
+    .sidebar-mobile-close {
+      border: 1px solid var(--border); background: #fff; border-radius: 6px;
+      padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--text-muted);
+    }
+    .sidebar-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 55;
+      background: rgba(15,23,42,.42);
+    }
+    .sidebar-backdrop.show { display: block; }
 
     /* Sidebar detail panel (fully dynamic) */
-    .sidebar-detail { flex: 1; padding: 14px 16px 20px; overflow-y: auto; min-height: 0; }
+    .sidebar-detail { flex: 1; padding: 18px 18px 24px; overflow-y: auto; min-height: 0; }
 
     .sd-eyebrow {
       display: flex; align-items: center; gap: 6px;
@@ -88,44 +106,62 @@
     .sd-eyebrow.clickable { cursor: pointer; color: var(--accent); transition: .15s; }
     .sd-eyebrow.clickable:hover { color: var(--accent-dark); }
 
+    .sd-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .sd-badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 600;
-      margin-bottom: 10px;
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    }
+    .sd-count {
+      font-size: 11px; font-weight: 700; color: var(--text-light);
+      font-variant-numeric: tabular-nums;
     }
     .sd-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .sd-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.25; }
-    .sd-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; margin-bottom: 18px; }
+    .sd-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; line-height: 1.28; letter-spacing: -.015em; }
+    .sd-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.68; margin-bottom: 16px; }
 
-    .sd-section { margin-bottom: 14px; padding: 13px 14px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--border); }
-    .sd-section-head { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+    .sd-section {
+      margin-bottom: 12px; padding: 13px 14px; border-radius: 10px;
+      background: #fafbfd; border: 1px solid var(--border);
+    }
+    .sd-section-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 9px; }
+    .sd-section-head-left { display: flex; align-items: center; gap: 7px; }
     .sd-section-num {
-      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(59,130,246,.14); color: var(--accent);
-      display: grid; place-items: center; font-size: 9.5px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0;
+      background: var(--accent-light); color: var(--accent);
+      display: grid; place-items: center; font-size: 10px; font-weight: 800;
     }
-    .sd-section-title { font-size: 11.5px; font-weight: 700; color: var(--text); }
-    .sd-list { list-style: none; }
+    .sd-section-title { font-size: 12px; font-weight: 700; color: var(--text); }
+    .sd-section-hint { font-size: 10px; color: var(--text-light); }
+    .sd-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
     .sd-list li {
-      font-size: 12px; color: var(--text-muted); line-height: 1.7;
-      padding-left: 12px; position: relative; margin-bottom: 2px;
+      font-size: 12px; color: var(--text-muted); line-height: 1.62;
+      padding-left: 12px; position: relative;
     }
-    .sd-list li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .sd-list li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
 
     .sd-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .sd-chip {
-      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 500;
-      background: #ffffff; color: var(--accent); border: 1px solid rgba(59,130,246,.24);
-      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      background: #ffffff; color: var(--text-muted); border: 1px solid var(--border);
+      transition: border-color .14s ease, color .14s ease, background .14s ease;
     }
-    .sd-chip-arch { background: #ffffff; color: #166534; border-color: rgba(22,163,74,.28); }
+    .sd-chip-link {
+      cursor: pointer; color: var(--accent); border-color: rgba(23,60,120,.22); background: #ffffff;
+    }
+    .sd-chip-link:hover {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    }
+    .sd-chip-link::after { content: '↗'; font-size: 9.5px; opacity: .7; }
+    .sd-chip-arch { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
     .sd-note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sd-note {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 11px; min-height: 64px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; min-height: 56px;
     }
-    .sd-note-k { font-size: 9.5px; color: var(--text-light); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
-    .sd-note-v { font-size: 12px; color: var(--text); font-weight: 700; line-height: 1.35; word-break: keep-all; }
+    .sd-note-k { font-size: 9.5px; color: var(--text-light); font-weight: 800; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 4px; }
+    .sd-note-v { font-size: 12px; color: var(--text); font-weight: 700; line-height: 1.4; }
 
     /* ── Main content ── */
     .main {
@@ -133,147 +169,178 @@
       display: flex; flex-direction: column; overflow: hidden;
     }
 
-    /* Page header */
+    /* Compact Page Header */
     .page-header {
-      padding: 16px 28px 12px; background: var(--bg-panel);
+      padding: 11px 24px; background: var(--bg-panel);
       border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
-    .page-header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .page-title-block { display: flex; align-items: baseline; gap: 12px; }
-    .page-stats { display: flex; align-items: center; gap: 14px; margin-top: 7px; }
-    .stat-item { display: flex; align-items: baseline; gap: 5px; }
-    .stat-num { font-size: 18px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .stat-label { font-size: 10.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-    .stat-divider { width: 1px; height: 14px; background: var(--border); }
+    .page-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .page-title-block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .page-title {
-      font-family: 'Kalam', cursive; font-size: 24px; font-weight: 700; color: var(--text);
-      position: relative; display: inline-block; padding-bottom: 4px;
+      font-size: 16.5px; font-weight: 800; color: var(--text); letter-spacing: -.02em;
     }
-    .page-title::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-      background: var(--gold); border-radius: 1px;
+    .page-stat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
+    .page-stat-pill span { color: var(--text-light); font-weight: 600; }
     .page-sub { font-size: 12px; color: var(--text-muted); }
-    .page-insights {
-      display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 10px;
-      margin-top: 12px;
-    }
-    .page-insight {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04);
-    }
-    .page-insight-label { display: block; font-size: 10px; color: var(--text-light); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
-    .page-insight-value { font-size: 12.5px; color: var(--text); font-weight: 700; line-height: 1.4; }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
-
     .svc-search-wrap { position: relative; }
     .svc-search {
-      width: 220px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg-panel);
-      color: var(--text); font-size: 12.5px; font-family: inherit; outline: none;
-      transition: border-color .15s ease, width .15s ease;
+      width: 240px; padding: 7px 30px 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 12.5px; outline: none;
+      transition: border-color .15s ease, width .15s ease, background .15s ease;
     }
-    .svc-search:focus { border-color: var(--accent); width: 260px; }
+    .svc-search:focus { border-color: var(--accent); width: 290px; background: #ffffff; }
     .svc-search::placeholder { color: var(--text-light); }
+    .svc-search-kbd {
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+      font-size: 10px; font-weight: 700; color: var(--text-light);
+      border: 1px solid var(--border-strong); border-radius: 4px;
+      padding: 1px 5px; background: #ffffff; pointer-events: none;
+    }
+    .svc-search:focus + .svc-search-kbd { display: none; }
     .svc-search-results {
       position: absolute; top: calc(100% + 6px); left: 0; right: 0;
       background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.25); max-height: 320px; overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(15,23,42,.16); max-height: 340px; overflow-y: auto;
       display: none; z-index: 200;
     }
     .svc-search-results.show { display: block; }
     .svc-result-item {
       padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--border);
-      transition: background .12s ease;
+      transition: background .12s ease; display: flex; align-items: center; gap: 10px;
     }
     .svc-result-item:last-child { border-bottom: none; }
     .svc-result-item:hover { background: var(--bg); }
+    .svc-result-icon { width: 20px; height: 20px; flex-shrink: 0; display: grid; place-items: center; }
+    .svc-result-icon img { width: 18px; height: 18px; object-fit: contain; }
+    .svc-result-dot { width: 8px; height: 8px; border-radius: 50%; }
     .svc-result-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
-    .svc-result-cat { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .svc-result-cat { font-size: 10.5px; color: var(--text-light); margin-top: 1px; }
     .svc-result-empty { padding: 14px 12px; font-size: 12px; color: var(--text-muted); text-align: center; }
-    .overview-btn {
-      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-panel); color: var(--text-muted); font-size: 12.5px; font-weight: 600;
-      cursor: pointer; transition: .15s; font-family: inherit;
-    }
-    .overview-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Tabs row */
+    .overview-btn, .mobile-detail-btn {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: .15s; white-space: nowrap;
+    }
+    .overview-btn:hover, .mobile-detail-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mobile-detail-btn { display: none; }
+
+    /* Domain Quick Nav Strip */
     .view-tabs {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 28px; background: var(--bg-panel);
+      padding: 7px 24px; background: #fafbfd;
       border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
-
-    .cat-quick-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .cat-quick-nav { display: flex; gap: 5px; flex-wrap: wrap; }
     .qn-btn {
-      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
       color: var(--text-muted); border: 1px solid var(--border); background: #ffffff;
-      cursor: pointer; transition: .15s ease; font-family: inherit;
-      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+      cursor: pointer; transition: .15s ease;
     }
-    .qn-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .qn-btn.active { background: var(--accent); color: white; border-color: var(--accent); font-weight: 600; }
+    .qn-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .qn-cnt { font-size: 10px; opacity: .65; font-variant-numeric: tabular-nums; }
+    .qn-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .qn-btn.active { background: #141414; color: #ffffff; border-color: #141414; }
+    .qn-btn.active .qn-dot { box-shadow: 0 0 0 1.5px rgba(255,255,255,.6); }
+    .qn-btn.active .qn-cnt { opacity: .8; }
 
     /* ── Canvas area ── */
     .canvas-wrap { flex: 1; overflow: hidden; position: relative; display: flex; flex-direction: column; min-height: 0; }
-    .canvas-stage { flex: 1; position: relative; overflow: hidden; min-height: 0; background: #f8fafc; }
+    .canvas-stage {
+      flex: 1; position: relative; overflow: hidden; min-height: 0;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(226,232,240,.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226,232,240,.55) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
     .canvas-inner {
       position: absolute; inset: 0; cursor: grab;
       display: flex; align-items: center; justify-content: center;
     }
     .canvas-inner:active { cursor: grabbing; }
 
-    .mindmap-container { position: relative; width: 980px; height: 600px; flex-shrink: 0; }
+    .mindmap-container { position: relative; width: 980px; height: 560px; flex-shrink: 0; }
     .mm-svg { position: absolute; inset: 0; pointer-events: none; z-index: 1; width: 100%; height: 100%; }
 
-    /* Center hub */
+    /* Center hub (restrained enterprise slate-navy, no neon glow) */
     .mm-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 156px; height: 156px; border-radius: 50%;
-      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #1d4ed8 100%);
+      width: 176px; height: 176px; border-radius: 50%;
+      background: #14243e;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1, 0 10px 28px rgba(15,23,42,.16);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 16px; cursor: default; z-index: 10;
-      box-shadow: 0 0 0 12px rgba(59,130,246,.08), 0 0 0 24px rgba(59,130,246,.04), 0 8px 32px rgba(59,130,246,.25);
+      text-align: center; padding: 18px; cursor: default; z-index: 10;
     }
-    .mm-center-icon { font-size: 26px; margin-bottom: 6px; }
-    .mm-center-title { font-size: 16px; font-weight: 700; color: white; line-height: 1.15; }
+    .mm-center-icon { width: 26px; height: 26px; margin-bottom: 7px; color: #93c5fd; }
+    .mm-center-title { font-size: 14.5px; font-weight: 800; color: #ffffff; line-height: 1.25; letter-spacing: -.01em; }
+    .mm-center-sub {
+      margin-top: 7px; font-size: 10.5px; font-weight: 600; color: #cbd5e1;
+      padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.1);
+      max-width: 148px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     .hub-ring {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-      border-radius: 50%; border: 1px dashed rgba(59,130,246,.18); pointer-events: none;
-      width: 248px; height: 248px; z-index: 2; animation: spin 60s linear infinite;
+      border-radius: 50%; border: 1px dashed #cbd5e1; pointer-events: none;
+      width: 222px; height: 222px; z-index: 2;
     }
-    @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
 
     /* Domain nodes */
     .mm-node {
-      position: absolute; width: 168px; border-radius: 14px;
+      position: absolute; width: 186px; border-radius: 12px;
       background: #ffffff; border: 1.5px solid var(--border);
-      padding: 13px 15px; cursor: pointer; z-index: 5;
-      box-shadow: 0 2px 12px rgba(0,0,0,.06);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-      animation: mmIn .45s ease both;
+      border-top: 3px solid var(--border);
+      padding: 11px 13px 10px; cursor: pointer; z-index: 5;
+      box-shadow: 0 2px 8px rgba(15,23,42,.05);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      animation: mmIn .35s ease both;
     }
     .mm-node:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(0,0,0,.12), 0 0 0 5px color-mix(in srgb, var(--n-color) 16%, transparent);
+      transform: translateY(-2px);
       border-color: var(--n-color);
+      border-top-color: var(--n-color);
+      box-shadow: 0 8px 20px rgba(15,23,42,.1);
     }
-    .mm-node.active { border-color: var(--n-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-color) 14%, transparent), 0 8px 24px rgba(0,0,0,.1); }
-    @keyframes mmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .mm-node.active {
+      border-color: var(--n-color);
+      border-top-color: var(--n-color);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-color) 14%, transparent), 0 8px 20px rgba(15,23,42,.1);
+    }
+    @keyframes mmIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .mm-node-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px;
+    }
     .mm-node-kicker {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-      color: var(--n-color); margin-bottom: 6px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--n-color);
     }
-    .mm-node-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--n-color); flex-shrink: 0; }
-    .mm-node-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; line-height: 1.2; }
-    .mm-node-desc { font-size: 10.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; }
+    .mm-node-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--n-color); flex-shrink: 0; }
+    .mm-node-icon { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+    .mm-node-title { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; line-height: 1.25; }
+    .mm-node-desc { font-size: 11px; color: var(--text-muted); line-height: 1.45; margin-bottom: 8px; }
     .mm-node-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .mm-node-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .mm-node-tag { font-size: 9px; padding: 2px 7px; border-radius: 999px; background: #ffffff; border: 1px solid var(--border); color: var(--text-muted); }
+    .mm-node-tag {
+      font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .mm-node-cnt {
+      font-size: 10px; font-weight: 700; color: var(--text-light);
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
 
     .mm-node[data-key="identity"]  { --n-color: var(--c-identity); }
     .mm-node[data-key="network"]   { --n-color: var(--c-network); }
@@ -284,106 +351,172 @@
     .mm-node[data-key="ops"]       { --n-color: var(--c-ops); }
     .mm-node[data-key="workplace"] { --n-color: var(--c-workplace); }
 
-    /* ── Subgraph strip ── */
+    /* ── Subgraph Service Rail (clean horizontal flex strip, no overlapping lines) ── */
     .subgraph-strip {
-      height: 196px; flex-shrink: 0; border-top: 1px solid var(--border);
+      height: 174px; flex-shrink: 0; border-top: 1px solid var(--border);
       background: #ffffff; display: flex; flex-direction: column; min-height: 0;
     }
     .sg-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 20px 6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 20px 7px; border-bottom: 1px solid #f1f5f9; flex-shrink: 0;
     }
-    .sg-head-title { font-size: 13px; font-weight: 700; color: var(--text); }
-    .sg-head-sub { font-size: 11px; color: var(--text-muted); margin-left: 6px; font-weight: 400; }
-    .sg-hint { font-size: 11px; color: var(--text-light); }
-    .sg-scroll { flex: 1; overflow-x: auto; overflow-y: hidden; min-height: 0; }
-    .sg-canvas { position: relative; height: 100%; min-height: 140px; padding: 8px 20px 14px; }
+    .sg-head-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .sg-head-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .sg-head-sub { font-size: 11px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sg-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sg-hint { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-right: 4px; font-variant-numeric: tabular-nums; }
+    .sg-scroll-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: #ffffff; color: var(--text-muted); cursor: pointer; font-size: 12px;
+      display: grid; place-items: center; transition: .12s;
+    }
+    .sg-scroll-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    .sg-svg { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .sg-scroll {
+      flex: 1; overflow-x: auto; overflow-y: hidden; min-height: 0;
+      scrollbar-width: thin;
+    }
+    .sg-rail {
+      display: flex; align-items: stretch; gap: 10px;
+      padding: 12px 20px 14px; height: 100%; width: max-content;
+    }
 
-    .mn {
-      position: absolute; padding: 10px 13px; border-radius: 11px; z-index: 3;
+    .sg-card {
+      width: 186px; flex-shrink: 0;
+      padding: 11px 13px; border-radius: 10px;
       background: #ffffff; border: 1.5px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0,0,0,.05); cursor: pointer;
-      box-sizing: border-box;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
       transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
-      animation: mnIn .35s ease both;
     }
-    .mn:hover { transform: translateY(-3px); border-color: #93c5fd; box-shadow: 0 8px 20px rgba(0,0,0,.1); }
-    .mn.mn-root { cursor: default; border-color: var(--accent); background: #ffffff; }
-    .mn.mn-active { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.1), 0 2px 10px rgba(0,0,0,.05); }
-    @keyframes mnIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .mn-kicker { font-size: 9px; color: var(--text-light); letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 3px; font-weight: 600; }
-    .mn-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; }
-    .mn-sub { display: block; margin-top: 3px; color: var(--text-muted); font-size: 10px; line-height: 1.4; }
+    .sg-card:hover {
+      transform: translateY(-2px); border-color: var(--sg-color, var(--accent));
+      box-shadow: 0 6px 16px rgba(15,23,42,.08);
+    }
+    .sg-card.sg-active {
+      border-color: var(--sg-color, var(--accent));
+      background: color-mix(in srgb, var(--sg-color, var(--accent)) 5%, #ffffff);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sg-color, var(--accent)) 16%, transparent);
+    }
+    .sg-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sg-card-icon {
+      width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
+      display: grid; place-items: center; background: var(--bg);
+    }
+    .sg-card-icon img { width: 18px; height: 18px; object-fit: contain; display: block; }
+    .sg-card-mono {
+      font-size: 9.5px; font-weight: 800; color: var(--sg-color, var(--accent));
+    }
+    .sg-card-open { font-size: 10px; font-weight: 700; color: var(--text-light); }
+    .sg-card:hover .sg-card-open { color: var(--sg-color, var(--accent)); }
+    .sg-card-title {
+      font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.28;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .sg-card-desc {
+      font-size: 10.5px; color: var(--text-muted); line-height: 1.42;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
 
     .canvas-hint {
-      position: absolute; bottom: 14px; left: 14px;
-      background: var(--bg-panel); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 14px; font-size: 10.5px; color: var(--text-muted);
-      backdrop-filter: blur(8px); z-index: 20; pointer-events: none; line-height: 1.6;
+      position: absolute; bottom: 12px; left: 14px;
+      background: rgba(255,255,255,.92); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 11px; color: var(--text-muted);
+      backdrop-filter: blur(6px); z-index: 20; pointer-events: none;
     }
     .zoom-controls {
-      position: absolute; bottom: 14px; right: 14px;
-      display: flex; align-items: center; gap: 6px; z-index: 20;
+      position: absolute; bottom: 12px; right: 14px;
+      display: flex; align-items: center; gap: 5px; z-index: 20;
     }
     .zoom-pct {
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px;
-      padding: 5px 10px; font-size: 11px; color: var(--text-muted);
+      background: rgba(255,255,255,.94); border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 9px; font-size: 11px; font-weight: 600; color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
     .zoom-btn {
       width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg-panel); cursor: pointer; display: grid; place-items: center;
-      font-size: 16px; color: var(--text-muted); line-height: 1; transition: .15s;
+      background: rgba(255,255,255,.94); cursor: pointer; display: grid; place-items: center;
+      font-size: 15px; color: var(--text-muted); line-height: 1; transition: .15s;
     }
-    .zoom-btn:hover { background: var(--bg); color: var(--text); }
+    .zoom-btn:hover { background: var(--bg); color: var(--text); border-color: var(--border-strong); }
     .zoom-reset {
       padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg-panel); cursor: pointer; font-size: 11px; color: var(--text-muted);
-      font-family: inherit; transition: .15s;
+      background: rgba(255,255,255,.94); cursor: pointer; font-size: 11px; font-weight: 600;
+      color: var(--text-muted); transition: .15s;
     }
-    .zoom-reset:hover { background: var(--bg); color: var(--text); }
+    .zoom-reset:hover { background: var(--bg); color: var(--text); border-color: var(--border-strong); }
 
     /* ══ Modals ══ */
     .modal-overlay {
       display: none; position: fixed; inset: 0; z-index: 200;
-      background: rgba(15,23,42,.5); backdrop-filter: blur(4px);
+      background: rgba(15,23,42,.5); backdrop-filter: blur(3px);
       align-items: center; justify-content: center; padding: 24px;
     }
     .modal-overlay.show { display: flex; }
     .modal-panel {
-      position: relative; width: min(680px, 100%); max-height: 86vh; overflow-y: auto;
-      background: var(--bg-panel); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.25);
-      padding: 32px 34px 28px;
+      position: relative; width: min(700px, 100%); max-height: 86vh; overflow-y: auto;
+      background: var(--bg-panel); border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(15,23,42,.24);
+      padding: 28px 32px 24px;
     }
     .modal-close {
-      position: absolute; top: 18px; right: 18px; width: 30px; height: 30px; border-radius: 50%;
+      position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid var(--border); background: var(--bg); color: var(--text-muted);
       font-size: 14px; cursor: pointer; transition: .15s;
     }
-    .modal-close:hover { color: var(--text); border-color: #cbd5e1; }
-    .modal-eyebrow { font-size: 10.5px; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
-    .modal-panel h2 { font-size: 21px; font-weight: 700; line-height: 1.35; margin-bottom: 12px; color: var(--text); }
-    .modal-context { font-size: 13px; color: var(--text-muted); line-height: 1.75; margin-bottom: 18px; }
-    .modal-panel h4 { font-size: 13px; color: var(--text); font-weight: 700; margin-bottom: 11px; }
-    .ov-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-    .ov-table td { font-size: 12px; padding: 9px 4px; border-bottom: 1px solid var(--border); color: var(--text); }
-    .ov-table td:first-child { color: var(--accent-dark); font-weight: 700; font-size: 12.5px; }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .modal-eyebrow { font-size: 10.5px; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; font-weight: 800; }
+    .modal-svc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding-right: 34px; }
+    .modal-svc-icon {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .modal-svc-icon img { width: 24px; height: 24px; object-fit: contain; }
+    .modal-panel h2 { font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--text); letter-spacing: -.015em; }
+    .modal-context { font-size: 13px; color: var(--text-muted); line-height: 1.72; margin-bottom: 16px; }
+    .modal-panel h4 { font-size: 13px; color: var(--text); font-weight: 700; margin-bottom: 10px; }
+    .modal-nav-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .modal-nav-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #ffffff; color: var(--text); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: .14s; max-width: 44%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .modal-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .modal-nav-btn:disabled { opacity: .35; cursor: default; }
+    .modal-nav-idx { font-size: 11px; font-weight: 700; color: var(--text-light); font-variant-numeric: tabular-nums; }
+
+    .ov-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+    .ov-table td { font-size: 12.5px; padding: 9px 4px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .ov-table td:first-child { color: var(--accent-dark); font-weight: 700; }
     .ov-table td:nth-child(2) { color: var(--text-light); text-align: center; width: 24px; }
-    .ov-table td:last-child { color: #16a34a; text-align: right; }
-    .ov-rmrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 22px; }
-    .ov-rmitem { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 11px 10px; font-size: 11.5px; color: var(--text); line-height: 1.55; }
-    .ov-q { display: block; font-size: 9.5px; color: var(--accent); letter-spacing: .08em; margin-bottom: 5px; font-weight: 700; }
-    .ov-quote { font-size: 12.5px; color: var(--text-muted); line-height: 1.8; font-style: italic; border-top: 1px solid var(--border); padding-top: 18px; text-align: center; }
+    .ov-table td:last-child { color: #166534; text-align: right; font-weight: 600; }
+    .ov-rmrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 20px; }
+    .ov-rmitem { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 10px; font-size: 11.5px; color: var(--text); line-height: 1.5; }
+    .ov-q { display: block; font-size: 9.5px; color: var(--accent); letter-spacing: .08em; margin-bottom: 5px; font-weight: 800; }
+    .ov-quote { font-size: 12.5px; color: var(--text-muted); line-height: 1.8; font-style: italic; border-top: 1px solid var(--border); padding-top: 16px; text-align: center; }
 
     @media (max-width: 980px) {
-      :root { --topbar-h: 108px; }
-      .topbar { flex-wrap: wrap; align-content: center; row-gap: 10px; padding: 14px 18px; }
+      :root { --topbar-h: 64px; }
+      .topbar { justify-content: space-between; padding: 0 16px; }
       .topbar-brand { position: static; }
-      .topbar-links { flex: 1 0 100%; justify-content: center; }
-      .page-insights { grid-template-columns: 1fr; }
+      .topbar-links { gap: 14px; }
       .main { left: 0; }
-      .sidebar { display: none; }
+      .sidebar {
+        transform: translateX(-100%); transition: transform .22s ease;
+        z-index: 60; width: min(320px, 86vw); box-shadow: 12px 0 36px rgba(15,23,42,.2);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-mobile-head { display: flex; }
+      .mobile-detail-btn { display: inline-flex; align-items: center; }
+      .page-sub, .svc-search-kbd, .canvas-hint { display: none; }
+      .svc-search { width: 170px; }
+      .svc-search:focus { width: 210px; }
+      .ov-rmrow { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mm-node, .sg-card, .topbar-links a::after { animation: none; transition: none; }
     }
   </style>
 </head>
@@ -395,11 +528,17 @@
   <div class="topbar-links">
     <a href="projects.html">Production</a>
     <a href="lab.html">Personal Lab</a>
+    <a href="../index.html">Home</a>
   </div>
 </header>
 
 <!-- ── Sidebar ── -->
-<aside class="sidebar">
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-mobile-head">
+    <span>도메인 상세</span>
+    <button type="button" class="sidebar-mobile-close" onclick="toggleMobileSidebar(false)">닫기 ✕</button>
+  </div>
   <!-- Dynamic detail panel -->
   <div class="sidebar-detail" id="sidebarDetail">
     <!-- Populated by JS -->
@@ -408,34 +547,27 @@
 
 <!-- ── Main Content ── -->
 <main class="main">
-  <!-- Page header -->
+  <!-- Compact Page header -->
   <div class="page-header">
     <div class="page-header-row">
       <div class="page-title-block">
-        <div class="page-title">Technology Map</div>
-        <div class="page-sub">써본 서비스들을 정리한 지도 — 8개 카테고리</div>
+        <h1 class="page-title">Enterprise Technology Map</h1>
+        <span class="page-stat-pill"><b id="statCategories">8</b><span>Domains</span> · <b id="statServices">68</b><span>Services</span></span>
+        <span class="page-sub">운영·보안·클라우드·AI 아키텍처 기준선</span>
       </div>
       <div class="header-actions">
+        <button type="button" class="mobile-detail-btn" onclick="toggleMobileSidebar(true)">도메인 상세</button>
         <div class="svc-search-wrap">
-          <input type="text" class="svc-search" id="svcSearch" placeholder="서비스 검색 (예: Key Vault)" autocomplete="off">
+          <input type="text" class="svc-search" id="svcSearch" placeholder="서비스·키워드 검색 (예: Sentinel, KQL)" autocomplete="off">
+          <span class="svc-search-kbd">/</span>
           <div class="svc-search-results" id="svcSearchResults"></div>
         </div>
-        <button class="overview-btn" onclick="toggleOverview(true)">Overview</button>
+        <button type="button" class="overview-btn" onclick="toggleOverview(true)">Overview</button>
       </div>
-    </div>
-    <div class="page-stats" id="pageStats">
-      <div class="stat-item"><span class="stat-num" id="statCategories">0</span><span class="stat-label">Categories</span></div>
-      <div class="stat-divider"></div>
-      <div class="stat-item"><span class="stat-num" id="statServices">0</span><span class="stat-label">Services</span></div>
-    </div>
-    <div class="page-insights">
-      <div class="page-insight"><span class="page-insight-label">Primary View</span><div class="page-insight-value">프로젝트 경험을 기술 도메인별로 역추적</div></div>
-      <div class="page-insight"><span class="page-insight-label">Selection Flow</span><div class="page-insight-value">카테고리 → 서비스 → 역할/시나리오/설계 포인트</div></div>
-      <div class="page-insight"><span class="page-insight-label">Portfolio Signal</span><div class="page-insight-value">운영, 보안, 자동화, AI 플랫폼을 하나의 맵으로 연결</div></div>
     </div>
   </div>
 
-  <!-- View tabs -->
+  <!-- Domain Quick Nav -->
   <div class="view-tabs">
     <div class="cat-quick-nav" id="catQuickNav"></div>
   </div>
@@ -445,37 +577,49 @@
     <div class="canvas-stage">
       <div class="canvas-inner" id="canvasInner">
         <div class="mindmap-container" id="mindmap">
-          <svg class="mm-svg" id="mmSvg" viewBox="0 0 980 600" preserveAspectRatio="none"></svg>
+          <svg class="mm-svg" id="mmSvg" viewBox="0 0 980 560" preserveAspectRatio="none"></svg>
           <div class="hub-ring"></div>
           <div class="mm-center">
-            <div class="mm-center-icon">☁</div>
-            <div class="mm-center-title" id="hubTitle">Azure Platform<br/>Architect</div>
+            <svg class="mm-center-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"/>
+            </svg>
+            <div class="mm-center-title" id="hubTitle">Enterprise<br/>Architecture</div>
+            <div class="mm-center-sub" id="hubSub">Identity &amp; Access</div>
           </div>
-          <!-- Category/Project nodes injected by JS -->
+          <!-- Category nodes injected by JS -->
         </div>
       </div>
 
       <div class="canvas-hint">
-        💡 노드를 클릭하면 하단에 세부 서비스가 펼쳐지고, 좌측 패널에 상세 정보가 표시됩니다.
+        도메인 노드 클릭 시 좌측 설계 기준과 하단 세부 서비스가 연동됩니다 · 드래그/휠로 이동·확대
       </div>
       <div class="zoom-controls">
         <div class="zoom-pct" id="zoomPct">100%</div>
-        <button class="zoom-btn" onclick="adjustZoom(-0.1)">−</button>
-        <button class="zoom-btn" onclick="adjustZoom(0.1)">+</button>
-        <button class="zoom-reset" onclick="resetZoom()">↺ 초기화</button>
+        <button type="button" class="zoom-btn" onclick="adjustZoom(-0.1)" aria-label="축소">−</button>
+        <button type="button" class="zoom-btn" onclick="adjustZoom(0.1)" aria-label="확대">+</button>
+        <button type="button" class="zoom-reset" onclick="resetZoom()">초기화</button>
       </div>
     </div>
 
-    <!-- Subgraph strip -->
+    <!-- Subgraph Service Rail -->
     <div class="subgraph-strip">
       <div class="sg-head">
-        <div><span class="sg-head-title" id="sgTitle">Identity &amp; Access</span><span class="sg-head-sub">서비스 카드를 클릭하면 좌측 패널이 업데이트됩니다</span></div>
-        <div class="sg-hint" id="sgHint">카테고리를 선택하세요</div>
-      </div>
-      <div class="sg-scroll">
-        <div class="sg-canvas" id="sgCanvas">
-          <svg class="sg-svg" id="sgSvg"></svg>
+        <div class="sg-head-left">
+          <span class="sg-head-title" id="sgTitle">Identity &amp; Access</span>
+          <span class="sg-head-sub">서비스 카드를 클릭하면 역할 · 사용 시나리오 · 설계 포인트 상세가 열립니다</span>
         </div>
+        <div class="sg-head-right">
+          <span class="sg-hint" id="sgHint">8개 서비스</span>
+          <button type="button" class="sg-scroll-btn" id="sgPrevBtn" aria-label="왼쪽으로 스크롤">‹</button>
+          <button type="button" class="sg-scroll-btn" id="sgNextBtn" aria-label="오른쪽으로 스크롤">›</button>
+        </div>
+      </div>
+      <div class="sg-scroll" id="sgScroll">
+        <div class="sg-rail" id="sgRail"></div>
       </div>
     </div>
   </div>
@@ -1279,174 +1423,316 @@ const graph = {
 };
 
 /* ════════════════════════════════════════════════════════
-   STATE & DOM REFS
+   STATE, ICON MAP & DOM REFS
 ════════════════════════════════════════════════════════ */
-const CAT_KEYS  = ['identity','network','security','hybrid','devops','data','ops','workplace'];
+const CAT_KEYS   = ['identity','network','security','hybrid','devops','data','ops','workplace'];
 const CAT_LABELS = { identity:'Identity', network:'Network', security:'Security', hybrid:'Hybrid Infra', devops:'DevOps', data:'Data & AI', ops:'Operations', workplace:'Workplace' };
+const CAT_COLORS = {
+  identity:'#2563eb', network:'#d97706', security:'#dc2626', hybrid:'#ea580c',
+  devops:'#7c3aed', data:'#4f46e5', ops:'#0284c7', workplace:'#059669'
+};
 
-let currentMain   = 'identity';
-let currentChild  = null;
+const ICON_BASE = '../etc/Azure_Public_Service_Icons/Icons/';
+const CAT_ICONS = {
+  identity:  'identity/10340-icon-service-Entra-Identity-Roles-and-Administrators.svg',
+  network:   'networking/10061-icon-service-Virtual-Networks.svg',
+  security:  'security/10248-icon-service-Azure-Sentinel.svg',
+  hybrid:    'management + governance/00756-icon-service-Azure-Arc.svg',
+  devops:    'general/10009-icon-service-Templates.svg',
+  data:      'ai + machine learning/03438-icon-service-Azure-OpenAI.svg',
+  ops:       'general/10825-icon-service-Powershell.svg',
+  workplace: 'web/03335-icon-service-Power-Platform.svg'
+};
+const SVC_ICONS = {
+  entra: 'identity/10230-icon-service-Users.svg',
+  rbac: 'identity/10340-icon-service-Entra-Identity-Roles-and-Administrators.svg',
+  pim: 'identity/10223-icon-service-Groups.svg',
+  ca: 'security/10233-icon-service-Conditional-Access.svg',
+  entraconnect: 'identity/02854-icon-service-Entra-Connect.svg',
+  governance: 'identity/10224-icon-service-Active-Directory-Connect-Health.svg',
+  vnet: 'networking/10061-icon-service-Virtual-Networks.svg',
+  vpn: 'networking/10063-icon-service-Virtual-Network-Gateways.svg',
+  firewall: 'networking/10084-icon-service-Firewalls.svg',
+  appgw: 'networking/10067-icon-service-Network-Security-Groups.svg',
+  privatelink: 'networking/00427-icon-service-Private-Link.svg',
+  sentinel: 'security/10248-icon-service-Azure-Sentinel.svg',
+  defender: 'security/10241-icon-service-Microsoft-Defender-for-Cloud.svg',
+  purview: 'other/02931-icon-service-Compliance-Center.svg',
+  policy: 'management + governance/10316-icon-service-Policy.svg',
+  defenderapps: 'management + governance/00011-icon-service-Compliance.svg',
+  arc: 'management + governance/00756-icon-service-Azure-Arc.svg',
+  backup: 'other/02360-icon-service-Azure-Backup-Center.svg',
+  siterecovery: 'management + governance/00017-icon-service-Recovery-Services-Vaults.svg',
+  iac: 'general/10009-icon-service-Templates.svg',
+  landingzone: 'general/10011-icon-service-Management-Groups.svg',
+  sql: 'databases/02390-icon-service-Azure-SQL.svg',
+  aisearch: 'ai + machine learning/10044-icon-service-Cognitive-Search.svg',
+  openai: 'ai + machine learning/03438-icon-service-Azure-OpenAI.svg',
+  copilot: 'web/03335-icon-service-Power-Platform.svg',
+  fabric: 'integration/10216-icon-service-Azure-Data-Catalog.svg',
+  foundry: 'ai + machine learning/03438-icon-service-Azure-OpenAI.svg',
+  automation: 'general/10825-icon-service-Powershell.svg',
+  powerautomate: 'web/03335-icon-service-Power-Platform.svg',
+  resourcegraph: 'general/10001-icon-service-All-Resources.svg',
+  intune: 'management + governance/10311-icon-service-Managed-Desktop.svg',
+  windows365: 'management + governance/10311-icon-service-Managed-Desktop.svg',
+  sharepoint: 'general/10803-icon-service-Folder-Website.svg'
+};
 
-const mindmap   = document.getElementById('mindmap');
-const mmSvg     = document.getElementById('mmSvg');
-const sgCanvas  = document.getElementById('sgCanvas');
-const sgSvg     = document.getElementById('sgSvg');
+function iconUrl(rel) {
+  return rel ? encodeURI(ICON_BASE + rel) : '';
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let currentMain  = 'identity';
+let currentChild = null;
+
+const mindmap  = document.getElementById('mindmap');
+const mmSvg    = document.getElementById('mmSvg');
+const sgRail   = document.getElementById('sgRail');
+const sgScroll = document.getElementById('sgScroll');
+const hubSub   = document.getElementById('hubSub');
 
 /* ════════════════════════════════════════════════════════
-   NODE RENDERING (8 categories)
+   CROSS-DOMAIN SERVICE RESOLVER (clickable chips!)
 ════════════════════════════════════════════════════════ */
+function buildSearchIndex() {
+  const idx = [];
+  CAT_KEYS.forEach(catKey => {
+    const cat = graph[catKey];
+    Object.keys(cat.children).forEach(childKey => {
+      const ch = cat.children[childKey];
+      idx.push({
+        catKey,
+        catTitle: cat.title,
+        childKey,
+        title: ch.title,
+        desc: ch.desc || '',
+        searchBlob: [
+          ch.title, ch.desc, cat.title,
+          ...(ch.related || []), ...(ch.archFit || []), ...(cat.tags || [])
+        ].join(' ').toLowerCase()
+      });
+    });
+  });
+  return idx;
+}
+const searchIndex = buildSearchIndex();
+
+function normName(s) {
+  return String(s || '').toLowerCase()
+    .replace(/\(.*?\)/g, '')
+    .replace(/microsoft|azure/g, '')
+    .replace(/[^a-z0-9가-힣]/g, '');
+}
+
+const SERVICE_LOOKUP = searchIndex.map(item => ({
+  ...item,
+  norm: normName(item.title),
+  fullNorm: String(item.title).toLowerCase().replace(/[^a-z0-9가-힣]/g, '')
+}));
+
+function findServiceByName(label) {
+  const n = normName(label);
+  if (!n || n.length < 2) return null;
+  const full = String(label).toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+  let hit = SERVICE_LOOKUP.find(s => s.norm === n || s.fullNorm === full);
+  if (hit) return hit;
+  hit = SERVICE_LOOKUP.find(s => s.norm.includes(n) || n.includes(s.norm));
+  return hit || null;
+}
+
+/* ════════════════════════════════════════════════════════
+   NODE RENDERING (8 categories in balanced elliptical orbit)
+════════════════════════════════════════════════════════ */
+const ORBIT_CX = 490, ORBIT_CY = 280, ORBIT_RX = 346, ORBIT_RY = 192;
+
+function getNodePos(i, total) {
+  const angle = (i / total) * 2 * Math.PI - Math.PI / 2;
+  return {
+    x: ORBIT_CX + ORBIT_RX * Math.cos(angle),
+    y: ORBIT_CY + ORBIT_RY * Math.sin(angle)
+  };
+}
+
 function buildNodeHTML(key) {
   const d = graph[key];
   const kicker = CAT_LABELS[key] || d.title;
+  const svcCount = Object.keys(d.children || {}).length;
+  const ic = iconUrl(CAT_ICONS[key]);
   return `
-    <article class="mm-node" data-key="${key}" id="node-${key}" onclick="setFocus('${key}')">
-      <div class="mm-node-kicker"><span class="mm-node-dot"></span>${kicker}</div>
+    <article class="mm-node" data-key="${key}" id="node-${key}" tabindex="0" role="button" onclick="setFocus('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setFocus('${key}')}">
+      <div class="mm-node-top">
+        <div class="mm-node-kicker"><span class="mm-node-dot"></span>${kicker}</div>
+        ${ic ? `<img class="mm-node-icon" src="${ic}" alt="" loading="lazy">` : ''}
+      </div>
       <div class="mm-node-title">${d.title}</div>
       <div class="mm-node-desc">${d.nodeDesc}</div>
       <div class="mm-node-foot">
         <div class="mm-node-tags">${(d.tags||[]).slice(0,2).map(t=>`<span class="mm-node-tag">${t}</span>`).join('')}</div>
+        <span class="mm-node-cnt">${svcCount}개</span>
       </div>
     </article>`;
 }
 
 function renderNodes() {
-  // Remove old nodes
   mindmap.querySelectorAll('.mm-node').forEach(n => n.remove());
   CAT_KEYS.forEach(k => {
     mindmap.insertAdjacentHTML('beforeend', buildNodeHTML(k));
   });
   positionNodes();
-  drawMainLines();
+  drawMainLines(currentMain);
 }
 
 function positionNodes() {
-  const keys = CAT_KEYS;
-  const cx = 490, cy = 300;
-  const r = keys.length > 8 ? 270 : 250;
-  keys.forEach((key, i) => {
+  CAT_KEYS.forEach((key, i) => {
     const node = document.getElementById('node-' + key);
     if (!node) return;
-    const angle = (i / keys.length) * 2 * Math.PI - Math.PI / 2;
-    const x = cx + r * Math.cos(angle);
-    const y = cy + r * Math.sin(angle);
-    node.style.left = (x - 84) + 'px';
-    node.style.top  = (y - 50) + 'px';
-    node.style.animationDelay = (i * 40) + 'ms';
+    const { x, y } = getNodePos(i, CAT_KEYS.length);
+    node.style.left = Math.round(x - 93) + 'px';
+    node.style.top  = Math.round(y - 54) + 'px';
+    node.style.animationDelay = (i * 32) + 'ms';
   });
 }
 
-function drawMainLines() {
-  mmSvg.innerHTML = `<defs><marker id="hubArrow" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto"><polygon points="0,0 6,2.5 0,5" fill="rgba(59,130,246,.3)"/></marker></defs>`;
-  const keys = CAT_KEYS;
-  const cx = 490, cy = 300;
-  const r = keys.length > 8 ? 270 : 250;
-  keys.forEach((key, i) => {
-    const angle = (i / keys.length) * 2 * Math.PI - Math.PI / 2;
-    const nx = cx + r * Math.cos(angle);
-    const ny = cy + r * Math.sin(angle);
-    const dx = nx - cx, dy = ny - cy;
-    const len = Math.sqrt(dx*dx + dy*dy);
-    const trim1 = 78, trim2 = 90;
-    const x1 = cx + (dx/len) * trim1, y1 = cy + (dy/len) * trim1;
-    const x2 = nx - (dx/len) * trim2, y2 = ny - (dy/len) * trim2;
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+function drawMainLines(activeKey) {
+  mmSvg.innerHTML = '';
+  CAT_KEYS.forEach((key, i) => {
+    const { x: nx, y: ny } = getNodePos(i, CAT_KEYS.length);
+    const dx = nx - ORBIT_CX, dy = ny - ORBIT_CY;
+    const len = Math.sqrt(dx * dx + dy * dy);
+    const trim1 = 92, trim2 = 76;
+    const x1 = ORBIT_CX + (dx / len) * trim1;
+    const y1 = ORBIT_CY + (dy / len) * trim1;
+    const x2 = nx - (dx / len) * trim2;
+    const y2 = ny - (dy / len) * trim2;
+
+    const isActive = key === activeKey;
+    const color = CAT_COLORS[key] || '#173c78';
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     line.setAttribute('x1', x1); line.setAttribute('y1', y1);
     line.setAttribute('x2', x2); line.setAttribute('y2', y2);
-    line.setAttribute('stroke', 'rgba(59,130,246,.25)');
-    line.setAttribute('stroke-width', '1.5');
-    line.setAttribute('stroke-dasharray', '4 3');
-    line.style.opacity = '0';
-    line.style.transition = `opacity .5s ease ${i * 40}ms`;
+    line.setAttribute('stroke', isActive ? color : '#cbd5e1');
+    line.setAttribute('stroke-width', isActive ? '2.4' : '1.4');
+    if (!isActive) line.setAttribute('stroke-dasharray', '4 4');
     mmSvg.appendChild(line);
-    requestAnimationFrame(() => requestAnimationFrame(() => { line.style.opacity = '1'; }));
+
+    if (isActive) {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', x2); dot.setAttribute('cy', y2);
+      dot.setAttribute('r', '4');
+      dot.setAttribute('fill', color);
+      mmSvg.appendChild(dot);
+    }
   });
 }
 
 /* ════════════════════════════════════════════════════════
-   SUBGRAPH (세부 서비스 카드)
+   SUBGRAPH SERVICE RAIL (clean horizontal cards + icons)
 ════════════════════════════════════════════════════════ */
 function renderSubgraph(mainKey, selChild) {
-  sgCanvas.querySelectorAll('.mn').forEach(n => n.remove());
-  sgSvg.innerHTML = '';
+  sgRail.innerHTML = '';
   const main = graph[mainKey];
+  const color = CAT_COLORS[mainKey] || '#173c78';
   const children = Object.entries(main.children || {});
+
   document.getElementById('sgTitle').textContent = main.title;
-  document.getElementById('sgHint').textContent = children.length ? `${children.length}개 서비스` : '세부 서비스 정보 없음';
+  document.getElementById('sgHint').textContent = `${children.length}개 서비스`;
+  sgRail.style.setProperty('--sg-color', color);
 
-  if (!children.length) {
-    sgCanvas.style.width = '100%';
-    return;
-  }
-
-  const RX = 16, RY = 14, RW = 168, RH = 72;
-  const CX_START = RX + RW + 18, CY = RY, CW = 152, GAP = 12;
-
-  const root = document.createElement('div');
-  root.className = 'mn mn-root';
-  root.style.cssText = `left:${RX}px;top:${RY}px;width:${RW}px;`;
-  root.innerHTML = `<span class="mn-kicker">Category</span><div class="mn-title">${main.title}</div><span class="mn-sub">${children.length}개 서비스</span>`;
-  sgCanvas.appendChild(root);
-
-  children.forEach(([key, item], i) => {
-    const x = CX_START + i * (CW + GAP), y = CY;
-    const node = document.createElement('div');
-    node.className = 'mn' + (selChild === key ? ' mn-active' : '');
-    node.style.cssText = `left:${x}px;top:${y}px;width:${CW}px;animation-delay:${i * 45}ms;`;
-    const shortDesc = item.desc.length > 44 ? item.desc.slice(0,44) + '…' : item.desc;
-    node.innerHTML = `<span class="mn-kicker">Service</span><div class="mn-title">${item.title}</div><span class="mn-sub">${shortDesc}</span>`;
-    node.addEventListener('click', () => selectChild(mainKey, key));
-    sgCanvas.appendChild(node);
-
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1', RX + RW); line.setAttribute('y1', RY + RH/2);
-    line.setAttribute('x2', x); line.setAttribute('y2', y + 35);
-    line.setAttribute('stroke', 'rgba(59,130,246,.3)');
-    line.setAttribute('stroke-width', '1.5');
-    line.style.opacity = '0';
-    line.style.transition = `opacity .4s ease ${i * 45}ms`;
-    sgSvg.appendChild(line);
-    requestAnimationFrame(() => requestAnimationFrame(() => { line.style.opacity = '1'; }));
+  children.forEach(([key, item]) => {
+    const ic = iconUrl(SVC_ICONS[key]);
+    const mono = item.title.replace(/Microsoft |Azure /g, '').slice(0, 2).toUpperCase();
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'sg-card' + (selChild === key ? ' sg-active' : '');
+    card.style.textAlign = 'left';
+    card.innerHTML = `
+      <div>
+        <div class="sg-card-top">
+          <span class="sg-card-icon">
+            ${ic ? `<img src="${ic}" alt="" loading="lazy">` : `<span class="sg-card-mono">${escapeHtml(mono)}</span>`}
+          </span>
+          <span class="sg-card-open">상세 ↗</span>
+        </div>
+        <div class="sg-card-title" style="margin-top:7px;">${escapeHtml(item.title)}</div>
+      </div>
+      <div class="sg-card-desc">${escapeHtml(item.desc)}</div>`;
+    card.addEventListener('click', () => selectChild(mainKey, key));
+    sgRail.appendChild(card);
   });
 
-  sgCanvas.style.width = (CX_START + children.length * (CW + GAP) + 20) + 'px';
+  if (!selChild) sgScroll.scrollLeft = 0;
 }
 
-/* ════════════════════════════════════════════════════════
-   SIDEBAR PANEL RENDERING
-════════════════════════════════════════════════════════ */
-function sdSection(num, title, items, type) {
-  if (!items || !items.length) return '';
-  let content = '';
-  if (type === 'list') {
-    content = `<ul class="sd-list">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
-  } else if (type === 'chips') {
-    content = `<div class="sd-chips">${items.map(i => `<span class="sd-chip">${i}</span>`).join('')}</div>`;
-  } else if (type === 'arch') {
-    content = `<div class="sd-chips">${items.map(i => `<span class="sd-chip sd-chip-arch">${i}</span>`).join('')}</div>`;
+document.getElementById('sgPrevBtn').addEventListener('click', () => {
+  sgScroll.scrollBy({ left: -380, behavior: 'smooth' });
+});
+document.getElementById('sgNextBtn').addEventListener('click', () => {
+  sgScroll.scrollBy({ left: 380, behavior: 'smooth' });
+});
+sgScroll.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    e.preventDefault();
+    sgScroll.scrollLeft += e.deltaY;
   }
-  return `<div class="sd-section"><div class="sd-section-head"><span class="sd-section-num">${num}</span><span class="sd-section-title">${title}</span></div>${content}</div>`;
+}, { passive: false });
+
+/* ════════════════════════════════════════════════════════
+   SIDEBAR & SERVICE MODAL RENDERING (Interactive Chips!)
+════════════════════════════════════════════════════════ */
+function renderChipsHTML(items, type) {
+  return `<div class="sd-chips">${items.map(label => {
+    if (type === 'arch') {
+      return `<span class="sd-chip sd-chip-arch">${escapeHtml(label)}</span>`;
+    }
+    const target = findServiceByName(label);
+    if (target) {
+      return `<button type="button" class="sd-chip sd-chip-link" onclick="jumpToService('${target.catKey}','${target.childKey}')">${escapeHtml(label)}</button>`;
+    }
+    return `<span class="sd-chip">${escapeHtml(label)}</span>`;
+  }).join('')}</div>`;
+}
+
+function sdSection(num, title, items, type, hint) {
+  if (!items || !items.length) return '';
+  const content = (type === 'list')
+    ? `<ul class="sd-list">${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+    : renderChipsHTML(items, type);
+  return `
+    <div class="sd-section">
+      <div class="sd-section-head">
+        <div class="sd-section-head-left">
+          <span class="sd-section-num">${num}</span>
+          <span class="sd-section-title">${title}</span>
+        </div>
+        ${hint ? `<span class="sd-section-hint">${hint}</span>` : ''}
+      </div>
+      ${content}
+    </div>`;
 }
 
 function sdNoteGrid(num, title, notes) {
   if (!notes || !notes.length) return '';
   const content = `<div class="sd-note-grid">${notes.map(n => `
     <div class="sd-note">
-      <div class="sd-note-k">${n.k}</div>
-      <div class="sd-note-v">${n.v}</div>
+      <div class="sd-note-k">${escapeHtml(n.k)}</div>
+      <div class="sd-note-v">${escapeHtml(n.v)}</div>
     </div>`).join('')}</div>`;
-  return `<div class="sd-section"><div class="sd-section-head"><span class="sd-section-num">${num}</span><span class="sd-section-title">${title}</span></div>${content}</div>`;
-}
-
-function categoryNotes(key, d) {
-  const serviceCount = Object.keys(d.children || {}).length;
-  const firstService = d.keyServices?.[0] || '핵심 서비스';
-  const primaryFocus = d.archFocus?.[0] || d.layer;
-  return [
-    { k:'Coverage', v:`${serviceCount}개 서비스 / ${d.tags?.join(' · ') || d.layer}` },
-    { k:'Anchor', v:firstService },
-    { k:'Project Fit', v:primaryFocus },
-    { k:'Evidence', v:'설계 포인트 · 사용 시나리오 · 연계 서비스로 설명' }
-  ];
+  return `
+    <div class="sd-section">
+      <div class="sd-section-head">
+        <div class="sd-section-head-left">
+          <span class="sd-section-num">${num}</span>
+          <span class="sd-section-title">${title}</span>
+        </div>
+      </div>
+      ${content}
+    </div>`;
 }
 
 function serviceNotes(mainKey, c) {
@@ -1461,45 +1747,67 @@ function serviceNotes(mainKey, c) {
 
 function renderSidebarMain(key) {
   const d = graph[key];
-  const color = getComputedStyle(document.documentElement).getPropertyValue('--c-' + key).trim() || '#3b82f6';
+  const color = CAT_COLORS[key] || '#2563eb';
+  const svcCount = Object.keys(d.children || {}).length;
 
-  let html = `
-    <div class="sd-eyebrow">Selected Category</div>
-    <div class="sd-badge" style="background:${color}18;color:${color}"><span class="sd-dot"></span>${d.layer}</div>
+  const html = `
+    <div class="sd-eyebrow">Selected Domain</div>
+    <div class="sd-head-row">
+      <div class="sd-badge" style="background:${color}14;color:${color}"><span class="sd-dot"></span>${d.layer}</div>
+      <span class="sd-count">${svcCount}개 서비스</span>
+    </div>
     <div class="sd-title">${d.title}</div>
     <div class="sd-desc">${d.intro}</div>
-    ${sdNoteGrid('1','요약 지표', categoryNotes(key, d))}
-    ${sdSection('2','설계 포인트', d.design, 'list')}
-    ${sdSection('3','Key Services', d.keyServices, 'chips')}
-    ${sdSection('4','적용 영역', d.archFocus, 'arch')}
+    ${sdSection('1','설계 포인트', d.design, 'list')}
+    ${sdSection('2','핵심 서비스', d.keyServices, 'chips', '클릭 시 상세')}
+    ${sdSection('3','적용 아키텍처 영역', d.archFocus, 'arch')}
   `;
   document.getElementById('sidebarDetail').innerHTML = html;
 }
 
 function renderServiceModal(mainKey, childKey) {
-  const c = graph[mainKey].children[childKey];
-  let html = `
-    <div class="sd-eyebrow clickable" onclick="toggleServiceModal(false)">← ${graph[mainKey].title}</div>
-    <h2>${c.title}</h2>
-    <p class="modal-context">${c.desc}</p>
+  const cat = graph[mainKey];
+  const keys = Object.keys(cat.children || {});
+  const idx = keys.indexOf(childKey);
+  const c = cat.children[childKey];
+  const ic = iconUrl(SVC_ICONS[childKey]);
+  const prevKey = idx > 0 ? keys[idx - 1] : null;
+  const nextKey = idx >= 0 && idx < keys.length - 1 ? keys[idx + 1] : null;
+
+  const html = `
+    <div class="sd-eyebrow clickable" onclick="toggleServiceModal(false)">← ${escapeHtml(cat.title)}</div>
+    <div class="modal-svc-head">
+      ${ic ? `<span class="modal-svc-icon"><img src="${ic}" alt=""></span>` : ''}
+      <h2>${escapeHtml(c.title)}</h2>
+    </div>
+    <p class="modal-context">${escapeHtml(c.desc)}</p>
     ${sdNoteGrid('0','실무 요약', serviceNotes(mainKey, c))}
     ${sdSection('1','역할 (What)', c.role, 'list')}
     ${sdSection('2','사용 시나리오 (When)', c.when, 'list')}
     ${sdSection('3','설계 포인트 (Design)', c.design, 'list')}
-    ${sdSection('4','함께 사용하는 서비스', c.related, 'chips')}
+    ${sdSection('4','함께 사용하는 서비스', c.related, 'chips', '클릭해 이동')}
     ${sdSection('5','적용 가능한 구조', c.archFit, 'arch')}
+    <div class="modal-nav-foot">
+      <button type="button" class="modal-nav-btn" ${prevKey ? `onclick="selectChild('${mainKey}','${prevKey}')"` : 'disabled'}>← ${prevKey ? escapeHtml(cat.children[prevKey].title) : '첫 서비스'}</button>
+      <span class="modal-nav-idx">${idx + 1} / ${keys.length}</span>
+      <button type="button" class="modal-nav-btn" ${nextKey ? `onclick="selectChild('${mainKey}','${nextKey}')"` : 'disabled'}>${nextKey ? escapeHtml(cat.children[nextKey].title) : '마지막 서비스'} →</button>
+    </div>
   `;
   document.getElementById('serviceModalBody').innerHTML = html;
+  const panel = document.querySelector('#serviceOverlay .modal-panel');
+  if (panel) panel.scrollTop = 0;
   toggleServiceModal(true);
 }
 
 /* ════════════════════════════════════════════════════════
-   FOCUS / SELECTION
+   FOCUS / SELECTION / CROSS-JUMP
 ════════════════════════════════════════════════════════ */
 function setFocus(key) {
   currentMain = key;
   currentChild = null;
   document.querySelectorAll('.mm-node').forEach(n => n.classList.toggle('active', n.dataset.key === key));
+  if (hubSub) hubSub.textContent = `${CAT_LABELS[key] || graph[key].title} · ${Object.keys(graph[key].children || {}).length}`;
+  drawMainLines(key);
   renderSidebarMain(key);
   renderSubgraph(key, null);
   updateQuickNav(key);
@@ -1510,17 +1818,30 @@ function selectChild(mainKey, childKey) {
   currentMain = mainKey;
   currentChild = childKey;
   document.querySelectorAll('.mm-node').forEach(n => n.classList.toggle('active', n.dataset.key === mainKey));
+  if (hubSub) hubSub.textContent = `${CAT_LABELS[mainKey] || graph[mainKey].title} · ${Object.keys(graph[mainKey].children || {}).length}`;
+  drawMainLines(mainKey);
+  renderSidebarMain(mainKey);
   renderServiceModal(mainKey, childKey);
   renderSubgraph(mainKey, childKey);
   updateQuickNav(mainKey);
 }
+window.selectChild = selectChild;
+
+function jumpToService(catKey, childKey) {
+  toggleMobileSidebar(false);
+  selectChild(catKey, childKey);
+}
+window.jumpToService = jumpToService;
 
 /* ════════════════════════════════════════════════════════
-   QUICK NAV (pills under tabs)
+   QUICK NAV (domain pills with color dots + counts)
 ════════════════════════════════════════════════════════ */
 function renderQuickNav() {
   const nav = document.getElementById('catQuickNav');
-  nav.innerHTML = CAT_KEYS.map(k => `<button class="qn-btn" id="qn-${k}" onclick="setFocus('${k}')">${graph[k].title}</button>`).join('');
+  nav.innerHTML = CAT_KEYS.map(k => {
+    const cnt = Object.keys(graph[k].children || {}).length;
+    return `<button type="button" class="qn-btn" id="qn-${k}" onclick="setFocus('${k}')"><span class="qn-dot" style="background:${CAT_COLORS[k]}"></span>${CAT_LABELS[k]}<span class="qn-cnt">${cnt}</span></button>`;
+  }).join('');
   updateQuickNav(currentMain);
 }
 function updateQuickNav(activeKey) {
@@ -1530,7 +1851,7 @@ function updateQuickNav(activeKey) {
 }
 
 /* ════════════════════════════════════════════════════════
-   MODALS
+   MODALS & MOBILE SIDEBAR DRAWER
 ════════════════════════════════════════════════════════ */
 function toggleOverview(show) {
   document.getElementById('overviewOverlay').classList.toggle('show', show);
@@ -1542,8 +1863,25 @@ function toggleServiceModal(show) {
 }
 window.toggleServiceModal = toggleServiceModal;
 
+function toggleMobileSidebar(show) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebarBackdrop');
+  if (sb) sb.classList.toggle('open', show);
+  if (bd) bd.classList.toggle('show', show);
+}
+window.toggleMobileSidebar = toggleMobileSidebar;
+
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') toggleServiceModal(false);
+  if (e.key === 'Escape') {
+    toggleServiceModal(false);
+    toggleOverview(false);
+    toggleMobileSidebar(false);
+    svcSearchResults.classList.remove('show');
+    svcSearchInput.blur();
+  } else if (e.key === '/' && document.activeElement !== svcSearchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    svcSearchInput.focus();
+  }
 });
 
 /* ════════════════════════════════════════════════════════
@@ -1557,8 +1895,8 @@ function computeFitScale() {
   const stage = document.querySelector('.canvas-stage');
   if (!stage) return 1;
   const rect = stage.getBoundingClientRect();
-  const s = Math.min(rect.width / 1020, rect.height / 640, 1.6);
-  return Math.max(0.7, s);
+  const s = Math.min((rect.width - 28) / 980, (rect.height - 24) / 560, 1.35);
+  return Math.max(0.52, s);
 }
 
 function fitToScreen() {
@@ -1605,47 +1943,42 @@ canvasInnerEl.addEventListener('wheel', e => {
 }, { passive: false });
 
 /* ════════════════════════════════════════════════════════
-   INIT
+   FULL-TEXT SERVICE SEARCH
 ════════════════════════════════════════════════════════ */
-/* ════════════════════════════════════════════════════════
-   SERVICE SEARCH
-════════════════════════════════════════════════════════ */
-function buildSearchIndex() {
-  const idx = [];
-  CAT_KEYS.forEach(catKey => {
-    const cat = graph[catKey];
-    Object.keys(cat.children).forEach(childKey => {
-      idx.push({ catKey, catTitle: cat.title, childKey, title: cat.children[childKey].title });
-    });
-  });
-  return idx;
-}
-const searchIndex = buildSearchIndex();
-
 const svcSearchInput = document.getElementById('svcSearch');
 const svcSearchResults = document.getElementById('svcSearchResults');
+let lastSearchMatches = [];
 
 function renderSearchResults(query) {
   const q = query.trim().toLowerCase();
-  if (!q) { svcSearchResults.classList.remove('show'); svcSearchResults.innerHTML = ''; return; }
-  const matches = searchIndex.filter(item =>
-    item.title.toLowerCase().includes(q) || item.catTitle.toLowerCase().includes(q)
-  ).slice(0, 8);
+  if (!q) {
+    lastSearchMatches = [];
+    svcSearchResults.classList.remove('show');
+    svcSearchResults.innerHTML = '';
+    return;
+  }
+  const matches = searchIndex.filter(item => item.searchBlob.includes(q)).slice(0, 8);
+  lastSearchMatches = matches;
 
   if (matches.length === 0) {
-    svcSearchResults.innerHTML = `<div class="svc-result-empty">"${query}"에 대한 검색 결과가 없어요</div>`;
+    svcSearchResults.innerHTML = `<div class="svc-result-empty">"${escapeHtml(query)}"에 대한 검색 결과가 없습니다.</div>`;
   } else {
-    svcSearchResults.innerHTML = matches.map(m => `
+    svcSearchResults.innerHTML = matches.map(m => {
+      const ic = iconUrl(SVC_ICONS[m.childKey]);
+      return `
       <div class="svc-result-item" onclick="goToSearchResult('${m.catKey}','${m.childKey}')">
-        <div class="svc-result-title">${m.title}</div>
-        <div class="svc-result-cat">${m.catTitle}</div>
-      </div>`).join('');
+        <span class="svc-result-icon">${ic ? `<img src="${ic}" alt="">` : `<span class="svc-result-dot" style="background:${CAT_COLORS[m.catKey]}"></span>`}</span>
+        <div>
+          <div class="svc-result-title">${escapeHtml(m.title)}</div>
+          <div class="svc-result-cat">${escapeHtml(m.catTitle)}</div>
+        </div>
+      </div>`;
+    }).join('');
   }
   svcSearchResults.classList.add('show');
 }
 
 function goToSearchResult(catKey, childKey) {
-  setFocus(catKey);
   selectChild(catKey, childKey);
   svcSearchInput.value = '';
   svcSearchResults.classList.remove('show');
@@ -1655,31 +1988,24 @@ window.goToSearchResult = goToSearchResult;
 
 svcSearchInput.addEventListener('input', e => renderSearchResults(e.target.value));
 svcSearchInput.addEventListener('focus', e => { if (e.target.value.trim()) renderSearchResults(e.target.value); });
+svcSearchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && lastSearchMatches.length > 0) {
+    e.preventDefault();
+    goToSearchResult(lastSearchMatches[0].catKey, lastSearchMatches[0].childKey);
+  }
+});
 document.addEventListener('click', e => {
   if (!e.target.closest('.svc-search-wrap')) svcSearchResults.classList.remove('show');
 });
 
+/* ════════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════════ */
 renderNodes();
 renderQuickNav();
-animatePageStats();
-
-function animatePageStats() {
-  const totalServices = CAT_KEYS.reduce((sum, k) => sum + Object.keys(graph[k].children || {}).length, 0);
-  animateCount(document.getElementById('statCategories'), CAT_KEYS.length, 700);
-  animateCount(document.getElementById('statServices'), totalServices, 900);
-}
-
-function animateCount(el, target, duration) {
-  if (!el) return;
-  const start = performance.now();
-  function tick(now) {
-    const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(eased * target);
-    if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
+const totalServicesCount = CAT_KEYS.reduce((sum, k) => sum + Object.keys(graph[k].children || {}).length, 0);
+document.getElementById('statCategories').textContent = String(CAT_KEYS.length);
+document.getElementById('statServices').textContent = String(totalServicesCount);
 
 /* Deep-link support: ?cat=security or ?cat=security&svc=sentinel */
 (function initFromQuery(){

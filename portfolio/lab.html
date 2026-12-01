@@ -384,6 +384,11 @@
     /* 모바일은 호버가 없으므로 오버레이 숨기고 제목만 */
     .lab-card-overlay{ display:none; }
   }
+  @media (max-width:640px){
+    .topbar{ justify-content:space-between; padding:0 16px; }
+    .topbar-brand{ position:static; }
+    .topbar-links{ gap:14px; }
+  }
 </style>
 </head>
 <body>
@@ -406,7 +411,7 @@
 
       <a class="lab-card" href="./it-team-sim.html">
         <span class="lab-card-thumb">
-          <img class="lab-card-thumb-img" src="./it-team-sim/thumbnail.jpg" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/it-team-sim.jpg" alt="" loading="lazy">
           <span class="lab-card-num">01</span>
           <span class="lab-card-domain-tag">Operations Org</span>
         </span>
@@ -433,7 +438,7 @@
 
       <a class="lab-card" href="./technology-map.html">
         <span class="lab-card-thumb illus-techmap lab-illus">
-          <img class="lab-card-thumb-img" src="./technology-map/thumbnail.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/technology-map.png" alt="" loading="lazy">
           <span class="lab-card-num">02</span>
           <span class="lab-card-domain-tag">Cloud Architecture</span>
         </span>
@@ -459,7 +464,7 @@
 
       <a class="lab-card" href="./k8s-cicd-sim.html">
         <span class="lab-card-thumb illus-data lab-illus">
-          <img class="lab-card-thumb-img" src="./k8s-cicd-sim/thumbnail.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/k8s-cicd-sim.png" alt="" loading="lazy">
           <span class="lab-card-num">03</span>
           <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
         </span>
@@ -485,7 +490,7 @@
 
       <a class="lab-card" href="./agent-task-retrospective.html">
         <span class="lab-card-thumb illus-agent lab-illus">
-          <img class="lab-card-thumb-img" src="./agent-task-retrospective/thumbnail.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/agent-task-retrospective.png" alt="" loading="lazy">
           <span class="lab-card-num">04</span>
           <span class="lab-card-domain-tag">AI Agent Orchestration</span>
         </span>
@@ -509,39 +514,9 @@
         </span>
       </a>
 
-      <a class="lab-card" href="./cloud-architecture-study.html" hidden>
-        <span class="lab-card-thumb illus-cloud lab-illus">
-          <span class="lab-card-num">05</span>
-          <span class="lab-icon-wrap">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 3L41 10V23C41 34 33.5 41.5 24 45C14.5 41.5 7 34 7 23V10L24 3Z" fill="rgba(96,165,250,.16)" stroke="#60a5fa" stroke-width="1.6"/>
-              <path d="M16 23.5L21.5 29L32 15" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="lab-card-domain-tag">Cloud Security</span>
-        </span>
-        <span class="lab-card-titlebar">
-          <span class="lab-card-title">하이브리드 클라우드 보안 스터디</span>
-        </span>
-        <span class="lab-card-overlay">
-          <span class="lab-card-overlay-domain">Cloud Security</span>
-          <span class="lab-card-overlay-title">하이브리드 클라우드 보안 스터디</span>
-          <p class="lab-card-desc">AI 챗봇에 마스터키 권한을 주는 설계의 위험을 짚고, OAuth 위임(On-Behalf-Of)으로 사용자 권한만 통과시키는 대안을 정리한 스터디입니다.</p>
-          <span class="lab-card-tags">
-            <span class="lab-tag">OAuth 위임</span>
-            <span class="lab-tag">Zero Trust</span>
-            <span class="lab-tag">권한 설계</span>
-          </span>
-          <span class="lab-card-footer">
-            <span class="lab-card-type">스터디 · 개념 학습</span>
-            <span class="lab-card-arrow">→</span>
-          </span>
-        </span>
-      </a>
-
       <a class="lab-card" href="./journey.html">
         <span class="lab-card-thumb illus-auth lab-illus">
-          <img class="lab-card-thumb-img" src="./journey/thumbnail.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/journey.png" alt="" loading="lazy">
           <span class="lab-card-num">05</span>
           <span class="lab-card-domain-tag">Financial Platform</span>
         </span>

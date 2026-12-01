@@ -19,7 +19,7 @@
     --bg:#f8fafc;
     --font-main:"Pretendard","Gowun Dodum","Malgun Gothic",sans-serif;
     --font-mono:"JetBrains Mono","Cascadia Code","Consolas",monospace;
-    --header-h:54px;
+    --header-h:64px;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; padding:0; height:100%; }
@@ -34,29 +34,41 @@
     word-break:keep-all;
   }
 
-  /* ── 상단 통합 헤더 ── */
+  /* ── 상단 통합 헤더 (사이트 공통 헤더와 통일) ── */
   .site-topbar{
     display:flex; align-items:center; justify-content:center; position:relative; gap:16px;
-    height:var(--header-h); padding:0 20px; border-bottom:1px solid var(--line);
-    background:#ffffff; flex-shrink:0; z-index:30;
+    height:var(--header-h); padding:0 32px; border-bottom:1px solid #e5e7eb;
+    background:#ffffff; box-shadow:none; flex-shrink:0; z-index:50;
   }
   .site-topbar-brand-group{
     display:flex; align-items:center; gap:10px; min-width:0;
-    position:absolute; left:20px;
+    position:absolute; left:32px;
   }
-  .site-topbar-brand{ font-weight:700; text-decoration:none; color:var(--ink); font-size:15px; flex-shrink:0; }
+  .site-topbar-brand{
+    font-weight:800; text-decoration:none; color:#141414;
+    font-size:16.8px; letter-spacing:.02em; line-height:1.2; flex-shrink:0;
+  }
   .site-topbar-brand-divider{ color:var(--ink-faint); font-weight:400; flex-shrink:0; }
-  .site-topbar-title{ font-size:12.5px; font-weight:800; letter-spacing:.03em; color:var(--ink); flex-shrink:0; white-space:nowrap; }
-  .site-topbar-nav{ display:flex; align-items:center; gap:18px; flex-shrink:0; }
-  .site-topbar-nav a{ font-size:12.5px; font-weight:600; color:var(--ink); text-decoration:none; }
-  .site-topbar-nav a:hover{ color:var(--accent); }
+  .site-topbar-title{ font-size:12px; font-weight:700; letter-spacing:.03em; color:var(--ink-soft); flex-shrink:0; white-space:nowrap; }
+  .site-topbar-nav{ display:flex; align-items:center; gap:24px; flex-shrink:0; }
+  .site-topbar-nav a{
+    position:relative; font-size:15.2px; font-weight:600; color:#141414;
+    text-decoration:none; padding-bottom:2px; line-height:1.2;
+  }
+  .site-topbar-nav a::after{
+    content:""; position:absolute; left:0; right:100%; bottom:-2px;
+    height:1.5px; background:#141414;
+    transition:right .22s cubic-bezier(.4,0,.2,1);
+  }
+  .site-topbar-nav a:hover::after{ right:0; }
+  .site-topbar-nav a:hover{ color:#141414; }
   .site-topbar-case{
     font-size:12px; color:var(--ink-soft); font-weight:600; overflow:hidden; text-overflow:ellipsis;
-    white-space:nowrap; min-width:0; max-width:220px;
+    white-space:nowrap; min-width:0; max-width:210px;
   }
   .site-topbar-right{
     display:flex; align-items:center; gap:8px; flex-shrink:0;
-    position:absolute; right:20px;
+    position:absolute; right:32px;
   }
   .sim-clock{
     font-size:.74rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap;
@@ -801,6 +813,11 @@
   @media (max-width:1320px){
     .noc-racks{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
     .sim-body{ grid-template-columns:260px minmax(0, 1fr) 338px; }
+    .site-topbar-case{ display:none; }
+  }
+
+  @media (max-width:1080px){
+    .site-topbar-brand-divider, .site-topbar-title{ display:none; }
   }
 
   @media (max-width:980px){
@@ -818,14 +835,14 @@
     .org-floor.no-session{
       grid-template-areas:"ciso" "dba" "sec" "net" "infra" "server";
     }
-    .site-topbar{ flex-wrap:wrap; height:auto; padding:10px 16px; gap:8px; }
+    .site-topbar{ flex-wrap:wrap; height:auto; min-height:64px; justify-content:space-between; padding:12px 16px; gap:8px 16px; }
     .site-topbar-brand-group{ position:static; flex-wrap:wrap; }
     .site-topbar-right{ position:static; flex-wrap:wrap; }
-    .site-topbar-case{ max-width:none; }
+    .site-topbar-case{ display:none; max-width:none; }
   }
 
   @media (prefers-reduced-motion: reduce){
-    .org-node, .sim-progress-fill, .noc-blade, .ticket-row, .sim-choice-card{ transition:none; }
+    .org-node, .sim-progress-fill, .noc-blade, .ticket-row, .sim-choice-card, .site-topbar-nav a::after{ transition:none; }
     .noc-beacon-dot, .blade-led{ animation:none !important; }
   }
 </style>

@@ -29,17 +29,29 @@
   button,input{font:inherit}
   :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
-  /* ── 1. 사이트 통일 화이트 상단바 (예전 헤더 복원) ── */
+  /* ── 1. 사이트 통일 화이트 상단바 ── */
   .site-topbar{
-    position:sticky;top:0;z-index:30;
+    position:sticky;top:0;z-index:50;
     display:flex;align-items:center;justify-content:center;
-    height:60px;padding:0 26px;
-    background:#ffffff;border-bottom:1px solid var(--line-soft);
+    height:64px;padding:0 32px;
+    background:#ffffff;border-bottom:1px solid #e5e7eb;box-shadow:none;
   }
-  .brand{position:absolute;left:26px;color:#141414;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:.01em}
+  .brand{
+    position:absolute;left:32px;color:#141414;text-decoration:none;
+    font-weight:800;font-size:16.8px;letter-spacing:.02em;line-height:1.2;
+  }
   .nav{display:flex;gap:24px;align-items:center}
-  .nav a{color:#141414;text-decoration:none;font-size:13.5px;font-weight:600}
-  .nav a:hover{color:var(--navy)}
+  .nav a{
+    position:relative;color:#141414;text-decoration:none;
+    font-size:15.2px;font-weight:600;padding-bottom:2px;line-height:1.2;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:-2px;
+    height:1.5px;background:#141414;
+    transition:right .22s cubic-bezier(.4,0,.2,1);
+  }
+  .nav a:hover::after{right:0}
+  .nav a:hover{color:#141414}
 
   /* ── 2. 메인 컨테이너 (사이드바 없는 풀와이드 도구 레이아웃) ── */
   .shell{
@@ -223,20 +235,21 @@
 
   .dag-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
   .dag-dot{
-    width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    font:700 10px var(--mono);flex-shrink:0;
+    width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
   }
-  .st-success .dag-dot{background:var(--green);color:#ffffff}
-  .st-failure .dag-dot{background:var(--red);color:#ffffff}
-  .st-running .dag-dot{background:var(--blue);color:#ffffff}
-  .st-warning .dag-dot{background:var(--amber);color:#ffffff}
-  .st-skipped .dag-dot,.st-queued .dag-dot{background:#eaeef2;color:var(--mut)}
+  .dag-dot svg{width:16px;height:16px;display:block}
+  .st-success .dag-dot{color:var(--green)}
+  .st-failure .dag-dot{color:var(--red)}
+  .st-running .dag-dot{color:var(--blue)}
+  .st-warning .dag-dot{color:var(--amber)}
+  .st-skipped .dag-dot,.st-queued .dag-dot{color:#8c959f}
   .dag-state{font:600 10px var(--mono);color:var(--dim)}
   .st-success .dag-state{color:var(--green)}
   .st-failure .dag-state{color:var(--red)}
   .st-running .dag-state{color:var(--blue)}
   .st-warning .dag-state{color:var(--amber)}
   .dag-name{font:700 12px var(--mono);color:var(--ink);margin-top:2px}
+  .dag-needs{font:500 9.5px var(--mono);color:var(--dim)}
   .dag-sub{font-size:11px;color:var(--mut);line-height:1.35}
   .dag-steps{margin-top:4px;padding-top:5px;border-top:1px solid var(--line-soft);display:grid;gap:3px}
   .dag-step{font:500 10px/1.35 var(--mono);color:var(--mut);word-break:break-word}
@@ -333,6 +346,12 @@
   }
   .btn-diff:hover{background:#fae596}
   .btn-diff[hidden]{display:none}
+  .btn-revert{
+    border:1px solid var(--navy);background:#eef3fb;color:var(--navy);
+    border-radius:5px;padding:2px 8px;font:600 11px var(--mono);cursor:pointer;white-space:nowrap;
+  }
+  .btn-revert:hover{background:var(--navy);color:#ffffff}
+  .btn-revert[hidden]{display:none}
   .argo-diff-box{
     display:none;margin-bottom:10px;border:1px solid var(--line);border-radius:6px;
     overflow:hidden;background:#0d1117;font:11px/1.55 var(--mono);color:#c9d1d9;
@@ -446,8 +465,31 @@
   .log-cmd-box{border:1px solid #30363d;border-radius:6px;padding:10px 12px;background:#161b22}
   .log-cmd-box label{display:block;font:600 10px var(--mono);color:#8b949e;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
   .command{font:12px/1.55 var(--mono);color:#79c0ff;white-space:pre-wrap;word-break:break-word}
-  .log{font:12px/1.65 var(--mono);color:#c9d1d9}
-  .log-line{display:block}.log-line strong{color:#79c0ff;font-weight:600}.log-line.bad{color:#ffa198}.log-line.warn{color:#e3b341}
+  .log{font:11.5px/1.62 var(--mono);color:#c9d1d9;display:flex;flex-direction:column;gap:8px}
+  .log-group{border:1px solid #21262d;border-radius:6px;overflow:hidden;background:#0d1117}
+  .log-group-head{padding:4px 10px;background:#161b22;border-bottom:1px solid #21262d;font-size:10.5px;color:#8b949e;display:flex;justify-content:space-between;gap:8px}
+  .log-group-head b{color:#e6edf3;font-weight:600}
+  .log-group-lines{padding:7px 10px;display:flex;flex-direction:column;gap:2px}
+  .cli-ln{display:block;white-space:pre-wrap;word-break:break-word}
+  .cli-dim{color:#8b949e}.cli-cmd{color:#79c0ff;font-weight:600}.cli-ok{color:#56d364}
+  .cli-warn{color:#e3b341}.cli-err{color:#ffa198;font-weight:600}
+  .cli-add{color:#7ee787;background:rgba(46,160,67,.15);padding:0 4px;border-radius:3px}
+  .cli-del{color:#ffa198;background:rgba(248,81,73,.16);padding:0 4px;border-radius:3px}
+
+  /* 실무 적용 시 한계와 보완점 (코드 드로어 하단 접이식) */
+  .tradeoffs{
+    flex-shrink:0;border-top:1px solid var(--line);background:var(--subtle);
+    padding:9px 16px;font-size:11.5px;color:var(--mut);
+  }
+  .tradeoffs summary{
+    cursor:pointer;font-weight:700;color:var(--ink);list-style:none;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .tradeoffs summary::-webkit-details-marker{display:none}
+  .tradeoffs summary::after{content:"▾";color:var(--dim);font-size:12px}
+  .tradeoffs[open] summary::after{content:"▴"}
+  .tradeoffs ul{margin:8px 0 2px;padding-left:16px;display:grid;gap:5px;line-height:1.5}
+  .tradeoffs li strong{color:var(--ink)}
 
   /* ── 7. 하단 구현 범위 + 푸터 ── */
   .statusbar{
@@ -502,7 +544,7 @@
 <body>
 
 <header class="site-topbar">
-  <a class="brand" href="../index.html">이준석</a>
+  <a class="brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
   <nav class="nav" aria-label="사이트 이동">
     <a href="lab.html">Lab</a>
     <a href="../index.html">Home</a>
@@ -593,6 +635,7 @@
             <span class="tbadge ok" id="argoHealthBadge">Healthy</span>
             <span class="tbadge ok" id="argoSyncBadge">Synced</span>
             <button type="button" class="btn-diff" id="toggleArgoDiff" hidden aria-expanded="false">Diff 보기</button>
+            <button type="button" class="btn-revert" id="gitRevertBtn" hidden>git revert 8f31c2a</button>
           </div>
         </div>
 
@@ -667,6 +710,14 @@
       <div class="code-tabs" id="codeTabs"></div>
     </div>
     <div class="code-body" id="codeBody"></div>
+    <details class="tradeoffs" id="tradeoffsBox">
+      <summary>실무 적용 시 한계와 보완점 (3가지)</summary>
+      <ul>
+        <li><strong>Plan 단계 인증 분리</strong>: 실제 Azure Remote State(<code>tfstate</code>) 조회에는 <code>plan</code> 잡에도 읽기 전용 OIDC가 먼저 필요하고, <code>apply</code>만 별도 쓰기 권한·승인 게이트로 분리해야 합니다.</li>
+        <li><strong>Push(Actions) vs Pull(Argo CD) 경계</strong>: CI에서 <code>kubectl rollout undo</code>를 직접 실행하면 Git과 어긋나 <code>OutOfSync</code>가 되므로, <code>git revert</code> PR 또는 Auto-Sync 제어를 함께 운용해야 합니다.</li>
+        <li><strong>DB 스키마 롤백 한계</strong>: Pod 이미지는 즉시 되돌릴 수 있지만 하위 호환이 깨진 DB 마이그레이션은 롤백할 수 없어 Expand-Contract 패턴이 선행되어야 합니다.</li>
+      </ul>
+    </details>
   </div>
 
   <div class="td-panel" id="tdLog">
@@ -798,6 +849,7 @@
   let activeDrawerTab = 'code';
   let manualHighlight = null; // Job 클릭으로 직접 지정한 코드 하이라이트 { file, from, to }
   let argoDiffOpen = false;
+  let gitReverted = false;    // OutOfSync 상태에서 git revert로 Synced 정합성 복구 완료 여부
   let selectedPodEvent = null; // { name, event, tone }
   const el = id => document.getElementById(id);
   const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1164,11 +1216,11 @@ jobs:
     const isDriftExposed = cur && cur.outcome === 'drift-exposed';
 
     const jobs = [
-      { id:'plan', name:'plan', sub:'Terraform Plan', status:'queued', steps:[] },
-      { id:'policy', name:'policy', sub:'conftest Rego', status:'queued', steps:[] },
-      { id:'auth', name:'auth', sub: isSecretUsed ? 'Client Secret' : 'OIDC 15m', status:'queued', steps:[] },
-      { id:'build', name:'build', sub:'Build · Cosign', status:'queued', steps:[] },
-      { id:'deploy', name:'deploy', sub:'AKS Rollout', status:'queued', steps:[] }
+      { id:'plan', name:'plan', needs:'', sub:'Terraform Plan', status:'queued', steps:[] },
+      { id:'policy', name:'policy', needs:'needs: plan', sub:'conftest Rego', status:'queued', steps:[] },
+      { id:'auth', name:'auth', needs:'needs: policy', sub: isSecretUsed ? 'Client Secret' : 'OIDC 15m', status:'queued', steps:[] },
+      { id:'build', name:'build', needs:'needs: auth', sub:'Build · Cosign', status:'queued', steps:[] },
+      { id:'deploy', name:'deploy', needs:'needs: build', sub:'AKS Rollout', status:'queued', steps:[] }
     ];
 
     if(step >= 0){
@@ -1232,7 +1284,14 @@ jobs:
     runBadge.className = 'tbadge ' + runCls;
     el('topDot').className = 'app-dot' + (runCls ? (' ' + runCls) : '');
 
-    const iconMap = { success:'✓', failure:'×', running:'●', warning:'!', skipped:'⊘', queued:'○' };
+    const statusSvg = {
+      success: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.75.75 0 0 0-1.06-1.06L6.75 9.19 5.28 7.72a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4.5-4.5Z"/></svg>',
+      failure: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.343 13.657A8 8 0 1 1 13.658 2.343 8 8 0 0 1 2.343 13.657ZM6.03 4.97a.75.75 0 0 0-1.06 1.06L6.94 8 4.97 9.97a.75.75 0 1 0 1.06 1.06L8 9.06l1.97 1.97a.75.75 0 1 0 1.06-1.06L9.06 8l1.97-1.97a.75.75 0 1 0-1.06-1.06L8 6.94 6.03 4.97Z"/></svg>',
+      running: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>',
+      warning: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763 3.703a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0v-3.5ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>',
+      skipped: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm9.78-2.22-5.5 5.5a.75.75 0 0 1-1.06-1.06l5.5-5.5a.75.75 0 1 1 1.06 1.06Z"/></svg>',
+      queued:  '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Z"/></svg>'
+    };
     const labelMap = { success:'Success', failure:'Failure', running:'Running', warning:'Warn', skipped:'Skipped', queued:'Queued' };
 
     const edgeClass = (fromStatus, toStatus) => {
@@ -1250,8 +1309,9 @@ jobs:
         : '';
       parts.push(
         '<button type="button" class="dag-node st-'+j.status+'" data-job="'+j.id+'" title="'+j.name+' 관련 코드·정책 보기">' +
-          '<div class="dag-top"><span class="dag-dot">'+iconMap[j.status]+'</span><span class="dag-state">'+labelMap[j.status]+'</span></div>' +
+          '<div class="dag-top"><span class="dag-dot">'+statusSvg[j.status]+'</span><span class="dag-state">'+labelMap[j.status]+'</span></div>' +
           '<div class="dag-name">'+j.name+'</div>' +
+          (j.needs ? '<div class="dag-needs">'+j.needs+'</div>' : '') +
           '<div class="dag-sub">'+esc(j.sub)+'</div>' +
           stepsHtml +
           '<div class="dag-runner">ubuntu-24.04</div>' +
@@ -1271,6 +1331,7 @@ jobs:
     const br = el('bridge'), bt = el('bridgeTag');
     if(isPolicyBlocked){ br.className = 'bridge b-skip'; bt.textContent = 'BLOCKED'; }
     else if(isOutage){ br.className = 'bridge b-bad'; bt.textContent = 'OUTAGE'; }
+    else if(isRollback && gitReverted){ br.className = 'bridge b-ok'; bt.textContent = 'REVERTED'; }
     else if(isRollback){ br.className = 'bridge b-warn'; bt.textContent = 'ROLLBACK'; }
     else if(isDriftExposed){ br.className = 'bridge b-warn'; bt.textContent = 'EXPOSED'; }
     else if(curStage >= 5 && isFinished){ br.className = 'bridge b-ok'; bt.textContent = 'SYNCED'; }
@@ -1288,9 +1349,12 @@ jobs:
 
   function renderArgoDiff(sync, kind, isRollback){
     const btn = el('toggleArgoDiff');
+    const revBtn = el('gitRevertBtn');
     const box = el('argoDiffBox');
     const showDiffBtn = sync === 'OutOfSync';
+    const canRevert = (isRollback || kind === 'failed') && !gitReverted;
     btn.hidden = !showDiffBtn;
+    revBtn.hidden = !canRevert;
     if(!showDiffBtn){
       argoDiffOpen = false;
       box.classList.remove('show');
@@ -1313,7 +1377,7 @@ jobs:
           '<div class="ad-del">- image: acr.example/app:8f31c2a  # v1.3 (Git 선언 · Probe 실패)</div>' +
           '<div class="ad-add">+ image: acr.example/app:3c9a11e  # v1.2 (rollout undo 실행 중)</div>' +
         '</div>' +
-        '<div class="ad-note">클러스터만 rollout undo하면 Git과 달라져 OutOfSync가 됩니다. git revert 전까지 Argo CD 자동 sync를 막아야 깨진 v1.3 재배포를 방지합니다.</div>';
+        '<div class="ad-note">클러스터만 rollout undo하면 Git과 달라져 OutOfSync가 됩니다. 상단 git revert 8f31c2a로 Git 선언까지 되돌리면 다시 Synced로 복구됩니다.</div>';
     } else {
       box.innerHTML =
         '<div class="argo-diff-head">Git Desired (HEAD 8f31c2a) vs Cluster Live (Rollout 진행 중)</div>' +
@@ -1396,10 +1460,11 @@ jobs:
       note = '신규 ReplicaSet(rev.4 · v1.3)이 Ready가 될 때까지 기존 ReplicaSet(rev.3 · v1.2)이 트래픽을 유지합니다.';
     } else if(kind === 'failed' || isRollback){
       health = 'Healthy'; healthCls = 'ok';
-      sync = 'OutOfSync'; syncCls = 'warn';
+      sync = gitReverted ? 'Synced' : 'OutOfSync';
+      syncCls = gitReverted ? 'ok' : 'warn';
       svcLeaf = { cls:'lf-ok', meta:'endpoints: 3 ready (v1.2 유지)' };
       rsList = [
-        { name:'platform-api-5b9d', rev:'rev.5 · v1.2 (rollback)', cls:'rs-ok', pods:[
+        { name:'platform-api-5b9d', rev: gitReverted ? 'rev.5 · v1.2 (reverted)' : 'rev.5 · v1.2 (rollback)', cls:'rs-ok', pods:[
           { id:'v1.2-a1', t:'v1.2-a1 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — rollout undo(rev.5)로 중단 없이 트래픽 처리', tone:'' },
           { id:'v1.2-b2', t:'v1.2-b2 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · endpoint 유지', tone:'' },
           { id:'v1.2-c3', t:'v1.2-c3 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · endpoint 유지', tone:'' }
@@ -1408,8 +1473,12 @@ jobs:
           { id:'v1.3-d4', t:'v1.3-d4 Probe ×', n:'N1', c:'p-bad', ev:'Warning Unhealthy — Readiness probe failed: HTTP 500 (/health/ready)', tone:'bad' }
         ]}
       ];
-      defaultEvt = { name:'Pod/v1.3-d4 (NODE-01)', event:'Warning Unhealthy — Readiness probe failed: HTTP 500 (/health/ready) · endpoint 제외 후 롤백', tone:'bad' };
-      note = 'rollout undo 뒤 새 리비전(rev.5)이 붙어 서비스는 Healthy지만, Git 목표(v1.3)와 달라 Argo CD는 OutOfSync 상태입니다.';
+      defaultEvt = gitReverted
+        ? { name:'ArgoCD/platform-api', event:'Normal Synced — git revert 8f31c2a 반영으로 Git 목표(v1.2)와 클러스터(rev.5) 정합성 복구 완료', tone:'' }
+        : { name:'Pod/v1.3-d4 (NODE-01)', event:'Warning Unhealthy — Readiness probe failed: HTTP 500 (/health/ready) · endpoint 제외 후 롤백', tone:'bad' };
+      note = gitReverted
+        ? 'git revert 8f31c2a 커밋이 반영되어 Git 목표(v1.2)와 클러스터(rev.5)가 다시 Synced · Healthy 상태로 일치했습니다.'
+        : 'rollout undo 뒤 새 리비전(rev.5)이 붙어 서비스는 Healthy지만, Git 목표(v1.3)와 달라 Argo CD는 OutOfSync 상태입니다.';
     } else if(kind === 'replacing'){
       health = 'Progressing'; healthCls = 'warn';
       sync = 'OutOfSync'; syncCls = 'warn';
@@ -1520,6 +1589,159 @@ jobs:
     el('argoNote').textContent = note;
   }
 
+  /* 실제 실무 CLI 출력 포맷 생성기 (>_ 실행 로그 드로어 전용) */
+  function buildStepCli(x){
+    if(x.stage === 0){
+      return { job:'checkout', lines:[
+        ['cli-cmd','$ git checkout --detach 8f31c2a'],
+        ['cli-dim','HEAD is now at 8f31c2a trigger deploy-production.yml'],
+        ['cli-ok','paths matched: infra/**, k8s/**']
+      ]};
+    }
+    if(x.stage === 1){
+      return { job:'plan · terraform', lines:[
+        ['cli-cmd','$ terraform plan -out=tfplan && terraform show -json tfplan > plan.json'],
+        ['cli-add','  + azurerm_federated_identity_credential.github_actions'],
+        ['cli-warn','  ~ azurerm_kubernetes_cluster.platform (default_node_pool.autoscaling)'],
+        ['cli-ok','Plan: 1 to add, 1 to change, 0 to destroy. (state lock acquired)']
+      ]};
+    }
+    if(x.stage === 2 && x.outcome === 'policy-blocked'){
+      return { job:'policy · conftest', lines:[
+        ['cli-cmd','$ conftest test infra/plan.json --policy policy/production.rego'],
+        ['cli-del','  ~ azurerm_network_security_rule.management_ssh: 10.20.0.0/16 -> 0.0.0.0/0 (port 22)'],
+        ['cli-err','FAIL - infra/plan.json - main - management port 22 must not be exposed to 0.0.0.0/0'],
+        ['cli-err','2 tests, 1 passed, 0 warnings, 1 failure (exit code 1) — downstream jobs skipped']
+      ]};
+    }
+    if(x.stage === 2 && x.outcome === 'policy-skipped'){
+      return { job:'policy · SKIPPED', lines:[
+        ['cli-warn','! Policy Gate disabled — conftest check bypassed'],
+        ['cli-del','  ~ azurerm_network_security_rule.management_ssh: 0.0.0.0/0 -> port 22 (unblocked)']
+      ]};
+    }
+    if(x.stage === 2){
+      return { job:'policy · conftest', lines:[
+        ['cli-cmd','$ conftest test infra/plan.json --policy policy/production.rego'],
+        ['cli-ok','PASS - no 0.0.0.0/0 management port rules'],
+        ['cli-ok','2 tests, 2 passed, 0 warnings, 0 failures']
+      ]};
+    }
+    if(x.stage === 3 && x.outcome === 'secret-used'){
+      return { job:'auth · client-secret', lines:[
+        ['cli-cmd','$ azure/login@v2 (static secrets.AZURE_CLIENT_SECRET)'],
+        ['cli-warn','! OIDC disabled — using long-lived repository secret'],
+        ['cli-warn','Warning: if leaked, credentials remain valid until manual revocation']
+      ]};
+    }
+    if(x.stage === 3){
+      return { job:'auth · oidc', lines:[
+        ['cli-cmd','$ azure/login@v2 --auth-type=OIDC --audience=api://AzureADTokenExchange'],
+        ['cli-dim','sub=repo:jjunstone/platform-api:ref:refs/heads/main'],
+        ['cli-ok','Issued short-lived Entra Workload Identity token (TTL 15m)']
+      ]};
+    }
+    if(x.stage === 4){
+      return { job:'build · cosign', lines:[
+        ['cli-cmd','$ docker build -t acr.example/app:8f31c2a . && cosign sign acr.example/app:8f31c2a'],
+        ['cli-ok','Pushed acr.example/app:8f31c2a (Critical CVE: 0, SBOM & signature attached)']
+      ]};
+    }
+    if(x.stage === 5 && x.pod === 'replacing'){
+      return { job:'deploy · recreate', lines:[
+        ['cli-cmd','$ kubectl apply -f k8s/deployment.yaml  # maxUnavailable 제한 없음'],
+        ['cli-warn','pod/platform-api-5b9d-* Terminating (기존 v1.2 먼저 종료)'],
+        ['cli-warn','pod/platform-api-7f2a-* ContainerCreating (readinessProbe 미설정)']
+      ]};
+    }
+    if(x.stage === 5 && x.outcome === 'drift-exposed'){
+      return { job:'deploy · exposed', lines:[
+        ['cli-cmd','$ terraform apply tfplan && kubectl rollout status deploy/platform-api'],
+        ['cli-warn','Apply complete: management-ssh (Allow 0.0.0.0/0 -> 22) applied in production'],
+        ['cli-dim','Waiting for deployment "platform-api" rollout to finish...']
+      ]};
+    }
+    if(x.stage === 5){
+      return { job:'deploy · rollout', lines:[
+        ['cli-cmd','$ kubectl set image deploy/platform-api platform-api=acr.example/app:8f31c2a -n production'],
+        ['cli-cmd','$ kubectl rollout status deploy/platform-api -n production --timeout=120s'],
+        ['cli-dim','Waiting for deployment "platform-api" rollout to finish: 1 new replica created (maxUnavailable=0)...']
+      ]};
+    }
+    if(x.outcome === 'rollback'){
+      return { job:'deploy · rollback', lines:[
+        ['cli-err','Warning  Unhealthy  pod/platform-api-7f2a-d4  Readiness probe failed: HTTP 500 (/health/ready)'],
+        ['cli-err','error: deployment "platform-api" exceeded its progress deadline (job status: Failure)'],
+        ['cli-cmd','$ kubectl rollout undo deploy/platform-api -n production  # if: failure()'],
+        ['cli-ok','deployment.apps/platform-api rolled back (revision 5 · v1.2 active, Argo CD OutOfSync)']
+      ]};
+    }
+    if(x.outcome === 'outage'){
+      return { job:'deploy · outage', lines:[
+        ['cli-err','Warning  Unhealthy  pod/platform-api-7f2a-*  HTTP 500'],
+        ['cli-err','kubectl get endpoints platform-api -> <none> (ready 0 · service outage)']
+      ]};
+    }
+    if(x.outcome === 'drift-exposed'){
+      return { job:'verify · exposed', lines:[
+        ['cli-ok','deployment "platform-api" successfully rolled out (3/3 Ready)'],
+        ['cli-err','SECURITY WARNING: nsg_rule.management_ssh allows 0.0.0.0/0 -> TCP/22 in production']
+      ]};
+    }
+    if(x.outcome === 'secret-used'){
+      return { job:'verify · secret-risk', lines:[
+        ['cli-ok','deployment "platform-api" successfully rolled out (3/3 Ready)'],
+        ['cli-warn','AUDIT NOTE: static AZURE_CLIENT_SECRET remains valid until manual revocation']
+      ]};
+    }
+    if(x.pod === 'scale'){
+      return { job:'verify · hpa-scale', lines:[
+        ['cli-cmd','$ kubectl get hpa platform-api -n production'],
+        ['cli-warn','TARGETS: 82%/60%   MINPODS: 3   MAXPODS: 8   REPLICAS: 3 -> 6'],
+        ['cli-ok','Normal  SuccessfulRescale  New size: 6; reason: cpu resource utilization above target']
+      ]};
+    }
+    if(x.pod === 'scaled'){
+      return { job:'verify · stabilized', lines:[
+        ['cli-ok','deployment.apps/platform-api  READY 6/6  AVAILABLE 6'],
+        ['cli-ok','HPA stabilized · traffic distributed across NODE-01 & NODE-02']
+      ]};
+    }
+    return { job:'verify · complete', lines:[
+      ['cli-cmd','$ kubectl get endpoints platform-api -n production'],
+      ['cli-ok','platform-api  READY 3/3 (v1.3) · previous ReplicaSet preserved']
+    ]};
+  }
+
+  function renderLogs(data){
+    if(step < 0){
+      el('log').innerHTML = '<div class="log-group"><div class="log-group-lines"><span class="cli-dim">$ workflow_dispatch — 대기 중…</span></div></div>';
+      return;
+    }
+    const groups = data.slice(0, step + 1).map((x, i) => {
+      const cli = buildStepCli(x);
+      const lnHtml = cli.lines.map(l => '<span class="cli-ln '+l[0]+'">'+esc(l[1])+'</span>').join('');
+      return '<div class="log-group">' +
+        '<div class="log-group-head"><b>['+String(i+1).padStart(2,'0')+'] '+esc(cli.job)+'</b><span>'+esc(x.title)+'</span></div>' +
+        '<div class="log-group-lines">'+lnHtml+'</div>' +
+      '</div>';
+    });
+    if(gitReverted){
+      groups.push(
+        '<div class="log-group">' +
+          '<div class="log-group-head"><b>[REVERT] gitops · sync</b><span>Git 정합성 복구</span></div>' +
+          '<div class="log-group-lines">' +
+            '<span class="cli-ln cli-cmd">$ git revert --no-edit 8f31c2a && git push origin main</span>' +
+            '<span class="cli-ln cli-ok">[main 9d4e21b] Revert "deploy v1.3" — target image restored to v1.2</span>' +
+            '<span class="cli-ln cli-ok">Argo CD platform-api: OutOfSync -> Synced (Healthy · rev.5)</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+    el('log').innerHTML = groups.join('');
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
   const stateLabel = { running:'실행 중', ok:'통과', warn:'주의', bad:'차단 · 복구' };
 
   function render(){
@@ -1542,7 +1764,7 @@ jobs:
       el('checks').innerHTML = '';
       el('gateStatus').textContent = '대기';
       el('gateStatus').className = 'status';
-      el('log').innerHTML = '<span class="log-line">$ 실행 대기 중…</span>';
+      renderLogs(data);
       renderActionsDAG();
       renderClusterAndArgo();
       renderCode();
@@ -1550,22 +1772,23 @@ jobs:
     }
 
     const s = data[step];
-    el('stepTitle').textContent = s.title;
-    el('stepDesc').textContent = s.desc;
-    el('command').textContent = s.cmd;
-    el('cmdInline').textContent = '$ ' + s.cmd.split('\n')[0];
+    el('stepTitle').textContent = (gitReverted && s.outcome === 'rollback') ? 'Probe 실패 · 롤백 및 Git 정합성 복구 완료' : s.title;
+    el('stepDesc').textContent = (gitReverted && s.outcome === 'rollback')
+      ? 'git revert 8f31c2a로 Git 선언까지 v1.2로 되돌려 Argo CD가 다시 Synced · Healthy 상태가 되었습니다. 원래 실패한 Actions 실행(8f31c2a)은 Failure 기록으로 남습니다.'
+      : s.desc;
+    el('command').textContent = (gitReverted && s.outcome === 'rollback')
+      ? 'git revert --no-edit 8f31c2a\ngit push origin main  # Argo CD -> Synced'
+      : s.cmd;
+    el('cmdInline').textContent = '$ ' + el('command').textContent.split('\n')[0];
     el('checks').innerHTML = s.checks.map(c => {
       const sym = c[0] === 'pass' ? '✓' : (c[0] === 'fail' ? '×' : '!');
-      return '<span class="chk-item '+c[0]+'">'+sym+' '+esc(c[1])+'</span>';
+      const txt = (gitReverted && c[1].indexOf('OutOfSync') !== -1) ? 'git revert 완료 (Argo CD Synced)' : c[1];
+      return '<span class="chk-item '+c[0]+'">'+sym+' '+esc(txt)+'</span>';
     }).join('');
-    el('gateStatus').textContent = s.pod === 'outage' ? '서비스 중단' : (stateLabel[s.state] || s.state);
-    el('gateStatus').className = 'status ' + s.state;
+    el('gateStatus').textContent = s.pod === 'outage' ? '서비스 중단' : (gitReverted && s.outcome === 'rollback' ? '복구 · Synced' : (stateLabel[s.state] || s.state));
+    el('gateStatus').className = 'status ' + (gitReverted && s.outcome === 'rollback' ? 'ok' : s.state);
 
-    el('log').innerHTML = data.slice(0, step + 1).map((x, i) =>
-      '<span class="log-line '+(x.logClass||'')+'"><strong>['+String(i+1).padStart(2,'0')+']</strong> '+esc(x.log)+'</span>'
-    ).join('');
-    el('log').scrollTop = el('log').scrollHeight;
-
+    renderLogs(data);
     renderActionsDAG();
     renderClusterAndArgo();
     autoSelectCodeFile();
@@ -1583,6 +1806,7 @@ jobs:
     manualHighlight = null;
     selectedPodEvent = null;
     argoDiffOpen = false;
+    gitReverted = false;
     scenarioKey = key;
     step = -1;
     const baseKey = key.replace(/Off$/, '');
@@ -1604,6 +1828,7 @@ jobs:
     if(step < data.length - 1){
       manualHighlight = null;
       selectedPodEvent = null;
+      gitReverted = false;
       step++;
       render();
     } else {
@@ -1685,6 +1910,13 @@ jobs:
     renderClusterAndArgo();
   });
 
+  el('gitRevertBtn').addEventListener('click', () => {
+    gitReverted = true;
+    argoDiffOpen = false;
+    selectedPodEvent = null;
+    render();
+  });
+
   el('argoTree').addEventListener('click', e => {
     const chip = e.target.closest('.pod-chip');
     if(!chip) return;
@@ -1702,6 +1934,7 @@ jobs:
     manualHighlight = null;
     selectedPodEvent = null;
     argoDiffOpen = false;
+    gitReverted = false;
     const opts = {
       buggyImage: el('causeBug').checked,
       openSsh: el('causeSsh').checked,
@@ -1719,7 +1952,7 @@ jobs:
     }
   });
 
-  el('prev').onclick = () => { stop(); manualHighlight = null; selectedPodEvent = null; step = Math.max(-1, step - 1); render(); };
+  el('prev').onclick = () => { stop(); manualHighlight = null; selectedPodEvent = null; gitReverted = false; step = Math.max(-1, step - 1); render(); };
   el('next').onclick = () => { stop(); next(); };
   el('play').onclick = play;
 

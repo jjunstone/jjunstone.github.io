@@ -201,7 +201,7 @@
 
     return '<header class="site-topbar">' +
       '<div class="site-topbar-brand-group">' +
-        '<a class="site-topbar-brand" href="../index.html" title="홈으로">이준석</a>' +
+        '<a class="site-topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>' +
         '<span class="site-topbar-brand-divider">|</span>' +
         '<span class="site-topbar-title">IT TEAM SIMULATOR</span>' +
       '</div>' +

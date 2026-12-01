@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ind);outline-of
 /* 메인 3단 구조: 폰 | 시스템뷰 */
 .stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.stage{grid-template-columns:1fr}}
-.phone-col{display:flex;flex-direction:column;align-items:center;position:sticky;top:12px}
+.phone-col{display:flex;flex-direction:column;align-items:center;position:sticky;top:76px}
 @media(max-width:900px){.phone-col{position:static}}
 .colTitle{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 
@@ -214,20 +214,23 @@ kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:var
 @media(max-width:480px){.layer-nodes,.entity-map{grid-template-columns:1fr}}
 
 /* ===== 사이트 공통 톱바 (lab.html 패턴과 통일) ===== */
-.site-topbar{display:flex;align-items:center;justify-content:center;height:64px;padding:0 28px;border-bottom:1px solid #e5e7eb;background:#ffffff;position:relative;z-index:20;flex-wrap:wrap;gap:10px}
-.site-topbar-brand{font-weight:700;text-decoration:none;color:#141414;font-size:15.9px;position:absolute;left:28px}
-.site-topbar-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.site-topbar-nav a{font-size:12.5px;font-weight:600;color:#141414;text-decoration:none}
+.site-topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;height:64px;padding:0 32px;border-bottom:1px solid #e5e7eb;background:#ffffff;box-shadow:none}
+.site-topbar-brand{font-weight:800;text-decoration:none;color:#141414;font-size:16.8px;letter-spacing:.02em;line-height:1.2;position:absolute;left:32px}
+.site-topbar-nav{display:flex;align-items:center;gap:24px}
+.site-topbar-nav a{position:relative;font-size:15.2px;font-weight:600;color:#141414;text-decoration:none;padding-bottom:2px;line-height:1.2}
+.site-topbar-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;background:#141414;transition:right .22s cubic-bezier(.4,0,.2,1)}
+.site-topbar-nav a:hover::after{right:0}
 .site-topbar-nav a:hover{color:#141414}
 .demo-chip{font-size:11px;font-weight:700;color:#ff9500;border:1px solid #ff9500;border-radius:999px;padding:3px 10px}
-@media(max-width:900px){.site-topbar-brand{position:static}}
+@media(max-width:640px){.site-topbar{justify-content:space-between;padding:0 16px}.site-topbar-brand{position:static}.site-topbar-nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){.site-topbar-nav a::after{transition:none}}
 
 </style>
 </head>
 <body>
 
 <header class="site-topbar">
-  <a class="site-topbar-brand" href="../index.html" title="홈으로">이준석</a>
+  <a class="site-topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
   <nav class="site-topbar-nav">
     <a href="lab.html">Personal Lab</a>
     <a href="../index.html">Home</a>
