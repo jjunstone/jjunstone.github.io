@@ -3,206 +3,816 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terraform · K8s · GitOps 배포 파이프라인</title>
+<title>Terraform · K8s · GitOps 배포 파이프라인 | 이준석</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>
   :root{
-    --bg:#07111f; --panel:#0d1b2d; --panel2:#12243a; --line:#263b55;
-    --ink:#eef6ff; --mut:#94a9c1; --blue:#5ea0ff; --cyan:#42d3c5;
-    --green:#45d483; --amber:#f4b64f; --red:#ff6f78; --violet:#ad86ff;
+    --bg:#f6f8fa; --surface:#ffffff; --subtle:#f6f8fa; --subtle2:#eef1f5;
+    --line:#d8dee4; --line-soft:#e5e7eb;
+    --ink:#1f2328; --mut:#59636e; --dim:#818b98;
+    --navy:#173c78; --blue:#0969da; --blue-bg:#ddf4ff;
+    --green:#1a7f37; --green-bg:#dafbe1;
+    --amber:#9a6700; --amber-bg:#fff8c5;
+    --red:#cf222e; --red-bg:#ffebe9;
+    --violet:#8250df; --violet-bg:#fbefff;
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
     --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:radial-gradient(circle at 50% -20%,#16345b 0,transparent 42%),var(--bg);color:var(--ink);font:400 15px/1.55 var(--font)}
-  button{font:inherit}
-  .site-topbar{display:flex;align-items:center;justify-content:center;height:64px;padding:0 26px;border-bottom:1px solid #e5e7eb;background:#ffffff;position:sticky;top:0;z-index:20}
-  .brand{position:absolute;left:26px;color:#141414;text-decoration:none;font-weight:750;font-size:15.9px}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font:400 13.5px/1.52 var(--font);
+    display:flex;flex-direction:column;min-height:100vh;
+    word-break:keep-all;
+  }
+  button,input{font:inherit}
+  :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+  /* ── 1. 사이트 통일 화이트 상단바 (예전 헤더 복원) ── */
+  .site-topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:center;
+    height:60px;padding:0 26px;
+    background:#ffffff;border-bottom:1px solid var(--line-soft);
+  }
+  .brand{position:absolute;left:26px;color:#141414;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:.01em}
   .nav{display:flex;gap:24px;align-items:center}
-  .nav a{color:#141414;text-decoration:none;font-size:13px;font-weight:650}
-  .scope-chip{border:1px solid rgba(244,182,79,.55);color:var(--amber);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:750}
-  .wrap{width:min(1280px,calc(100% - 36px));margin:0 auto;padding:44px 0 70px}
-  .eyebrow{margin:0 0 8px;color:var(--cyan);font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-  h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:0;max-width:900px}
-  .lead{max-width:790px;color:var(--mut);font-size:16px;margin:16px 0 0}
-  .scope{margin:22px 0 28px;padding:13px 16px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:9px;background:rgba(13,27,45,.72);color:#c4d2e1;font-size:13px}
-  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(13,27,45,.88)}
-  .scenario-group{display:flex;gap:7px;flex-wrap:wrap;margin-right:auto}
-  .scenario,.control{border:1px solid var(--line);background:var(--panel2);color:var(--mut);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:700;font-size:13px}
-  .scenario:hover,.control:hover{border-color:var(--blue);color:var(--ink)}
-  .scenario.active{background:var(--blue);border-color:var(--blue);color:#06101e}
-  .control.primary{background:var(--cyan);border-color:var(--cyan);color:#041512}
-  .pipeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:22px 0;overflow-x:auto;padding:4px 1px 12px}
-  .pipe-step{min-width:126px;position:relative;padding-right:24px}
-  .pipe-step:not(:last-child)::after{content:"→";position:absolute;right:6px;top:25px;color:#4f6883;font:700 18px var(--mono)}
-  .pipe-node{width:100%;min-height:68px;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px;transition:.25s ease}
-  .pipe-node small{display:block;color:var(--mut);font:650 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-  .pipe-node b{display:block;margin-top:5px;font-size:13px;line-height:1.3}
-  .pipe-step.done .pipe-node{border-color:rgba(69,212,131,.6);background:rgba(69,212,131,.08)}
-  .pipe-step.active .pipe-node{border-color:var(--blue);box-shadow:0 0 0 3px rgba(94,160,255,.14);transform:translateY(-2px)}
-  .pipe-step.blocked .pipe-node{border-color:var(--red);background:rgba(255,111,120,.1)}
-  .workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr);gap:16px}
-  .card{border:1px solid var(--line);border-radius:14px;background:rgba(13,27,45,.92);padding:18px}
-  .card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}
-  .card-title h2,.card-title h3{margin:0;font-size:14px;letter-spacing:.02em}
-  .status{border-radius:999px;padding:3px 9px;font:700 11px var(--mono);background:#172b43;color:var(--mut)}
-  .status.running{color:var(--blue)} .status.ok{color:var(--green)} .status.warn{color:var(--amber)} .status.bad{color:var(--red)}
-  .cluster{display:grid;grid-template-columns:190px 1fr;gap:14px;min-height:355px}
-  .traffic{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #34506e;border-radius:12px;background:rgba(18,36,58,.55);text-align:center;padding:12px}
-  .traffic-icon{font-size:34px;margin-bottom:8px}.traffic b{font-size:13px}.traffic span{color:var(--mut);font-size:11px;margin-top:5px}
-  .traffic-arrow{color:var(--cyan);font:700 22px var(--mono);margin:12px 0}
-  .aks{border:1px solid #34506e;border-radius:12px;padding:14px;background:rgba(7,17,31,.48)}
-  .aks-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}
-  .aks-head b{font-size:13px}.aks-head span{color:var(--mut);font:600 11px var(--mono)}
-  .nodepool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .worker{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:132px;background:var(--panel2)}
-  .worker-head{display:flex;justify-content:space-between;color:var(--mut);font:650 10px var(--mono);margin-bottom:9px}
-  .pods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .pod{height:42px;border-radius:7px;border:1px solid #42617f;background:#18314e;display:flex;align-items:center;justify-content:center;text-align:center;color:#b8c9db;font:700 9px/1.15 var(--mono);transition:.25s ease}
-  .pod.old{border-color:#526b85}.pod.new{border-color:var(--cyan);color:var(--cyan);background:rgba(66,211,197,.08)}
-  .pod.ready{border-color:var(--green);color:var(--green);background:rgba(69,212,131,.09)}
-  .pod.failed{border-color:var(--red);color:var(--red);background:rgba(255,111,120,.1);animation:shake .35s ease}
-  .pod.scale{border-color:var(--violet);color:#c8b2ff;background:rgba(173,134,255,.1)}
-  .empty{opacity:.28;border-style:dashed;background:transparent}
+  .nav a{color:#141414;text-decoration:none;font-size:13.5px;font-weight:600}
+  .nav a:hover{color:var(--navy)}
+
+  /* ── 2. 메인 컨테이너 (사이드바 없는 풀와이드 도구 레이아웃) ── */
+  .shell{
+    flex:1;width:min(1340px,calc(100% - 32px));margin:0 auto;
+    padding:18px 0 28px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  }
+
+  /* 도구 서브바 (GitHub Actions 실행 헤더 느낌) */
+  .app-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .app-title-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+  .app-repo{
+    display:inline-flex;align-items:center;gap:7px;
+    font:700 14.5px var(--mono);color:var(--ink);letter-spacing:-.01em;
+  }
+  .app-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+  .app-dot.bad{background:var(--red)}
+  .app-dot.warn{background:var(--amber)}
+  .app-dot.run{background:var(--blue)}
+  .scope-chip{
+    border:1px solid var(--line);background:#ffffff;color:var(--mut);
+    border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600;white-space:nowrap;
+  }
+  .app-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  .btn-drawer{
+    border:1px solid var(--line);background:#ffffff;color:var(--ink);
+    border-radius:6px;padding:5px 11px;font:600 12px var(--mono);cursor:pointer;white-space:nowrap;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .btn-drawer:hover{background:var(--subtle);border-color:#afb8c1}
+  .btn-drawer.open{border-color:var(--navy);background:#eef3fb;color:var(--navy)}
+
+  .pb-group{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#ffffff}
+  .pb-btn{
+    border:none;border-right:1px solid var(--line);background:#ffffff;color:var(--ink);
+    padding:5px 10px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;
+  }
+  .pb-btn:last-child{border-right:none}
+  .pb-btn:hover{background:var(--subtle)}
+  .pb-btn.primary{background:#1f2328;color:#ffffff}
+  .pb-btn.primary:hover{background:#32383f}
+
+  /* ── 3. 상단 1줄 트리거 바 (프리셋 + 직접 망가뜨리기) ── */
+  .trigger-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#ffffff;
+  }
+  .preset-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .bar-tag{font:600 11px var(--font);color:var(--dim);margin-right:4px}
+  .scenario{
+    border:1px solid transparent;background:transparent;color:var(--mut);
+    border-radius:6px;padding:5px 10px;cursor:pointer;font-weight:650;font-size:12.5px;
+    transition:background .12s ease,color .12s ease,border-color .12s ease;
+  }
+  .scenario:hover{background:var(--subtle);color:var(--ink)}
+  .scenario.active{background:#eef3fb;border-color:#b8cceb;color:var(--navy)}
+  .more-box{display:inline-flex;align-items:center;gap:5px}
+  .more-toggle{
+    border:1px dashed var(--line);background:transparent;color:var(--mut);
+    border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;
+  }
+  .more-toggle:hover{border-color:#8c959f;color:var(--ink)}
+  .more-items{display:none;gap:4px;align-items:center}
+  .more-box.open .more-items{display:inline-flex}
+
+  .pr-builder{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .cause-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:var(--subtle);border-radius:6px;
+    padding:4px 9px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;
+  }
+  .cause-chip:hover{border-color:#8c959f}
+  .cause-chip input{accent-color:var(--navy);margin:0;cursor:pointer}
+  .cause-chip.on{border-color:#d4a72c;background:var(--amber-bg);color:#4d2d00}
+  .deploy-custom{
+    border:1px solid var(--navy);background:var(--navy);color:#ffffff;
+    border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .deploy-custom:hover{background:#102b57}
+
+  /* PR Diff 1줄 미리보기 (직접 망가뜨리기 체크 시 노출) */
+  .pr-diff-bar{
+    display:none;align-items:center;gap:8px;flex-wrap:wrap;
+    width:100%;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);
+    font:500 11.5px var(--mono);color:var(--mut);
+  }
+  .pr-diff-bar.show{display:flex}
+  .pr-diff-lbl{font:700 10.5px var(--mono);color:var(--dim);letter-spacing:.03em}
+  .diff-pill{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:2px 8px;border-radius:5px;border:1px solid var(--line);background:var(--subtle);
+    font:500 11px var(--mono);color:var(--ink);
+  }
+  .diff-file{color:var(--mut);font-weight:600}
+  .diff-del{color:var(--red);background:var(--red-bg);padding:0 4px;border-radius:3px}
+  .diff-add{color:var(--green);background:var(--green-bg);padding:0 4px;border-radius:3px}
+  .diff-warn{color:var(--amber);background:var(--amber-bg);padding:0 4px;border-radius:3px}
+
+  /* ── 4. 중앙 메인 1-캔버스 (GitHub Actions + Argo CD 라이트 톤) ── */
+  .flow-canvas{
+    border:1px solid var(--line);border-radius:8px;background:#ffffff;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+
+  /* 상단 판정 요약 스트립 */
+  .verdict-strip{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 16px;background:var(--subtle);border-bottom:1px solid var(--line);
+  }
+  .verdict-main{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;min-width:0;flex:1}
+  .status{
+    font:700 11px var(--mono);padding:2px 7px;border-radius:5px;
+    background:#eaeef2;color:var(--mut);white-space:nowrap;flex-shrink:0;
+  }
+  .status.running{background:var(--blue-bg);color:var(--blue)}
+  .status.ok{background:var(--green-bg);color:var(--green)}
+  .status.warn{background:var(--amber-bg);color:var(--amber)}
+  .status.bad{background:var(--red-bg);color:var(--red)}
+  #stepTitle{margin:0;font-size:15px;font-weight:750;color:var(--ink)}
+  #stepDesc{margin:0;font-size:12.5px;color:var(--mut)}
+  .verdict-checks{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+  .chk-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:500}
+  .chk-item.pass{color:var(--green)}
+  .chk-item.fail{color:var(--red);font-weight:650}
+  .chk-item.warn{color:var(--amber)}
+
+  .custom-banner{
+    display:none;padding:7px 16px;border-bottom:1px solid #ead48a;
+    background:var(--amber-bg);color:#4d2d00;font-size:12px;
+  }
+  .custom-banner.show{display:block}
+
+  /* 캔버스 본체: 중첩 박스 없이 플랫 1px 분할 */
+  .canvas-body{
+    display:grid;
+    grid-template-columns:minmax(0,1.22fr) 54px minmax(0,1fr);
+    align-items:stretch;
+  }
+
+  .dag-zone,.cluster-zone{
+    padding:16px;display:flex;flex-direction:column;min-width:0;
+  }
+  .zone-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .zone-title{font-size:12.5px;font-weight:750;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+  .zone-title small{font:500 11px var(--mono);color:var(--dim)}
+  .badge-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tbadge{
+    font:600 11px var(--mono);padding:2px 7px;border-radius:5px;
+    border:1px solid var(--line);background:var(--subtle);color:var(--mut);white-space:nowrap;
+  }
+  .tbadge.ok{border-color:#a7e3b9;background:var(--green-bg);color:var(--green)}
+  .tbadge.bad{border-color:#f6b4b8;background:var(--red-bg);color:var(--red)}
+  .tbadge.warn{border-color:#ebd07a;background:var(--amber-bg);color:var(--amber)}
+  .tbadge.run{border-color:#9cd1ff;background:var(--blue-bg);color:var(--blue)}
+
+  /* GitHub Actions 5개 Job DAG */
+  .dag-track{
+    display:grid;
+    grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr 20px 1fr;
+    align-items:stretch;
+    margin:auto 0;
+  }
+  .dag-node{
+    width:100%;text-align:left;font-family:inherit;cursor:pointer;
+    border:1px solid var(--line);border-radius:7px;background:#ffffff;
+    padding:10px 9px;display:flex;flex-direction:column;gap:4px;min-width:0;
+    transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .dag-node:hover{border-color:var(--blue);box-shadow:0 1px 4px rgba(9,105,218,.12)}
+  .dag-node.st-success{border-color:#a7e3b9}
+  .dag-node.st-running{border-color:var(--blue);background:#f5faff}
+  .dag-node.st-failure{border-color:#e58a90;background:#fff8f8}
+  .dag-node.st-warning{border-color:#e2c05c;background:#fffdf0}
+  .dag-node.st-skipped{opacity:.52;border-style:dashed;background:var(--subtle)}
+  .dag-runner{font:500 9.5px var(--mono);color:var(--dim);margin-top:auto;padding-top:3px}
+
+  .dag-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .dag-dot{
+    width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font:700 10px var(--mono);flex-shrink:0;
+  }
+  .st-success .dag-dot{background:var(--green);color:#ffffff}
+  .st-failure .dag-dot{background:var(--red);color:#ffffff}
+  .st-running .dag-dot{background:var(--blue);color:#ffffff}
+  .st-warning .dag-dot{background:var(--amber);color:#ffffff}
+  .st-skipped .dag-dot,.st-queued .dag-dot{background:#eaeef2;color:var(--mut)}
+  .dag-state{font:600 10px var(--mono);color:var(--dim)}
+  .st-success .dag-state{color:var(--green)}
+  .st-failure .dag-state{color:var(--red)}
+  .st-running .dag-state{color:var(--blue)}
+  .st-warning .dag-state{color:var(--amber)}
+  .dag-name{font:700 12px var(--mono);color:var(--ink);margin-top:2px}
+  .dag-sub{font-size:11px;color:var(--mut);line-height:1.35}
+  .dag-steps{margin-top:4px;padding-top:5px;border-top:1px solid var(--line-soft);display:grid;gap:3px}
+  .dag-step{font:500 10px/1.35 var(--mono);color:var(--mut);word-break:break-word}
+  .dag-step.s-ok{color:var(--green)}.dag-step.s-fail{color:var(--red);font-weight:600}.dag-step.s-warn{color:var(--amber)}
+
+  .dag-edge{display:flex;align-items:center;justify-content:center;min-width:0}
+  .dag-edge svg{width:20px;height:16px;display:block;overflow:visible}
+  .edge-line{stroke:#c6cdd5;stroke-width:1.6;fill:none}
+  .dag-edge.e-ok .edge-line{stroke:var(--green)}
+  .dag-edge.e-run .edge-line{stroke:var(--blue)}
+  .dag-edge.e-bad .edge-line{stroke:var(--red)}
+  .dag-edge.e-warn .edge-line{stroke:var(--amber)}
+  .dag-edge.e-skip .edge-line{stroke:#c6cdd5;stroke-dasharray:3 3}
+
+  .dag-foot{
+    margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .cmd-inline{
+    font:500 11px var(--mono);color:#24292f;background:var(--subtle);border:1px solid var(--line-soft);
+    border-radius:5px;padding:3px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .gha-note{font-size:11.5px;color:var(--mut)}
+
+  /* 중앙 브리지 (Actions -> Cluster) */
+  .bridge{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);
+    background:var(--subtle);padding:6px 4px;
+  }
+  .bridge-line{width:34px;height:1.8px;background:#adb5bd;position:relative}
+  .bridge-line::after{
+    content:"";position:absolute;right:0;top:-3.6px;
+    border-left:6px solid #adb5bd;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;
+  }
+  .bridge.b-ok .bridge-line{background:var(--green)}
+  .bridge.b-ok .bridge-line::after{border-left-color:var(--green)}
+  .bridge.b-run .bridge-line{background:var(--blue)}
+  .bridge.b-run .bridge-line::after{border-left-color:var(--blue)}
+  .bridge.b-bad .bridge-line{background:var(--red)}
+  .bridge.b-bad .bridge-line::after{border-left-color:var(--red)}
+  .bridge.b-warn .bridge-line{background:var(--amber)}
+  .bridge.b-warn .bridge-line::after{border-left-color:var(--amber)}
+  .bridge.b-skip .bridge-line{background:repeating-linear-gradient(90deg,#adb5bd 0 4px,transparent 4px 8px)}
+  .bridge-tag{font:700 9px var(--mono);letter-spacing:.03em;color:var(--dim);text-align:center}
+  .bridge.b-ok .bridge-tag{color:var(--green)}
+  .bridge.b-bad .bridge-tag{color:var(--red)}
+  .bridge.b-warn .bridge-tag{color:var(--amber)}
+  .bridge.b-run .bridge-tag{color:var(--blue)}
+
+  /* 우측: Argo CD + AKS 리소스 트리 */
+  .traffic-strip{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    padding:7px 10px;border:1px solid var(--line-soft);border-radius:6px;background:var(--subtle);
+    margin-bottom:10px;font-size:11.5px;color:var(--mut);
+  }
+  .traffic-strip b{color:var(--ink)}
+  .traffic-strip.outage{border-color:#f6b4b8;background:var(--red-bg);color:var(--red)}
+  .traffic-strip.outage b{color:var(--red)}
+  .traffic-meta{font:600 10.5px var(--mono);color:var(--ink)}
+  .traffic-strip.outage .traffic-meta{color:var(--red)}
+
+  .argo-tree{display:flex;flex-direction:column;gap:8px;flex:1}
+  .argo-app{
+    border:1px solid var(--line);border-radius:6px;background:var(--subtle);padding:7px 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  }
+  .argo-kind{font:600 10px var(--mono);color:var(--mut);margin-right:6px}
+  .argo-name{font:700 12px var(--mono);color:var(--ink)}
+  .argo-meta{font:500 10.5px var(--mono);color:var(--mut)}
+  .argo-branch{padding-left:14px;border-left:1.5px solid var(--line);margin-left:8px;display:flex;flex-direction:column;gap:7px}
+  .argo-leaf{
+    border:1px solid var(--line);border-radius:6px;background:#ffffff;padding:6px 9px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    font:500 11px var(--mono);color:var(--mut);
+  }
+  .argo-leaf.lf-ok{border-color:#a7e3b9}
+  .argo-leaf.lf-warn{border-color:#e2c05c;background:#fffdf0;color:var(--amber)}
+  .argo-leaf.lf-bad{border-color:#f0a3a8;background:#fff8f8;color:var(--red)}
+  .argo-leaf b{color:var(--ink);font-weight:700}
+  .argo-leaf.lf-bad b{color:var(--red)}
+  .argo-rs{
+    border:1px solid var(--line);border-radius:6px;background:#ffffff;padding:8px 10px;min-width:0;
+  }
+  .argo-rs.rs-ok{border-color:#a7e3b9}
+  .argo-rs.rs-warn{border-color:#e2c05c}
+  .argo-rs.rs-bad{border-color:#f0a3a8;background:#fff8f8}
+  .argo-rs-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .pod-grid{display:flex;flex-wrap:wrap;gap:5px}
+
+  .btn-diff{
+    border:1px solid #d4a72c;background:var(--amber-bg);color:#4d2d00;
+    border-radius:5px;padding:2px 8px;font:600 11px var(--mono);cursor:pointer;white-space:nowrap;
+  }
+  .btn-diff:hover{background:#fae596}
+  .btn-diff[hidden]{display:none}
+  .argo-diff-box{
+    display:none;margin-bottom:10px;border:1px solid var(--line);border-radius:6px;
+    overflow:hidden;background:#0d1117;font:11px/1.55 var(--mono);color:#c9d1d9;
+  }
+  .argo-diff-box.show{display:block}
+  .argo-diff-head{padding:5px 10px;background:#161b22;border-bottom:1px solid #30363d;color:#8b949e;font-size:10.5px}
+  .argo-diff-body{padding:7px 10px;display:grid;gap:2px}
+  .ad-del{color:#ffa198;background:rgba(248,81,73,.16);padding:0 5px;border-radius:3px}
+  .ad-add{color:#7ee787;background:rgba(46,160,67,.16);padding:0 5px;border-radius:3px}
+  .ad-note{padding:6px 10px;border-top:1px solid #30363d;background:#161b22;color:#d2a8ff;font:500 11px/1.45 var(--font)}
+
+  .pod-chip{
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:var(--mono);
+    padding:3px 7px;border-radius:5px;border:1px solid var(--line);background:var(--subtle);
+    font-size:10.5px;font-weight:600;color:var(--ink);
+  }
+  .pod-chip:hover{border-color:var(--blue)}
+  .pod-chip.is-picked{box-shadow:0 0 0 2px rgba(9,105,218,.28)}
+  .pod-event-bar{
+    margin-top:9px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:6px;
+    background:var(--subtle);font:500 11px/1.45 var(--mono);color:var(--mut);word-break:break-word;
+  }
+  .pod-event-bar strong{color:var(--ink)}
+  .pod-event-bar.ev-bad{border-color:#f0a3a8;background:#fff8f8;color:var(--red)}
+  .pod-event-bar.ev-bad strong{color:var(--red)}
+  .pod-event-bar.ev-warn{border-color:#ebd07a;background:var(--amber-bg);color:#4d2d00}
+  .pod-chip small{color:var(--dim);font-weight:500}
+  .pod-chip.p-ok{border-color:#a7e3b9;background:var(--green-bg);color:var(--green)}
+  .pod-chip.p-new{border-color:#9cd1ff;background:var(--blue-bg);color:var(--blue)}
+  .pod-chip.p-scale{border-color:#d2b8ff;background:var(--violet-bg);color:var(--violet)}
+  .pod-chip.p-bad{border-color:#f0a3a8;background:var(--red-bg);color:var(--red);animation:shake .35s ease}
+  .pod-chip.p-down{border-style:dashed;border-color:#f0a3a8;background:#fff8f8;color:var(--red)}
+  .pod-chip.p-warn{border-color:#ebd07a;background:var(--amber-bg);color:var(--amber)}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  .detail-grid{display:grid;gap:12px}
-  .detail-block{border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(7,17,31,.45)}
-  .detail-block label{display:block;color:var(--mut);font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-  #stepTitle{font-size:20px;line-height:1.28;margin:0 0 7px}#stepDesc{margin:0;color:#bac9d8;font-size:13px}
-  .command{font:12px/1.55 var(--mono);color:#9fd0ff;white-space:pre-wrap;word-break:break-word}
-  .checks{display:grid;gap:7px}.check{display:flex;gap:8px;color:#bdcad8;font-size:12px}.check::before{content:"○";color:var(--mut)}
-  .check.pass::before{content:"✓";color:var(--green)}.check.fail::before{content:"×";color:var(--red)}.check.warn::before{content:"!";color:var(--amber)}
-  .log{margin-top:16px;min-height:154px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#030a13;padding:12px;font:11px/1.6 var(--mono);color:#98adc4}
-  .log-line{display:block}.log-line strong{color:var(--cyan);font-weight:600}.log-line.bad{color:#ff9aa1}.log-line.warn{color:#ffd080}
-  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-  .principle{border:1px solid var(--line);border-radius:12px;padding:15px;background:rgba(13,27,45,.75)}
-  .principle b{display:block;font-size:13px;margin-bottom:5px}.principle p{margin:0;color:var(--mut);font-size:12px}
-  .principle i{display:block;color:var(--cyan);font:700 11px var(--mono);font-style:normal;margin-bottom:8px}
+  .argo-note{margin-top:10px;font-size:11.5px;color:var(--mut);line-height:1.48}
 
-  .codecard{margin-top:20px}
-  .codecard .card-title{align-items:flex-start;flex-wrap:wrap}
-  .codenote{display:block;margin-top:4px;color:var(--mut);font:400 11px var(--font);font-weight:400}
-  .code-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-  .code-tab{border:1px solid var(--line);background:var(--panel2);color:var(--mut);border-radius:8px;padding:6px 11px;font:600 12px var(--mono);cursor:pointer}
-  .code-tab:hover{border-color:var(--blue);color:var(--ink)}
-  .code-tab.on{background:var(--blue);border-color:var(--blue);color:#06101e}
-  .code-body{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#030a13;padding:10px 0;font:12px/1.6 var(--mono)}
+  /* ── 5. 하단 설계 판단 3개 카드 (담백한 에디토리얼 3열) ── */
+  .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .principle{
+    border:1px solid var(--line);border-radius:8px;padding:14px 15px;background:#ffffff;
+    display:flex;flex-direction:column;gap:7px;min-width:0;
+    transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .principle.is-linked{border-color:var(--navy);box-shadow:0 0 0 1px rgba(23,60,120,.2)}
+  .principle.is-off{border-color:var(--red);background:#fffafa;box-shadow:0 0 0 1px rgba(207,34,46,.18)}
+  .principle-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .principle-num{color:var(--mut);font:600 11px var(--mono)}
+  .principle.is-linked .principle-num{color:var(--navy);font-weight:700}
+  .principle.is-off .principle-num{color:var(--red);font-weight:700}
+  .principle b{display:block;font-size:13.5px;line-height:1.4;color:var(--ink)}
+  .principle p{margin:0;color:var(--mut);font-size:12px;line-height:1.52;flex:1}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line-soft)}
+  .switch-label{font-size:12px;font-weight:600;color:var(--ink)}
+  .principle.is-off .switch-label{color:var(--red)}
+  .toggle-btn{
+    position:relative;width:38px;height:20px;border-radius:999px;border:1px solid #afb8c1;
+    background:#eaeef2;cursor:pointer;padding:0;flex-shrink:0;transition:background .15s ease,border-color .15s ease;
+  }
+  .toggle-btn::after{
+    content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s ease;
+  }
+  .toggle-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .toggle-btn[aria-pressed="true"]::after{transform:translateX(18px)}
+
+  /* ── 6. 슬라이드-오버 기술 인스펙터 (안쪽 코드/로그만 다크 에디터 대비) ── */
+  .drawer-backdrop{
+    position:fixed;inset:0;z-index:40;background:rgba(15,23,42,.38);
+    opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .drawer-backdrop.open{opacity:1;pointer-events:auto}
+  .tech-drawer{
+    position:fixed;top:0;right:0;bottom:0;z-index:50;
+    width:min(660px,100vw);background:#ffffff;border-left:1px solid var(--line);
+    box-shadow:-12px 0 36px rgba(15,23,42,.18);
+    display:flex;flex-direction:column;
+    transform:translateX(100%);transition:transform .2s ease;
+  }
+  .tech-drawer.open{transform:translateX(0)}
+  .td-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;border-bottom:1px solid var(--line);background:var(--subtle);flex-shrink:0;
+  }
+  .td-tabs{display:flex;gap:6px}
+  .td-tab{
+    border:1px solid var(--line);background:#ffffff;color:var(--mut);
+    border-radius:6px;padding:5px 11px;font:600 12px var(--mono);cursor:pointer;
+  }
+  .td-tab.on{background:#1f2328;border-color:#1f2328;color:#ffffff}
+  .td-close{
+    width:28px;height:28px;border-radius:6px;border:1px solid var(--line);
+    background:#ffffff;color:var(--ink);font-size:16px;cursor:pointer;line-height:1;
+  }
+  .td-close:hover{background:var(--subtle)}
+  .td-panel{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}
+  .td-panel.on{display:flex}
+
+  .code-head{padding:10px 16px;border-bottom:1px solid var(--line);background:#ffffff;flex-shrink:0}
+  .codenote{display:block;font-size:11.5px;color:var(--mut);margin-bottom:8px}
+  .code-tabs{display:flex;flex-wrap:wrap;gap:5px}
+  .code-tab{border:1px solid var(--line);background:var(--subtle);color:var(--mut);border-radius:6px;padding:4px 9px;font:600 11.5px var(--mono);cursor:pointer}
+  .code-tab:hover{color:var(--ink);border-color:#8c959f}
+  .code-tab.on{background:var(--navy);border-color:var(--navy);color:#ffffff}
+  .code-body{position:relative;flex:1;min-height:0;overflow:auto;padding:10px 0;font:12px/1.6 var(--mono);background:#0d1117;color:#e6edf3}
   .cl{display:flex;padding:0 14px;white-space:pre}
-  .cl.hl{background:rgba(94,160,255,.14);box-shadow:inset 3px 0 0 var(--blue)}
-  .cl .cn{flex:none;width:34px;color:#4f6883;user-select:none;text-align:right;margin-right:14px}
-  .cl .ct{color:#c3d3e4}
+  .cl.hl{background:rgba(56,139,253,.18);box-shadow:inset 3px 0 0 #58a6ff}
+  .cl .cn{flex:none;width:32px;color:#6e7681;user-select:none;text-align:right;margin-right:12px}
+  .cl .ct{color:#e6edf3}
 
-  @media(max-width:900px){.workspace{grid-template-columns:1fr}.cluster{grid-template-columns:1fr}.traffic{min-height:110px}.nodepool{grid-template-columns:1fr 1fr}.principles{grid-template-columns:1fr 1fr}.brand{position:static;margin-right:auto}.site-topbar{justify-content:flex-end}}
-  @media(max-width:560px){.wrap{width:min(100% - 24px,1280px);padding-top:28px}.nodepool,.principles{grid-template-columns:1fr}.scope-chip{display:none}.scenario,.control{padding:7px 10px;font-size:12px}}
+  .log-wrap{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;background:#0d1117;color:#c9d1d9}
+  .log-cmd-box{border:1px solid #30363d;border-radius:6px;padding:10px 12px;background:#161b22}
+  .log-cmd-box label{display:block;font:600 10px var(--mono);color:#8b949e;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+  .command{font:12px/1.55 var(--mono);color:#79c0ff;white-space:pre-wrap;word-break:break-word}
+  .log{font:12px/1.65 var(--mono);color:#c9d1d9}
+  .log-line{display:block}.log-line strong{color:#79c0ff;font-weight:600}.log-line.bad{color:#ffa198}.log-line.warn{color:#e3b341}
+
+  /* ── 7. 하단 구현 범위 + 푸터 ── */
+  .statusbar{
+    margin-top:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:12px 26px;background:#ffffff;border-top:1px solid var(--line-soft);font-size:12px;color:var(--mut);
+  }
+  .scope-line{flex:1;min-width:0;line-height:1.5}
+  .scope-line b{color:var(--ink)}
+  .footer-links{display:flex;align-items:center;gap:18px;flex-shrink:0}
+  .footer-links a{color:var(--mut);text-decoration:none;font-weight:600}
+  .footer-links a:hover{color:var(--ink)}
+
+  /* ── 반응형 (태블릿 / 360px 가로 스크롤 0) ── */
+  @media(max-width:1100px){
+    .canvas-body{grid-template-columns:1fr}
+    .bridge{
+      flex-direction:row;border-left:none;border-right:none;
+      border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+      padding:8px;gap:8px;
+    }
+    .bridge-line{width:1.8px;height:18px}
+    .bridge-line::after{right:auto;left:-3.6px;top:auto;bottom:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:6px solid #adb5bd;border-bottom:none}
+    .bridge.b-ok .bridge-line::after{border-top-color:var(--green);border-left-color:transparent}
+    .bridge.b-bad .bridge-line::after{border-top-color:var(--red);border-left-color:transparent}
+    .bridge.b-warn .bridge-line::after{border-top-color:var(--amber);border-left-color:transparent}
+    .bridge.b-run .bridge-line::after{border-top-color:var(--blue);border-left-color:transparent}
+    .principles{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .dag-track{grid-template-columns:1fr;gap:4px}
+    .dag-edge{height:16px}
+    .dag-edge svg{transform:rotate(90deg)}
+    .brand{position:static;margin-right:auto}
+    .site-topbar{justify-content:flex-end;padding:0 16px}
+  }
+  @media(max-width:560px){
+    .shell{width:calc(100% - 20px);padding:12px 0 20px}
+    .trigger-bar{padding:10px}
+    .pr-builder{width:100%}
+    .deploy-custom{width:100%;text-align:center}
+    .dag-zone,.cluster-zone{padding:12px}
+    .verdict-strip{padding:10px 12px}
+    .argo-branch{padding-left:10px;margin-left:4px}
+    .statusbar{padding:12px 14px;flex-direction:column;align-items:flex-start;gap:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
 </style>
 </head>
 <body>
+
 <header class="site-topbar">
   <a class="brand" href="../index.html">이준석</a>
-  <nav class="nav"><a href="lab.html">Personal Lab</a><a href="../index.html">Home</a></nav>
+  <nav class="nav" aria-label="사이트 이동">
+    <a href="lab.html">Lab</a>
+    <a href="../index.html">Home</a>
+  </nav>
 </header>
-<main class="wrap">
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-    <p class="eyebrow" style="margin:0;">K8s · CI/CD · IaC</p>
-    <span class="scope-chip">개인 학습 · 인터랙티브 프로토타입</span>
-  </div>
-  <h1>Terraform · K8s · GitOps<br>배포 파이프라인</h1>
-  <p class="lead">코드 변경부터 정책 검사, OIDC 인증, AKS 롤링 업데이트와 장애 복구까지 한 흐름으로 재생합니다. 시나리오를 바꾸면 배포 게이트와 클러스터 상태가 함께 달라집니다.</p>
-  <div class="scope"><b>구현 범위</b> — 공개 아키텍처와 개인 학습 내용을 바탕으로 만든 브라우저 시뮬레이터입니다. Terraform·Kubernetes·GitHub Actions를 프로덕션에서 구축·운영했다는 의미가 아니며, 배포 설계의 핵심 판단과 실패 처리를 검증하기 위한 가상 환경입니다.</div>
 
-  <section class="toolbar" aria-label="시뮬레이션 제어">
-    <div class="scenario-group" id="scenarios">
-      <button class="scenario active" data-scenario="normal">정상 배포</button>
-      <button class="scenario" data-scenario="probe">Probe 실패</button>
-      <button class="scenario" data-scenario="drift">Terraform Drift</button>
-      <button class="scenario" data-scenario="traffic">트래픽 급증</button>
+<main class="shell">
+  <!-- 1줄 도구 상단바 (GitHub Actions 스타일, 큰 블로그 제목 없음) -->
+  <div class="app-bar">
+    <div class="app-title-group">
+      <span class="app-repo"><span class="app-dot" id="topDot"></span>platform-api / deploy-production.yml</span>
+      <span class="scope-chip">직접 구현 · 가상 데이터</span>
     </div>
-    <button class="control" id="prev">← 이전</button>
-    <button class="control primary" id="play">▶ 전체 재생</button>
-    <button class="control" id="next">다음 →</button>
+    <div class="app-actions">
+      <button class="btn-drawer" type="button" id="openDrawer" aria-expanded="false">&lt;/&gt; 코드 · 로그</button>
+      <div class="pb-group" aria-label="재생 제어">
+        <button class="pb-btn" type="button" id="prev" aria-label="이전 단계">←</button>
+        <button class="pb-btn primary" type="button" id="play">▶ 재생</button>
+        <button class="pb-btn" type="button" id="next" aria-label="다음 단계">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1줄 트리거 바 (대표 프리셋 + 직접 망가뜨리기 8조합) -->
+  <section class="trigger-bar" aria-label="시나리오 및 직접 망가뜨리기 제어">
+    <div class="preset-bar" id="scenarios">
+      <span class="bar-tag">대표</span>
+      <button class="scenario active" type="button" data-scenario="probe">Probe 실패</button>
+      <button class="scenario" type="button" data-scenario="drift">Drift 차단</button>
+      <button class="scenario" type="button" data-scenario="normal">정상 배포</button>
+      <div class="more-box" id="moreBox">
+        <button class="more-toggle" type="button" id="moreToggle" aria-expanded="false">더 해보기 ▾</button>
+        <div class="more-items">
+          <button class="scenario" type="button" data-scenario="traffic">트래픽 급증</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr-builder" aria-label="원인 조합 직접 배포">
+      <span class="bar-tag">직접 망가뜨리기</span>
+      <label class="cause-chip"><input type="checkbox" id="causeBug">버그 이미지</label>
+      <label class="cause-chip"><input type="checkbox" id="causeSsh">22번 포트 열기</label>
+      <label class="cause-chip"><input type="checkbox" id="causeTraffic">트래픽 증가</label>
+      <button class="deploy-custom" type="button" id="deployCustom">배포 실행</button>
+    </div>
+    <div class="pr-diff-bar" id="prDiffBar" aria-live="polite"></div>
   </section>
 
-  <div class="pipeline" id="pipeline" aria-label="배포 파이프라인 단계"></div>
+  <!-- 중앙 1-캔버스: GitHub Actions DAG ──▶ 브리지 ──▶ Argo CD · AKS -->
+  <section class="flow-canvas" aria-label="배포 파이프라인 및 클러스터 라이브 캔버스">
+    <div class="verdict-strip">
+      <div class="verdict-main">
+        <span class="status" id="gateStatus">대기</span>
+        <h2 id="stepTitle">시나리오를 선택하세요</h2>
+        <p id="stepDesc">위에서 원인을 골라 배포하거나 아래 판단 스위치를 꺼 보세요.</p>
+      </div>
+      <div class="verdict-checks" id="checks"></div>
+    </div>
+    <div class="custom-banner" id="customBanner" aria-live="polite"></div>
 
-  <section class="workspace">
-    <article class="card">
-      <div class="card-title"><h2>AKS 배포 상태</h2><span class="status" id="clusterStatus">대기</span></div>
-      <div class="cluster">
-        <div class="traffic">
-          <div class="traffic-icon">⇄</div><b>Application Gateway</b><span id="trafficLabel">요청 240 RPM</span>
-          <div class="traffic-arrow">↓</div><b>Service</b><span>ready endpoint에만 전달</span>
-        </div>
-        <div class="aks">
-          <div class="aks-head"><b>AKS · production</b><span id="replicaLabel">replicas 3 / ready 3</span></div>
-          <div class="nodepool">
-            <div class="worker"><div class="worker-head"><span>NODE-01</span><span id="node1State">Ready</span></div><div class="pods" id="node1Pods"></div></div>
-            <div class="worker"><div class="worker-head"><span>NODE-02</span><span id="node2State">Ready</span></div><div class="pods" id="node2Pods"></div></div>
+    <div class="canvas-body">
+      <!-- 좌: GitHub Actions DAG -->
+      <div class="dag-zone">
+        <div class="zone-head">
+          <span class="zone-title">GitHub Actions <small>commit 8f31c2a</small></span>
+          <div class="badge-row">
+            <span class="tbadge" id="ghaRunBadge">Queued</span>
           </div>
         </div>
+        <div class="dag-track" id="dagTrack" aria-label="GitHub Actions 작업 흐름"></div>
+        <div class="dag-foot">
+          <span class="cmd-inline" id="cmdInline">$ workflow_dispatch</span>
+          <span class="gha-note" id="ghaNote">각 job의 needs 의존성과 step 결과에 따라 실시간으로 갱신됩니다.</span>
+        </div>
       </div>
-      <div class="log" id="log" aria-live="polite"></div>
+
+      <!-- 중앙 연결 브리지 -->
+      <div class="bridge" id="bridge" aria-hidden="true">
+        <div class="bridge-line"></div>
+        <span class="bridge-tag" id="bridgeTag">READY</span>
+      </div>
+
+      <!-- 우: Argo CD + AKS 리소스 트리 -->
+      <div class="cluster-zone">
+        <div class="zone-head">
+          <span class="zone-title">Argo CD · AKS <small>production</small></span>
+          <div class="badge-row">
+            <span class="tbadge ok" id="argoHealthBadge">Healthy</span>
+            <span class="tbadge ok" id="argoSyncBadge">Synced</span>
+            <button type="button" class="btn-diff" id="toggleArgoDiff" hidden aria-expanded="false">Diff 보기</button>
+          </div>
+        </div>
+
+        <div class="argo-diff-box" id="argoDiffBox" aria-live="polite"></div>
+
+        <div class="traffic-strip" id="trafficBox">
+          <span><b>App Gateway</b> → <b>Service</b> (<span id="endpointLabel">ready endpoint에만 전달</span>)</span>
+          <span class="traffic-meta"><span id="trafficLabel">240 RPM</span> · <span id="replicaLabel">replicas 3 / ready 3</span></span>
+        </div>
+
+        <div class="argo-tree" id="argoTree"></div>
+        <div class="pod-event-bar" id="podEventBar">Pod 칩을 클릭하면 해당 리소스의 K8s 이벤트(describe)를 확인할 수 있습니다.</div>
+        <div class="argo-note" id="argoNote">Git 목표 상태와 클러스터 실제 ReplicaSet·Pod 상태를 실시간 비교합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단: 설계 판단 3개 카드 + 판단 끄기 스위치 -->
+  <section class="principles" aria-label="설계 판단 3개와 판단 끄기 스위치">
+    <article class="principle" data-principle="probe">
+      <div class="principle-head">
+        <span class="principle-num">01 · Probe 실패</span>
+      </div>
+      <b>왜 기존 Pod부터 내리지 않고, 새 Pod가 Ready된 뒤에 내리나</b>
+      <p>새 버전이 시작하자마자 실패할 수 있어서 → maxUnavailable: 0과 readinessProbe로 Ready를 확인한 뒤에만 교체 → 배포 실패가 서비스 장애로 번지지 않게</p>
+      <div class="switch-row">
+        <span class="switch-label" id="lbl-probe">이 판단 없이 배포하면?</span>
+        <button class="toggle-btn" type="button" role="switch" aria-checked="false" aria-pressed="false" aria-labelledby="lbl-probe" data-toggle-off="probe"></button>
+      </div>
     </article>
 
-    <aside class="card">
-      <div class="card-title"><h3>현재 판정</h3><span class="status" id="gateStatus">대기</span></div>
-      <div class="detail-grid">
-        <div class="detail-block"><label>Stage</label><h2 id="stepTitle">시나리오를 선택하세요</h2><p id="stepDesc">다음 버튼이나 전체 재생으로 파이프라인을 시작합니다.</p></div>
-        <div class="detail-block"><label>Command / Signal</label><div class="command" id="command">workflow_dispatch</div></div>
-        <div class="detail-block"><label>Gate checks</label><div class="checks" id="checks"></div></div>
+    <article class="principle" data-principle="drift">
+      <div class="principle-head">
+        <span class="principle-num">02 · Terraform Drift</span>
       </div>
-    </aside>
-  </section>
+      <b>왜 apply 뒤가 아니라 plan 단계에서 막나</b>
+      <p>22번 포트를 0.0.0.0/0에 여는 위험한 변경이 들어올 수 있어서 → plan 결과를 conftest로 검사해 apply 전에 차단 → 배포가 시작되기 전에 막으려고</p>
+      <div class="switch-row">
+        <span class="switch-label" id="lbl-drift">이 판단 없이 배포하면?</span>
+        <button class="toggle-btn" type="button" role="switch" aria-checked="false" aria-pressed="false" aria-labelledby="lbl-drift" data-toggle-off="drift"></button>
+      </div>
+    </article>
 
-  <section class="card codecard" aria-label="배포 코드">
-    <div class="card-title"><h2>코드 보기 <span class="codenote">이 레포에서 실제로 돌린 코드는 아니고, 이 시나리오에 맞춰 새로 작성한 예시 코드입니다</span></h2></div>
-    <div class="code-tabs" id="codeTabs"></div>
-    <div class="code-body" id="codeBody"></div>
-  </section>
-
-  <section class="principles">
-    <article class="principle"><i>01 · SECRETLESS</i><b>OIDC 단기 자격 증명</b><p>장기 Client Secret 없이 GitHub OIDC 토큰을 Entra Workload Identity와 교환합니다.</p></article>
-    <article class="principle"><i>02 · POLICY GATE</i><b>Plan과 정책을 먼저 검사</b><p>삭제와 외부 공개 규칙, 실제 상태와 코드의 차이를 배포 전에 차단합니다.</p></article>
-    <article class="principle"><i>03 · ZERO DOWNTIME</i><b>Ready 이후 트래픽 전환</b><p>신규 Pod가 Readiness Probe를 통과해야 기존 버전이 내려갑니다.</p></article>
-    <article class="principle"><i>04 · RECOVERY</i><b>실패해도 서비스 유지</b><p>Probe 실패 시 기존 Replica가 요청을 처리하고 신규 ReplicaSet을 롤백합니다.</p></article>
+    <article class="principle" data-principle="normal">
+      <div class="principle-head">
+        <span class="principle-num">03 · 정상 배포</span>
+      </div>
+      <b>왜 장기 Client Secret이 아니라 OIDC 단기 자격 증명을 쓰나</b>
+      <p>배포 때마다 Azure 인증이 필요해서 → 저장된 비밀값 대신 실행마다 만료되는 OIDC 토큰 → 유출될 장기 비밀값을 아예 두지 않으려고</p>
+      <div class="switch-row">
+        <span class="switch-label" id="lbl-normal">이 판단 없이 배포하면?</span>
+        <button class="toggle-btn" type="button" role="switch" aria-checked="false" aria-pressed="false" aria-labelledby="lbl-normal" data-toggle-off="normal"></button>
+      </div>
+    </article>
   </section>
 </main>
-<script>
-  const pipelineLabels = [
-    ['SOURCE','Git Push'],['PLAN','Terraform Plan'],['POLICY','Policy Gate'],['AUTH','OIDC Login'],
-    ['BUILD','Image Build'],['DEPLOY','AKS Rollout'],['VERIFY','Observe · Recover']
-  ];
 
+<!-- 슬라이드-오버 기술 인스펙터 (코드 4파일 + 실행 로그) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="tech-drawer" id="techDrawer" role="dialog" aria-modal="true" aria-label="코드 및 실행 로그" aria-hidden="true">
+  <div class="td-head">
+    <div class="td-tabs" role="tablist">
+      <button type="button" class="td-tab on" role="tab" aria-selected="true" data-td="code">&lt;/&gt; 코드 보기 (4)</button>
+      <button type="button" class="td-tab" role="tab" aria-selected="false" data-td="log">&gt;_ 실행 로그</button>
+    </div>
+    <button type="button" class="td-close" id="closeDrawer" aria-label="닫기">×</button>
+  </div>
+
+  <div class="td-panel on" id="tdCode">
+    <div class="code-head">
+      <span class="codenote">이 레포에서 실제로 돌린 코드는 아니고, 이 시나리오에 맞춰 새로 작성한 예시 코드입니다</span>
+      <div class="code-tabs" id="codeTabs"></div>
+    </div>
+    <div class="code-body" id="codeBody"></div>
+  </div>
+
+  <div class="td-panel" id="tdLog">
+    <div class="log-wrap">
+      <div class="log-cmd-box">
+        <label>Current Command / Signal</label>
+        <div class="command" id="command">workflow_dispatch</div>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+  </div>
+</aside>
+
+<footer class="statusbar">
+  <div class="scope-line"><b>구현 범위</b> — 공개 아키텍처와 개인 학습 내용을 바탕으로 만든 브라우저 시뮬레이터입니다. Terraform·Kubernetes·GitHub Actions를 프로덕션에서 구축·운영했다는 의미가 아니며, 배포 설계의 핵심 판단과 실패 처리를 검증하기 위한 가상 환경입니다.</div>
+  <div class="footer-links">
+    <a href="mailto:happyday7190@gmail.com">Email</a>
+    <a href="../etc/files/resume.html" target="_blank" rel="noopener">Resume</a>
+  </div>
+</footer>
+
+<script>
   const commonStart = [
-    {title:'변경 감지',desc:'main 브랜치의 변경을 감지하고 실행 단위를 고정합니다.',cmd:'git push origin main\nworkflow: deploy-production.yml',checks:[['pass','커밋 SHA 고정'],['pass','변경 경로 필터 통과']],state:'running',pod:'old',log:'GitHub Actions가 커밋 8f31c2a를 가져왔습니다.'},
-    {title:'Terraform Plan',desc:'코드가 만들 변경을 적용 전에 계산합니다.',cmd:'terraform plan -out=tfplan\n+ aks workload identity\n~ node_pool autoscaling',checks:[['pass','추가 1 · 변경 1 · 삭제 0'],['pass','State lock 획득']],state:'running',pod:'old',log:'Plan 생성 완료: 1 to add, 1 to change, 0 to destroy.'}
+    {stage:0,title:'변경 감지',desc:'main 브랜치의 변경을 감지하고 실행 단위를 고정합니다.',cmd:'git push origin main\nworkflow: deploy-production.yml',checks:[['pass','커밋 SHA 고정'],['pass','변경 경로 필터 통과']],state:'running',pod:'old',log:'GitHub Actions가 커밋 8f31c2a를 가져왔습니다.'},
+    {stage:1,title:'Terraform Plan',desc:'코드가 만들 변경을 적용 전에 계산합니다.',cmd:'terraform plan -out=tfplan\n+ aks workload identity\n~ node_pool autoscaling',checks:[['pass','추가 1 · 변경 1 · 삭제 0'],['pass','State lock 획득']],state:'running',pod:'old',log:'Plan 생성 완료: 1 to add, 1 to change, 0 to destroy.'}
   ];
   const commonMiddle = [
-    {title:'정책 검사 통과',desc:'고위험 네트워크 공개와 승인 없는 삭제가 없는지 확인합니다.',cmd:'conftest test tfplan.json\npolicy: production.rego',checks:[['pass','0.0.0.0/0 관리 포트 없음'],['pass','승인 없는 destroy 없음']],state:'ok',pod:'old',log:'Policy Gate 통과. 배포 권한을 요청합니다.'},
-    {title:'OIDC 권한 교환',desc:'저장된 비밀번호 대신 실행마다 만료되는 단기 토큰을 발급받습니다.',cmd:'azure/login@v2\nauth-type: OIDC\naudience: api://AzureADTokenExchange',checks:[['pass','Repository · Branch subject 일치'],['pass','15분 단기 토큰 발급']],state:'ok',pod:'old',log:'Entra Workload Identity가 단기 토큰을 발급했습니다.'},
-    {title:'이미지 빌드와 서명',desc:'동일 커밋으로 이미지를 만들고 취약점 기준과 서명을 검사합니다.',cmd:'docker build -t acr.example/app:8f31c2a .\ncosign sign acr.example/app:8f31c2a',checks:[['pass','Critical 취약점 0'],['pass','SBOM · 이미지 서명 생성']],state:'ok',pod:'old',log:'ACR에 app:8f31c2a 이미지와 SBOM을 등록했습니다.'}
+    {stage:2,title:'정책 검사 통과',desc:'고위험 네트워크 공개와 승인 없는 삭제가 없는지 확인합니다.',cmd:'conftest test tfplan.json\npolicy: production.rego',checks:[['pass','0.0.0.0/0 관리 포트 없음'],['pass','승인 없는 destroy 없음']],state:'ok',pod:'old',log:'Policy Gate 통과. 배포 권한을 요청합니다.'},
+    {stage:3,title:'OIDC 권한 교환',desc:'저장된 비밀번호 대신 실행마다 만료되는 단기 토큰을 발급받습니다.',cmd:'azure/login@v2\nauth-type: OIDC\naudience: api://AzureADTokenExchange',checks:[['pass','Repository · Branch subject 일치'],['pass','15분 단기 토큰 발급']],state:'ok',pod:'old',log:'Entra Workload Identity가 단기 토큰을 발급했습니다.'},
+    {stage:4,title:'이미지 빌드와 서명',desc:'동일 커밋으로 이미지를 만들고 취약점 기준과 서명을 검사합니다.',cmd:'docker build -t acr.example/app:8f31c2a .\ncosign sign acr.example/app:8f31c2a',checks:[['pass','Critical 취약점 0'],['pass','SBOM · 이미지 서명 생성']],state:'ok',pod:'old',log:'ACR에 app:8f31c2a 이미지와 SBOM을 등록했습니다.'}
   ];
 
   const scenarios = {
-    normal:[...commonStart,...commonMiddle,
-      {title:'롤링 업데이트',desc:'새 버전을 한 개씩 올리고 Ready가 된 만큼 기존 Pod를 내립니다.',cmd:'kubectl rollout status deploy/platform-api\nmaxUnavailable: 0\nmaxSurge: 1',checks:[['pass','신규 Pod 스케줄링'],['pass','기존 v1.2 트래픽 유지']],state:'running',pod:'rolling',log:'v1.3 Pod를 생성했습니다. Readiness Probe를 기다립니다.'},
-      {title:'배포 검증 완료',desc:'신규 Replica가 모두 Ready가 되어 Service endpoint를 교체했습니다.',cmd:'kubectl get endpoints platform-api\nkubectl rollout history deploy/platform-api',checks:[['pass','Ready 3/3'],['pass','오류율 0.2% · 기준 이하'],['pass','기존 ReplicaSet 보존']],state:'ok',pod:'new',log:'배포 완료. v1.3 Replica 3개가 트래픽을 처리합니다.'}],
-    probe:[...commonStart,...commonMiddle,
-      {title:'신규 Pod 기동',desc:'v1.3 컨테이너가 떴지만 Readiness Probe가 아직 통과하지 않았습니다.',cmd:'GET /health/ready\ninitialDelaySeconds: 5\nfailureThreshold: 3',checks:[['pass','기존 v1.2 Ready 3/3'],['warn','v1.3 Probe 검사 중']],state:'running',pod:'rolling',log:'v1.3 Pod가 준비 상태 검사를 시작했습니다.'},
-      {title:'Probe 실패 · 자동 롤백',desc:'신규 버전을 endpoint에 넣지 않고 기존 버전으로 서비스를 유지합니다.',cmd:'Readiness probe failed: HTTP 500\nkubectl rollout undo deploy/platform-api',checks:[['fail','v1.3 Ready 0/1'],['pass','v1.2 트래픽 유지'],['pass','롤백 완료']],state:'bad',pod:'failed',log:'Readiness Probe 실패. v1.3을 제거하고 v1.2를 유지합니다.',logClass:'bad'}],
-    drift:[...commonStart,
-      {title:'Drift 탐지',desc:'운영 포털에서 수동 변경된 NSG 규칙이 선언 코드와 다릅니다.',cmd:'~ nsg_rule.management\nsource: 10.20.0.0/16 -> 0.0.0.0/0\nport: 22',checks:[['fail','관리 포트가 인터넷에 공개됨'],['warn','코드 밖 수동 변경 발견']],state:'bad',pod:'old',log:'Configuration Drift 발견: management-ssh source가 변경되었습니다.',logClass:'bad'},
-      {title:'배포 차단',desc:'애플리케이션 배포로 넘어가지 않고 변경 원인과 소유자를 확인합니다.',cmd:'policy result: DENY\nowner review required',checks:[['fail','Policy Gate 거부'],['pass','AKS 변경 없음'],['pass','현재 서비스 정상']],state:'bad',pod:'old',log:'파이프라인을 중단했습니다. 승인된 코드로 상태를 복원해야 합니다.',logClass:'bad'}],
-    traffic:[...commonStart,...commonMiddle,
-      {title:'정상 배포 완료',desc:'v1.3이 Ready 상태로 전환되어 요청을 처리합니다.',cmd:'kubectl rollout status deploy/platform-api',checks:[['pass','Ready 3/3'],['pass','Service endpoint 교체']],state:'ok',pod:'new',log:'v1.3 배포가 완료되었습니다.'},
-      {title:'HPA 확장 판정',desc:'요청량과 CPU가 임계값을 넘어 Replica를 3개에서 6개로 늘립니다.',cmd:'requests_per_second: 240 -> 1,480\ncpu: 82% > target 60%\nHPA desiredReplicas: 6',checks:[['warn','트래픽 급증 감지'],['pass','Replica 3 → 6'],['pass','Node 여유 용량 확인']],state:'warn',pod:'scale',log:'HPA가 목표 Replica 수를 6으로 조정했습니다.',logClass:'warn'},
-      {title:'오토스케일 안정화',desc:'추가 Pod가 Ready가 된 뒤 요청을 분산하고 오류율을 정상 범위로 낮춥니다.',cmd:'readyReplicas: 6\nerror_rate: 3.8% -> 0.3%\np95_latency: 920ms -> 180ms',checks:[['pass','Ready 6/6'],['pass','p95 180ms'],['pass','오류율 0.3%']],state:'ok',pod:'scaled',log:'확장 완료. 6개 Pod가 트래픽을 분산합니다.'}]
+    normal: [
+      ...commonStart, ...commonMiddle,
+      {stage:5,title:'롤링 업데이트',desc:'새 버전을 한 개씩 올리고 Ready가 된 만큼 기존 Pod를 내립니다.',cmd:'kubectl rollout status deploy/platform-api\nmaxUnavailable: 0 · maxSurge: 1',checks:[['pass','신규 Pod 스케줄링'],['pass','기존 v1.2 트래픽 유지']],state:'running',pod:'rolling',log:'v1.3 Pod를 생성했습니다. Readiness Probe를 기다립니다.'},
+      {stage:6,title:'배포 검증 완료',desc:'신규 Replica가 모두 Ready가 되어 Service endpoint를 교체했습니다.',cmd:'kubectl get endpoints platform-api\nkubectl rollout history deploy/platform-api',checks:[['pass','Ready 3/3'],['pass','오류율 0.2% · 기준 이하'],['pass','기존 ReplicaSet 보존']],state:'ok',pod:'new',log:'배포 완료. v1.3 Replica 3개가 트래픽을 처리합니다.'}
+    ],
+    probe: [
+      ...commonStart, ...commonMiddle,
+      {stage:5,title:'신규 Pod 기동',desc:'v1.3 컨테이너가 떴지만 Readiness Probe가 아직 통과하지 않았습니다.',cmd:'GET /health/ready\ninitialDelaySeconds: 5 · failureThreshold: 3',checks:[['pass','기존 v1.2 Ready 3/3'],['warn','v1.3 Probe 검사 중']],state:'running',pod:'rolling',log:'v1.3 Pod가 준비 상태 검사를 시작했습니다.'},
+      {stage:6,title:'Probe 실패 · 자동 롤백',desc:'신규 버전을 endpoint에 넣지 않고 기존 버전으로 서비스를 유지합니다. 롤백이 성공해도 Actions 실행은 Failure로 남습니다.',cmd:'Readiness probe failed: HTTP 500\nkubectl rollout undo deploy/platform-api',checks:[['fail','v1.3 Ready 0/1'],['pass','v1.2 트래픽 유지'],['pass','롤백 완료 (Argo CD OutOfSync)']],state:'bad',pod:'failed',outcome:'rollback',log:'Readiness Probe 실패. v1.3을 제거하고 v1.2를 유지합니다.',logClass:'bad'}
+    ],
+    drift: [
+      ...commonStart,
+      {stage:2,title:'Drift 탐지',desc:'운영 포털에서 수동 변경된 NSG 규칙이 선언 코드와 다릅니다.',cmd:'~ nsg_rule.management\nsource: 10.20.0.0/16 -> 0.0.0.0/0 · port: 22',checks:[['fail','관리 포트가 인터넷에 공개됨'],['warn','코드 밖 수동 변경 발견']],state:'bad',pod:'old',outcome:'policy-blocked',log:'Configuration Drift 발견: management-ssh source가 변경되었습니다.',logClass:'bad'},
+      {stage:2,title:'배포 차단',desc:'애플리케이션 배포로 넘어가지 않고 뒤 단계(auth·build·deploy)를 모두 skipped로 중단합니다.',cmd:'policy result: DENY\nowner review required',checks:[['fail','Policy Gate 거부'],['pass','AKS 변경 없음'],['pass','현재 서비스 정상']],state:'bad',pod:'old',outcome:'policy-blocked',log:'파이프라인을 중단했습니다. 승인된 코드로 상태를 복원해야 합니다.',logClass:'bad'}
+    ],
+    traffic: [
+      ...commonStart, ...commonMiddle,
+      {stage:5,title:'정상 배포 완료',desc:'v1.3이 Ready 상태로 전환되어 요청을 처리합니다.',cmd:'kubectl rollout status deploy/platform-api',checks:[['pass','Ready 3/3'],['pass','Service endpoint 교체']],state:'ok',pod:'new',log:'v1.3 배포가 완료되었습니다.'},
+      {stage:6,title:'HPA 확장 판정',desc:'요청량과 CPU가 임계값을 넘어 Replica를 3개에서 6개로 늘립니다.',cmd:'requests_per_second: 240 -> 1,480\ncpu: 82% > target 60% · desiredReplicas: 6',checks:[['warn','트래픽 급증 감지'],['pass','Replica 3 → 6'],['pass','Node 여유 용량 확인']],state:'warn',pod:'scale',log:'HPA가 목표 Replica 수를 6으로 조정했습니다.',logClass:'warn'},
+      {stage:6,title:'오토스케일 안정화',desc:'추가 Pod가 Ready가 된 뒤 요청을 분산하고 오류율을 정상 범위로 낮춥니다.',cmd:'readyReplicas: 6\nerror_rate: 3.8% -> 0.3% · p95: 180ms',checks:[['pass','Ready 6/6'],['pass','p95 180ms'],['pass','오류율 0.3%']],state:'ok',pod:'scaled',log:'확장 완료. 6개 Pod가 트래픽을 분산합니다.'}
+    ],
+
+    /* 판단 끄기 시나리오 3종 (새 숫자 없이 문장으로 결과 표현) */
+    probeOff: [
+      ...commonStart, ...commonMiddle,
+      {stage:5,title:'[판단 꺼짐] 기존 Pod 먼저 종료',desc:'maxUnavailable 제한과 Readiness 확인 없이 기존 v1.2 Pod를 먼저 내려 새 버전을 올립니다.',cmd:'strategy: Recreate (maxUnavailable 제한 없음)\nreadinessProbe: 미설정',checks:[['warn','기존 v1.2 Pod 전부 종료 시작'],['warn','신규 v1.3 준비 여부 미확인']],state:'warn',pod:'replacing',log:'[판단 꺼짐] 기존 v1.2 Pod를 먼저 종료하고 v1.3 기동을 시작했습니다.',logClass:'warn'},
+      {stage:6,title:'[판단 꺼짐] 서비스 중단 발생',desc:'기존 Pod가 이미 내려간 상태에서 새 v1.3 Pod가 실패해 요청을 받을 endpoint가 비어 버렸습니다. 배포 실패가 곧바로 서비스 중단으로 이어집니다.',cmd:'v1.3 container failed: HTTP 500\nendpoints/platform-api: <none>',checks:[['fail','기존 v1.2 이미 종료됨'],['fail','v1.3 Ready 없음 — 서비스 중단'],['fail','수동 복구 전까지 요청 처리 불가']],state:'bad',pod:'outage',outcome:'outage',log:'[판단 꺼짐] Ready 상태인 Pod가 하나도 남아 있지 않아 서비스가 끊겼습니다.',logClass:'bad'}
+    ],
+    driftOff: [
+      ...commonStart,
+      {stage:2,title:'[판단 꺼짐] Policy Gate 생략',desc:'plan 결과를 검사하는 정책 단계를 끄고 바로 apply로 넘어갑니다. 22번 포트가 인터넷에 열린 변경을 막지 못합니다.',cmd:'conftest: SKIPPED (정책 검사 꺼짐)\n~ nsg_rule.management 0.0.0.0/0:22',checks:[['warn','Policy Gate 검사 생략됨'],['fail','22번 포트 외부 공개 변경 통과']],state:'warn',pod:'old',outcome:'policy-skipped',log:'[판단 꺼짐] conftest 검사 없이 다음 단계로 넘어갑니다.',logClass:'warn'},
+      commonMiddle[1],
+      commonMiddle[2],
+      {stage:5,title:'[판단 꺼짐] 위험 변경이 반영된 채 배포 진행',desc:'Terraform apply로 22번 포트가 인터넷에 열린 상태가 운영 네트워크에 그대로 반영된 채 AKS 롤아웃까지 계속됩니다.',cmd:'terraform apply tfplan  # 0.0.0.0/0:22 적용됨\nkubectl rollout status deploy/platform-api',checks:[['fail','22번 포트가 0.0.0.0/0에 열린 채 유지'],['warn','애플리케이션 배포는 멈추지 않고 진행']],state:'warn',pod:'rolling',outcome:'drift-exposed',log:'[판단 꺼짐] 인터넷에 열린 관리 포트를 막지 못한 채 배포가 진행됩니다.',logClass:'warn'},
+      {stage:6,title:'[판단 꺼짐] 취약한 상태로 배포 완료',desc:'앱 배포 자체는 끝났지만 운영 NSG에 22번 포트가 인터넷 전체에 열린 상태로 남았습니다. 사후 감사나 사고가 나기 전까지 노출이 이어집니다.',cmd:'nsg_rule.management: Allow 0.0.0.0/0 -> 22\nstatus: exposed in production',checks:[['fail','관리 포트 외부 공개가 운영에 반영됨'],['warn','apply 이후 수동 정리 전까지 노출 지속']],state:'warn',pod:'exposed',outcome:'drift-exposed',log:'[판단 꺼짐] 위험한 네트워크 변경이 운영에 적용된 상태로 파이프라인이 끝났습니다.',logClass:'warn'}
+    ],
+    normalOff: [
+      ...commonStart,
+      commonMiddle[0],
+      {stage:3,title:'[판단 꺼짐] 저장된 Client Secret으로 로그인',desc:'단기 OIDC 토큰 대신 리포지토리 Secrets에 장기 저장해 둔 AZURE_CLIENT_SECRET으로 인증합니다.',cmd:'azure/login@v2\ncreds: ${{ secrets.AZURE_CLIENT_SECRET }}',checks:[['warn','장기 Client Secret 사용 중'],['warn','유출 시 회수하기 전까지 계속 악용 가능']],state:'warn',pod:'old',outcome:'secret-used',log:'[판단 꺼짐] 저장해 둔 장기 Client Secret으로 Azure에 로그인했습니다.',logClass:'warn'},
+      commonMiddle[2],
+      {stage:5,title:'롤링 업데이트 (장기 비밀값 유지)',desc:'배포 자체는 진행되지만, 파이프라인 설정과 저장소에는 회수 전까지 계속 쓸 수 있는 장기 자격 증명이 그대로 남습니다.',cmd:'kubectl rollout status deploy/platform-api',checks:[['pass','신규 Pod 스케줄링'],['warn','장기 비밀값 주기적 교체·회수 부담 잔존']],state:'warn',pod:'rolling',outcome:'secret-used',log:'[판단 꺼짐] 배포는 진행되지만 장기 비밀값 노출 위험이 남습니다.',logClass:'warn'},
+      {stage:6,title:'[판단 꺼짐] 배포 완료 · 장기 비밀값 위험 잔존',desc:'서비스는 새 버전으로 올라갔지만, 저장해 둔 Client Secret이 유출되면 관리자가 인지하고 회수하기 전까지 누구나 같은 배포 권한으로 계속 사용할 수 있습니다.',cmd:'auth_mode: static client_secret\nrisk: valid until manual revocation',checks:[['pass','v1.3 서비스 배포 완료'],['warn','유출 시 회수 전까지 계속 사용 가능'],['warn','주기적 수동 로테이션 필요']],state:'warn',pod:'new',outcome:'secret-used',log:'[판단 꺼짐] 배포는 끝났지만 유출되면 회수 전까지 유효한 장기 비밀값이 남았습니다.',logClass:'warn'}
+    ]
   };
 
+  function buildCustomScenario(opts){
+    const steps = [...commonStart];
+    const picked = [];
+    if(opts.openSsh) picked.push('22번 포트 열기');
+    if(opts.buggyImage) picked.push('버그 이미지');
+    if(opts.highTraffic) picked.push('트래픽 증가');
 
-  let scenarioKey='normal', step=-1, timer=null;
-  const el=id=>document.getElementById(id);
+    if(opts.openSsh){
+      const extraMsg = (opts.buggyImage || opts.highTraffic)
+        ? ' 뒤에서 선택한 이미지 배포·트래픽 단계는 실행되지 않고 skipped로 끝납니다.'
+        : '';
+      steps.push(
+        {stage:2,title:'Drift 탐지 (22번 포트 공개)',desc:'선택한 22번 포트 0.0.0.0/0 공개 변경이 Terraform Plan에서 감지되었습니다.',cmd:'~ nsg_rule.management\nsource: 10.20.0.0/16 -> 0.0.0.0/0 · port: 22',checks:[['fail','관리 포트가 인터넷에 공개됨'],['warn','Policy Gate 검사 실패']],state:'bad',pod:'old',outcome:'policy-blocked',log:'[직접 조작] 22번 포트 전체 공개가 plan에서 탐지되었습니다.',logClass:'bad'},
+        {stage:2,title:'Policy Gate에서 배포 차단',desc:'위험한 네트워크 변경을 apply 전에 막았습니다.' + extraMsg,cmd:'policy result: DENY\nauth · build · deploy -> skipped',checks:[['fail','Policy Gate 거부'],['pass','AKS 변경 없음 · 서비스 정상']],state:'bad',pod:'old',outcome:'policy-blocked',log:'[직접 조작] Policy Gate에서 차단되어 뒤 단계는 모두 skipped 처리되었습니다.',logClass:'bad'}
+      );
+      return { steps, summary: '조합(' + picked.join(' + ') + ') → Policy Gate에서 먼저 차단, 뒤 단계 skipped' };
+    }
 
+    steps.push(...commonMiddle);
+
+    if(opts.buggyImage){
+      const extraTraffic = opts.highTraffic
+        ? ' 트래픽 증가가 겹쳤지만 기존 v1.2가 내려가지 않아 서비스 중단 없이 요청을 계속 처리합니다.'
+        : '';
+      steps.push(
+        {stage:5,title:'신규 Pod 기동 (버그 이미지)',desc:'선택한 버그 있는 v1.3 이미지가 떴지만 Readiness Probe 검사를 통과하지 못합니다.',cmd:'GET /health/ready -> HTTP 500\nmaxUnavailable: 0 · maxSurge: 1',checks:[['pass','기존 v1.2 Ready 3/3 유지'],['warn','v1.3 Readiness 검사 실패 중']],state:'running',pod:'rolling',log:'[직접 조작] 버그 있는 v1.3 이미지가 준비 검사를 시작했습니다.'},
+        {stage:6,title:'Probe 실패 · 자동 롤백',desc:'신규 v1.3을 endpoint에 넣지 않고 롤백합니다.' + extraTraffic,cmd:'Readiness probe failed: HTTP 500\nkubectl rollout undo deploy/platform-api',checks:[['fail','v1.3 Ready 0/1 (Actions Failure)'],['pass','기존 v1.2 트래픽 유지'],['pass','롤백 완료 (Argo CD OutOfSync)']],state:'bad',pod:'failed',outcome:'rollback',log:'[직접 조작] Probe 실패로 자동 롤백되었습니다. 기존 v1.2가 유지됩니다.',logClass:'bad'}
+      );
+      return { steps, summary: '조합(' + picked.join(' + ') + ') → Policy 통과 후 Probe 실패로 자동 롤백' };
+    }
+
+    if(opts.highTraffic){
+      steps.push(
+        {stage:5,title:'정상 배포 완료',desc:'v1.3이 Ready 상태로 전환되어 요청을 처리합니다.',cmd:'kubectl rollout status deploy/platform-api',checks:[['pass','Ready 3/3'],['pass','Service endpoint 교체']],state:'ok',pod:'new',log:'[직접 조작] v1.3 배포가 완료되었습니다.'},
+        {stage:6,title:'HPA 확장 판정',desc:'선택한 트래픽 증가로 CPU가 임계값을 넘어 Replica를 확장합니다.',cmd:'requests_per_second: 240 -> 1,480\ncpu: 82% > target 60% · desiredReplicas: 6',checks:[['warn','트래픽 급증 감지'],['pass','Replica 3 → 6']],state:'warn',pod:'scale',log:'[직접 조작] HPA가 Replica 확장을 시작했습니다.',logClass:'warn'},
+        {stage:6,title:'오토스케일 안정화',desc:'추가 Pod가 Ready가 되어 트래픽을 분산 처리합니다.',cmd:'readyReplicas: 6\nHPA status: stabilized',checks:[['pass','Ready 6/6'],['pass','트래픽 정상 분산']],state:'ok',pod:'scaled',log:'[직접 조작] 6개 Pod로 안정화되었습니다.'}
+      );
+      return { steps, summary: '조합(' + picked.join(' + ') + ') → 정상 배포 후 HPA 자동 확장' };
+    }
+
+    steps.push(scenarios.normal[5], scenarios.normal[6]);
+    return { steps, summary: '조합(원인 미선택) → 모든 게이트 통과 후 정상 배포 완료' };
+  }
+
+  let scenarioKey = 'probe';
+  let customRun = null;
+  let step = -1;
+  let timer = null;
+  let drawerOpen = false;
+  let activeDrawerTab = 'code';
+  let manualHighlight = null; // Job 클릭으로 직접 지정한 코드 하이라이트 { file, from, to }
+  let argoDiffOpen = false;
+  let selectedPodEvent = null; // { name, event, tone }
+  const el = id => document.getElementById(id);
+  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function activeSteps(){ return customRun ? customRun.steps : scenarios[scenarioKey]; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  const jobCodeTarget = {
+    plan:   { file:'tf',   from:66, to:78 },
+    policy: { file:'rego', from:6,  to:16 },
+    auth:   { file:'wf',   from:37, to:46 },
+    build:  { file:'wf',   from:48, to:56 },
+    deploy: { file:'k8s',  from:8,  to:28 }
+  };
+
+  /* ── 예시 코드 4파일 (원본 유지) ── */
   const codeFiles = {
     tf: { label: 'main.tf', lang: 'HCL', body: `terraform {
   required_providers {
@@ -449,106 +1059,672 @@ jobs:
         run: kubectl rollout undo deploy/platform-api -n production
 ` }
   };
-  // 각 스텝에서 가장 관련 있는 파일과, 강조할 줄 번호(1-based, 양 끝 포함)
-  const stepCodeMap = {
-    normal: [null, 'tf', 'rego', 'wf', 'wf', 'k8s', 'k8s'],
-    probe:  [null, 'tf', 'rego', 'wf', 'wf', 'k8s', 'k8s'],
-    drift:  [null, 'tf', ['tf','rego']],
-    traffic:[null, 'tf', 'rego', 'wf', 'wf', 'k8s', 'k8s', 'k8s']
-  };
-  const stepHighlight = {
-    probe: { 5: { file:'k8s', from:24, to:28 } },     // readinessProbe 블록
-    drift: { 1: { file:'tf', from:66, to:78 } , 2: { file:'rego', from:6, to:16 } },
-    traffic: { 1: { file:'k8s', from:46, to:50 } }     // HPA cpu target
-  };
+
   let activeFile = 'tf';
+
+  function getHighlightForCurrentStep(){
+    if(manualHighlight) return manualHighlight;
+    const data = activeSteps();
+    if(step < 0 || !data[step]) return null;
+    const s = data[step];
+    if(s.stage === 1) return { file:'tf', from:66, to:78 };
+    if(s.stage === 2) return { file:'rego', from:6, to:16 };
+    if(s.stage === 3) return { file:'wf', from:37, to:46 };
+    if(s.stage === 4) return { file:'wf', from:48, to:56 };
+    if(s.stage === 5) return { file:'k8s', from:8, to:12 };
+    if(s.stage === 6 && (s.pod === 'scale' || s.pod === 'scaled')) return { file:'k8s', from:46, to:50 };
+    if(s.stage === 6) return { file:'k8s', from:24, to:28 };
+    return null;
+  }
+
   function renderCode(){
     const f = codeFiles[activeFile];
-    el('codeTabs').innerHTML = Object.keys(codeFiles).map(k=>{
-      const c = codeFiles[k];
-      return '<button class="code-tab'+(k===activeFile?' on':'')+'" data-file="'+k+'">'+c.label+'</button>';
-    }).join('');
-    const hl = (stepHighlight[scenarioKey]||{})[step];
-    const range = (hl && hl.file===activeFile) ? [hl.from, hl.to] : null;
+    el('codeTabs').innerHTML = Object.keys(codeFiles).map(k =>
+      '<button type="button" class="code-tab'+(k===activeFile?' on':'')+'" data-file="'+k+'">'+codeFiles[k].label+'</button>'
+    ).join('');
+    const hl = getHighlightForCurrentStep();
+    const range = (hl && hl.file === activeFile) ? [hl.from, hl.to] : null;
     const lines = f.body.split('\n');
-    el('codeBody').innerHTML = lines.map((l,i)=>{
-      const n=i+1, on = range && n>=range[0] && n<=range[1];
+    el('codeBody').innerHTML = lines.map((l, i) => {
+      const n = i + 1, on = range && n >= range[0] && n <= range[1];
       return '<div class="cl'+(on?' hl':'')+'"><span class="cn">'+n+'</span><span class="ct">'+esc(l)+'</span></div>';
     }).join('');
+    const box = el('codeBody');
     if(range){
-      const target = el('codeBody').querySelector('.cl.hl');
-      if(target) target.scrollIntoView({block:'center'});
+      const target = box.querySelector('.cl.hl');
+      if(target) box.scrollTop = Math.max(0, target.offsetTop - Math.floor(box.clientHeight / 2) + 10);
     } else {
-      el('codeBody').scrollTop = 0;
+      box.scrollTop = 0;
     }
   }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
   function autoSelectCodeFile(){
-    const map = stepCodeMap[scenarioKey];
-    if(!map || step<0) return;
-    let target = map[Math.min(step, map.length-1)];
-    if(!target) return;
-    if(Array.isArray(target)) target = target[0];
-    activeFile = target;
+    const hl = getHighlightForCurrentStep();
+    if(hl) activeFile = hl.file;
   }
-  el('codeTabs').addEventListener('click', e=>{
+
+  el('codeTabs').addEventListener('click', e => {
     const b = e.target.closest('.code-tab');
-    if(b){ activeFile = b.dataset.file; renderCode(); }
+    if(b){ manualHighlight = null; activeFile = b.dataset.file; renderCode(); }
   });
 
-  const stateLabel={running:'실행 중',ok:'통과',warn:'확장 중',bad:'차단 · 복구'};
-
-  function renderPipeline(){
-    const total=scenarios[scenarioKey].length;
-    const stageMap=scenarioKey==='traffic'?[0,1,2,3,4,5,6,6]:(scenarioKey==='drift'?[0,1,2,2]:[0,1,2,3,4,5,6]);
-    const currentStage=step<0?-1:stageMap[Math.min(step,stageMap.length-1)];
-    el('pipeline').innerHTML=pipelineLabels.map((p,i)=>{
-      const cls=i<currentStage?'done':i===currentStage?'active':'';
-      const blocked=step>=0&&scenarios[scenarioKey][step].state==='bad'&&i===currentStage?' blocked':'';
-      return '<div class="pipe-step '+cls+blocked+'"><div class="pipe-node"><small>'+p[0]+'</small><b>'+p[1]+'</b></div></div>';
-    }).join('');
+  function setDrawer(open, tab){
+    drawerOpen = !!open;
+    if(tab) activeDrawerTab = tab;
+    el('techDrawer').classList.toggle('open', drawerOpen);
+    el('techDrawer').setAttribute('aria-hidden', drawerOpen ? 'false' : 'true');
+    el('drawerBackdrop').classList.toggle('open', drawerOpen);
+    el('openDrawer').classList.toggle('open', drawerOpen);
+    el('openDrawer').setAttribute('aria-expanded', drawerOpen ? 'true' : 'false');
+    document.querySelectorAll('.td-tab').forEach(b => {
+      const on = b.dataset.td === activeDrawerTab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    el('tdCode').classList.toggle('on', activeDrawerTab === 'code');
+    el('tdLog').classList.toggle('on', activeDrawerTab === 'log');
+    if(drawerOpen && activeDrawerTab === 'code') renderCode();
   }
 
-  function pods(kind){
-    const pod=(label,cls)=>'<div class="pod '+cls+'">'+label+'</div>';
-    let all=[];
-    if(kind==='rolling') all=[pod('v1.2','old'),pod('v1.2','old'),pod('v1.3\nStarting','new'),pod('v1.2','old'),pod('empty','empty'),pod('empty','empty')];
-    else if(kind==='failed') all=[pod('v1.2','ready'),pod('v1.2','ready'),pod('v1.3\nProbe ×','failed'),pod('v1.2','ready'),pod('empty','empty'),pod('empty','empty')];
-    else if(kind==='new') all=[pod('v1.3','ready'),pod('v1.3','ready'),pod('empty','empty'),pod('v1.3','ready'),pod('empty','empty'),pod('empty','empty')];
-    else if(kind==='scale') all=[pod('v1.3','ready'),pod('v1.3','ready'),pod('v1.3\nScaling','scale'),pod('v1.3','ready'),pod('v1.3\nScaling','scale'),pod('v1.3\nScaling','scale')];
-    else if(kind==='scaled') all=[pod('v1.3','ready'),pod('v1.3','ready'),pod('v1.3','ready'),pod('v1.3','ready'),pod('v1.3','ready'),pod('v1.3','ready')];
-    else all=[pod('v1.2','ready'),pod('v1.2','ready'),pod('empty','empty'),pod('v1.2','ready'),pod('empty','empty'),pod('empty','empty')];
-    el('node1Pods').innerHTML=all.slice(0,3).join('');el('node2Pods').innerHTML=all.slice(3).join('');
-    const labels={rolling:'replicas 4 / ready 3',failed:'replicas 4 / ready 3',new:'replicas 3 / ready 3',scale:'replicas 6 / ready 3',scaled:'replicas 6 / ready 6',old:'replicas 3 / ready 3'};
-    el('replicaLabel').textContent=labels[kind]||labels.old;
-    el('trafficLabel').textContent=(kind==='scale'||kind==='scaled')?'요청 1,480 RPM':'요청 240 RPM';
+  el('openDrawer').addEventListener('click', () => setDrawer(!drawerOpen));
+  el('closeDrawer').addEventListener('click', () => setDrawer(false));
+  el('drawerBackdrop').addEventListener('click', () => setDrawer(false));
+  document.querySelectorAll('.td-tab').forEach(b => b.addEventListener('click', () => setDrawer(true, b.dataset.td)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && drawerOpen) setDrawer(false); });
+
+  function syncPrincipleCards(){
+    const baseKey = customRun ? null : scenarioKey.replace(/Off$/, '');
+    const isOffMode = !customRun && scenarioKey.endsWith('Off');
+    document.querySelectorAll('.principle').forEach(card => {
+      const pKey = card.dataset.principle;
+      const linked = baseKey === pKey;
+      const offOnThis = linked && isOffMode;
+      card.classList.toggle('is-linked', linked && !offOnThis);
+      card.classList.toggle('is-off', offOnThis);
+      const sw = card.querySelector('.toggle-btn');
+      if(sw){
+        sw.setAttribute('aria-pressed', offOnThis ? 'true' : 'false');
+        sw.setAttribute('aria-checked', offOnThis ? 'true' : 'false');
+      }
+      const lbl = card.querySelector('.switch-label');
+      if(lbl) lbl.textContent = offOnThis ? '판단 꺼짐 — 위험 결과 재생 중' : '이 판단 없이 배포하면?';
+    });
   }
+
+  function renderActionsDAG(){
+    const data = activeSteps();
+    const cur = step >= 0 ? data[step] : null;
+    const curStage = cur ? cur.stage : -1;
+    const isFinished = step >= 0 && step === data.length - 1;
+    const isPolicyBlocked = cur && cur.outcome === 'policy-blocked';
+    const isPolicySkipped = data.some((x, idx) => idx <= step && x.outcome === 'policy-skipped');
+    const isRollback = cur && cur.outcome === 'rollback';
+    const isOutage = cur && cur.outcome === 'outage';
+    const isSecretUsed = data.some((x, idx) => idx <= step && x.outcome === 'secret-used');
+    const isDriftExposed = cur && cur.outcome === 'drift-exposed';
+
+    const jobs = [
+      { id:'plan', name:'plan', sub:'Terraform Plan', status:'queued', steps:[] },
+      { id:'policy', name:'policy', sub:'conftest Rego', status:'queued', steps:[] },
+      { id:'auth', name:'auth', sub: isSecretUsed ? 'Client Secret' : 'OIDC 15m', status:'queued', steps:[] },
+      { id:'build', name:'build', sub:'Build · Cosign', status:'queued', steps:[] },
+      { id:'deploy', name:'deploy', sub:'AKS Rollout', status:'queued', steps:[] }
+    ];
+
+    if(step >= 0){
+      if(curStage === 0) jobs[0].status = 'queued';
+      else if(curStage === 1) jobs[0].status = 'running';
+      else jobs[0].status = 'success';
+
+      if(isPolicyBlocked){
+        jobs[1].status = 'failure';
+        jobs[1].steps = [{ cls:'s-fail', txt:'× DENY 0.0.0.0/0:22' }];
+        jobs[2].status = 'skipped';
+        jobs[3].status = 'skipped';
+        jobs[4].status = 'skipped';
+      } else if(isPolicySkipped){
+        jobs[1].status = 'warning';
+        jobs[1].steps = [{ cls:'s-warn', txt:'! 검사 꺼짐' }];
+      } else if(curStage >= 2){
+        jobs[1].status = 'success';
+      }
+
+      if(!isPolicyBlocked){
+        if(curStage >= 3){
+          jobs[2].status = isSecretUsed ? 'warning' : 'success';
+          if(isSecretUsed) jobs[2].steps = [{ cls:'s-warn', txt:'! 장기 Secret' }];
+        }
+        if(curStage >= 4) jobs[3].status = 'success';
+
+        if(curStage === 5){
+          jobs[4].status = isFinished ? 'success' : 'running';
+          jobs[4].steps = [{ cls:'s-ok', txt:'● rollout status' }];
+        } else if(curStage === 6){
+          if(isRollback){
+            jobs[4].status = 'failure';
+            jobs[4].steps = [
+              { cls:'s-fail', txt:'× rollout status' },
+              { cls:'s-ok', txt:'✓ if:failure() undo' }
+            ];
+          } else if(isOutage){
+            jobs[4].status = 'failure';
+            jobs[4].steps = [{ cls:'s-fail', txt:'× Pod 실패 · 중단' }];
+          } else if(isDriftExposed){
+            jobs[4].status = 'warning';
+            jobs[4].steps = [{ cls:'s-warn', txt:'! 22 공개 반영' }];
+          } else {
+            jobs[4].status = isFinished ? 'success' : 'running';
+            jobs[4].steps = [{ cls:'s-ok', txt:'✓ rollout 완료' }];
+          }
+        }
+      }
+    }
+
+    const runBadge = el('ghaRunBadge');
+    let runText = 'Queued', runCls = '';
+    if(step >= 0){
+      if(isPolicyBlocked || isRollback || isOutage){ runText = 'Failure'; runCls = 'bad'; }
+      else if(isFinished && (isDriftExposed || isSecretUsed)){ runText = 'Success (위험 잔존)'; runCls = 'warn'; }
+      else if(isFinished){ runText = 'Success'; runCls = 'ok'; }
+      else { runText = 'In Progress'; runCls = 'run'; }
+    }
+    runBadge.textContent = runText;
+    runBadge.className = 'tbadge ' + runCls;
+    el('topDot').className = 'app-dot' + (runCls ? (' ' + runCls) : '');
+
+    const iconMap = { success:'✓', failure:'×', running:'●', warning:'!', skipped:'⊘', queued:'○' };
+    const labelMap = { success:'Success', failure:'Failure', running:'Running', warning:'Warn', skipped:'Skipped', queued:'Queued' };
+
+    const edgeClass = (fromStatus, toStatus) => {
+      if(fromStatus === 'failure' || toStatus === 'skipped') return 'e-skip';
+      if(fromStatus === 'warning') return 'e-warn';
+      if(fromStatus === 'success' && toStatus === 'running') return 'e-run';
+      if(fromStatus === 'success' && (toStatus === 'success' || toStatus === 'failure' || toStatus === 'warning')) return 'e-ok';
+      return '';
+    };
+
+    const parts = [];
+    jobs.forEach((j, idx) => {
+      const stepsHtml = j.steps.length
+        ? '<div class="dag-steps">' + j.steps.map(st => '<div class="dag-step '+st.cls+'">'+esc(st.txt)+'</div>').join('') + '</div>'
+        : '';
+      parts.push(
+        '<button type="button" class="dag-node st-'+j.status+'" data-job="'+j.id+'" title="'+j.name+' 관련 코드·정책 보기">' +
+          '<div class="dag-top"><span class="dag-dot">'+iconMap[j.status]+'</span><span class="dag-state">'+labelMap[j.status]+'</span></div>' +
+          '<div class="dag-name">'+j.name+'</div>' +
+          '<div class="dag-sub">'+esc(j.sub)+'</div>' +
+          stepsHtml +
+          '<div class="dag-runner">ubuntu-24.04</div>' +
+        '</button>'
+      );
+      if(idx < jobs.length - 1){
+        const ec = edgeClass(j.status, jobs[idx + 1].status);
+        parts.push(
+          '<div class="dag-edge '+ec+'" aria-hidden="true">' +
+            '<svg viewBox="0 0 20 16"><path class="edge-line" d="M0 8 H16 M11 3 L17 8 L11 13"/></svg>' +
+          '</div>'
+        );
+      }
+    });
+    el('dagTrack').innerHTML = parts.join('');
+
+    const br = el('bridge'), bt = el('bridgeTag');
+    if(isPolicyBlocked){ br.className = 'bridge b-skip'; bt.textContent = 'BLOCKED'; }
+    else if(isOutage){ br.className = 'bridge b-bad'; bt.textContent = 'OUTAGE'; }
+    else if(isRollback){ br.className = 'bridge b-warn'; bt.textContent = 'ROLLBACK'; }
+    else if(isDriftExposed){ br.className = 'bridge b-warn'; bt.textContent = 'EXPOSED'; }
+    else if(curStage >= 5 && isFinished){ br.className = 'bridge b-ok'; bt.textContent = 'SYNCED'; }
+    else if(curStage >= 5){ br.className = 'bridge b-run'; bt.textContent = 'DEPLOY'; }
+    else { br.className = 'bridge'; bt.textContent = 'READY'; }
+
+    el('ghaNote').textContent = isRollback
+      ? '롤백(if: failure()) step은 성공했지만 rollout status 실패로 Actions 실행은 Failure로 남습니다. (Job 클릭 시 코드 열기)'
+      : isPolicyBlocked
+        ? 'policy job 실패(DENY)로 auth · build · deploy가 모두 skipped 처리됩니다. (policy 클릭 시 Rego 규칙 열기)'
+        : isOutage
+          ? '기존 Pod를 먼저 내려 deploy가 실패하면서 서비스가 중단되었습니다. (deploy 클릭 시 YAML 열기)'
+          : '각 Job을 클릭하면 연결된 Terraform · Rego · Workflow · K8s 코드 줄로 바로 이동합니다.';
+  }
+
+  function renderArgoDiff(sync, kind, isRollback){
+    const btn = el('toggleArgoDiff');
+    const box = el('argoDiffBox');
+    const showDiffBtn = sync === 'OutOfSync';
+    btn.hidden = !showDiffBtn;
+    if(!showDiffBtn){
+      argoDiffOpen = false;
+      box.classList.remove('show');
+      box.innerHTML = '';
+      btn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    btn.setAttribute('aria-expanded', argoDiffOpen ? 'true' : 'false');
+    btn.textContent = argoDiffOpen ? 'Diff 닫기' : 'Diff 보기';
+    if(!argoDiffOpen){
+      box.classList.remove('show');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.add('show');
+    if(isRollback || kind === 'failed'){
+      box.innerHTML =
+        '<div class="argo-diff-head">Git Desired (HEAD 8f31c2a) vs Cluster Live (Deployment rev.5)</div>' +
+        '<div class="argo-diff-body">' +
+          '<div class="ad-del">- image: acr.example/app:8f31c2a  # v1.3 (Git 선언 · Probe 실패)</div>' +
+          '<div class="ad-add">+ image: acr.example/app:3c9a11e  # v1.2 (rollout undo 실행 중)</div>' +
+        '</div>' +
+        '<div class="ad-note">클러스터만 rollout undo하면 Git과 달라져 OutOfSync가 됩니다. git revert 전까지 Argo CD 자동 sync를 막아야 깨진 v1.3 재배포를 방지합니다.</div>';
+    } else {
+      box.innerHTML =
+        '<div class="argo-diff-head">Git Desired (HEAD 8f31c2a) vs Cluster Live (Rollout 진행 중)</div>' +
+        '<div class="argo-diff-body">' +
+          '<div class="ad-del">- replicas active: v1.2 (rev.3)</div>' +
+          '<div class="ad-add">+ target rollout : v1.3 (rev.4 · Readiness 확인 중)</div>' +
+        '</div>';
+    }
+  }
+
+  function renderPodEventBar(defaultEvt){
+    const bar = el('podEventBar');
+    const ev = selectedPodEvent || defaultEvt;
+    if(!ev){
+      bar.className = 'pod-event-bar';
+      bar.textContent = 'Pod 칩을 클릭하면 해당 리소스의 K8s 이벤트(kubectl describe)를 확인할 수 있습니다.';
+      return;
+    }
+    bar.className = 'pod-event-bar' + (ev.tone ? (' ev-' + ev.tone) : '');
+    bar.innerHTML = '<strong>' + esc(ev.name) + '</strong> — ' + esc(ev.event);
+  }
+
+  function renderClusterAndArgo(){
+    const data = activeSteps();
+    const cur = step >= 0 ? data[step] : null;
+    const kind = cur ? cur.pod : 'old';
+    const isRollback = cur && cur.outcome === 'rollback';
+    const isOutage = cur && cur.outcome === 'outage';
+    const isDriftExposed = cur && cur.outcome === 'drift-exposed';
+
+    const repLabels = {
+      rolling:'replicas 4 / ready 3',
+      failed:'replicas 4 / ready 3',
+      replacing:'기존 v1.2 종료 중 / ready 없음',
+      outage:'ready 0 · 서비스 중단',
+      exposed:'replicas 3 / ready 3 (22 공개)',
+      new:'replicas 3 / ready 3',
+      scale:'replicas 6 / ready 3',
+      scaled:'replicas 6 / ready 6',
+      old:'replicas 3 / ready 3'
+    };
+    el('replicaLabel').textContent = repLabels[kind] || repLabels.old;
+    el('trafficLabel').textContent = (kind === 'scale' || kind === 'scaled') ? '1,480 RPM' : '240 RPM';
+    el('trafficBox').classList.toggle('outage', kind === 'outage');
+    el('endpointLabel').textContent = kind === 'outage' ? '전달 가능한 ready endpoint 없음' : 'ready endpoint에만 전달';
+
+    let health = 'Healthy', healthCls = 'ok';
+    let sync = 'Synced', syncCls = 'ok';
+    let rsList = [];
+    let svcLeaf = { cls:'lf-ok', meta:'endpoints: 3 ready (v1.2)' };
+    let hpaLeaf = { cls:'', meta:'min 3 / max 8 · target cpu 60%' };
+    let defaultEvt = { name:'Pod/v1.2-a1 (NODE-01)', event:'Normal Ready — image acr.example/app:3c9a11e (service endpoint active)', tone:'' };
+    let note = 'Git 선언(platform-api)과 클러스터 실제 ReplicaSet 상태가 일치합니다.';
+
+    if(kind === 'old'){
+      rsList = [{ name:'platform-api-5b9d', rev:'rev.3 · v1.2', cls:'rs-ok', pods:[
+        { id:'v1.2-a1', t:'v1.2-a1 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · image v1.2 · /health/ready 200 OK', tone:'' },
+        { id:'v1.2-b2', t:'v1.2-b2 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · image v1.2 · /health/ready 200 OK', tone:'' },
+        { id:'v1.2-c3', t:'v1.2-c3 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · image v1.2 · /health/ready 200 OK', tone:'' }
+      ]}];
+      if(cur && cur.outcome === 'policy-blocked'){
+        note = 'Policy Gate에서 차단되어 클러스터와 Argo CD는 변경 없이 v1.2(rev.3)를 유지합니다.';
+        defaultEvt = { name:'Service/platform-api', event:'Normal Unchanged — Policy Gate 차단으로 클러스터 변경 없음', tone:'' };
+      }
+    } else if(kind === 'rolling'){
+      health = 'Progressing'; healthCls = 'run';
+      sync = 'OutOfSync'; syncCls = 'warn';
+      svcLeaf = { cls:'lf-ok', meta:'endpoints: 3 ready (v1.2 유지 중)' };
+      rsList = [
+        { name:'platform-api-5b9d', rev:'rev.3 · v1.2', cls:'rs-ok', pods:[
+          { id:'v1.2-a1', t:'v1.2-a1 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — maxUnavailable: 0으로 기존 트래픽 유지 중', tone:'' },
+          { id:'v1.2-b2', t:'v1.2-b2 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — 신규 Pod 검증 완료 전까지 유지', tone:'' },
+          { id:'v1.2-c3', t:'v1.2-c3 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · endpoint 활성', tone:'' }
+        ]},
+        { name:'platform-api-7f2a', rev:'rev.4 · v1.3', cls:'rs-warn', pods:[
+          { id:'v1.3-d4', t:'v1.3-d4 Starting', n:'N1', c:'p-new', ev:'Normal Started — GET /health/ready 검사 대기 중 (endpoint 미편입)', tone:'warn' }
+        ]}
+      ];
+      defaultEvt = { name:'Pod/v1.3-d4 (NODE-01)', event:'Normal Started — Readiness Probe 통과 전까지 Service endpoint에 편입되지 않음', tone:'warn' };
+      note = '신규 ReplicaSet(rev.4 · v1.3)이 Ready가 될 때까지 기존 ReplicaSet(rev.3 · v1.2)이 트래픽을 유지합니다.';
+    } else if(kind === 'failed' || isRollback){
+      health = 'Healthy'; healthCls = 'ok';
+      sync = 'OutOfSync'; syncCls = 'warn';
+      svcLeaf = { cls:'lf-ok', meta:'endpoints: 3 ready (v1.2 유지)' };
+      rsList = [
+        { name:'platform-api-5b9d', rev:'rev.5 · v1.2 (rollback)', cls:'rs-ok', pods:[
+          { id:'v1.2-a1', t:'v1.2-a1 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — rollout undo(rev.5)로 중단 없이 트래픽 처리', tone:'' },
+          { id:'v1.2-b2', t:'v1.2-b2 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · endpoint 유지', tone:'' },
+          { id:'v1.2-c3', t:'v1.2-c3 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · endpoint 유지', tone:'' }
+        ]},
+        { name:'platform-api-7f2a', rev:'rev.4 · v1.3 (scaled 0)', cls:'rs-bad', pods:[
+          { id:'v1.3-d4', t:'v1.3-d4 Probe ×', n:'N1', c:'p-bad', ev:'Warning Unhealthy — Readiness probe failed: HTTP 500 (/health/ready)', tone:'bad' }
+        ]}
+      ];
+      defaultEvt = { name:'Pod/v1.3-d4 (NODE-01)', event:'Warning Unhealthy — Readiness probe failed: HTTP 500 (/health/ready) · endpoint 제외 후 롤백', tone:'bad' };
+      note = 'rollout undo 뒤 새 리비전(rev.5)이 붙어 서비스는 Healthy지만, Git 목표(v1.3)와 달라 Argo CD는 OutOfSync 상태입니다.';
+    } else if(kind === 'replacing'){
+      health = 'Progressing'; healthCls = 'warn';
+      sync = 'OutOfSync'; syncCls = 'warn';
+      svcLeaf = { cls:'lf-warn', meta:'endpoints: 기존 v1.2 제거 중' };
+      rsList = [
+        { name:'platform-api-5b9d', rev:'rev.3 · v1.2 (종료 중)', cls:'rs-bad', pods:[
+          { id:'v1.2-term', t:'v1.2 Terminating ×3', n:'N1·N2', c:'p-down', ev:'Normal Killing — maxUnavailable 제한 없이 기존 Pod 먼저 종료 시작', tone:'bad' }
+        ]},
+        { name:'platform-api-7f2a', rev:'rev.4 · v1.3', cls:'rs-warn', pods:[
+          { id:'v1.3-start', t:'v1.3 Starting', n:'N1', c:'p-new', ev:'Normal Started — readinessProbe 미설정 상태로 기동 시도', tone:'warn' }
+        ]}
+      ];
+      defaultEvt = { name:'ReplicaSet/platform-api-5b9d', event:'Normal Killing — 기존 v1.2 Pod를 먼저 내려 ready endpoint가 비어 가는 중', tone:'warn' };
+      note = '기존 ReplicaSet이 먼저 종료되어 Ready Pod가 비어 가고 있습니다.';
+    } else if(kind === 'outage' || isOutage){
+      health = 'Degraded'; healthCls = 'bad';
+      sync = 'Synced'; syncCls = 'warn';
+      svcLeaf = { cls:'lf-bad', meta:'endpoints: <none> (트래픽 단절)' };
+      rsList = [
+        { name:'platform-api-5b9d', rev:'rev.3 · v1.2 (0/0)', cls:'rs-bad', pods:[
+          { id:'v1.2-gone', t:'v1.2 종료됨', n:'—', c:'p-down', ev:'Normal Killing — 기존 v1.2가 이미 모두 종료되어 대체 불가', tone:'bad' }
+        ]},
+        { name:'platform-api-7f2a', rev:'rev.4 · v1.3 (0/3)', cls:'rs-bad', pods:[
+          { id:'v1.3-a1', t:'v1.3-a1 Probe ×', n:'N1', c:'p-bad', ev:'Warning Unhealthy — HTTP 500 · 서비스 요청 처리 불가', tone:'bad' },
+          { id:'v1.3-b2', t:'v1.3-b2 Probe ×', n:'N1', c:'p-bad', ev:'Warning Unhealthy — HTTP 500 · 서비스 요청 처리 불가', tone:'bad' },
+          { id:'v1.3-c3', t:'v1.3-c3 Probe ×', n:'N2', c:'p-bad', ev:'Warning Unhealthy — HTTP 500 · 서비스 요청 처리 불가', tone:'bad' }
+        ]}
+      ];
+      defaultEvt = { name:'Service/platform-api', event:'Warning NoReadyEndpoints — endpoints: <none> · 수동 복구 전까지 서비스 중단', tone:'bad' };
+      note = '기존 Pod가 이미 내려간 상태에서 v1.3이 실패해 Ready endpoint가 0이 되어 서비스가 중단(Degraded)되었습니다.';
+    } else if(kind === 'scale'){
+      health = 'Progressing'; healthCls = 'run';
+      sync = 'Synced'; syncCls = 'ok';
+      svcLeaf = { cls:'lf-ok', meta:'endpoints: 3 ready (확장 중)' };
+      hpaLeaf = { cls:'lf-warn', meta:'cpu 82% > 60% · desired 3 → 6' };
+      rsList = [{ name:'platform-api-7f2a', rev:'rev.4 · v1.3 (HPA 3→6)', cls:'rs-warn', pods:[
+        { id:'v1.3-ok', t:'v1.3 Ready ×3', n:'N1·N2', c:'p-ok', ev:'Normal Ready — 기존 3개 Pod가 트래픽 처리 중', tone:'' },
+        { id:'v1.3-sc', t:'v1.3 Scaling ×3', n:'N1·N2', c:'p-scale', ev:'Normal SuccessfulRescale — HPA가 추가 Pod 3개 스케줄링 중', tone:'warn' }
+      ]}];
+      defaultEvt = { name:'HPA/platform-api', event:'Normal SuccessfulRescale — cpu 82% > target 60% · replicas 3 → 6 확장', tone:'warn' };
+      note = 'HPA가 desiredReplicas를 6으로 올려 추가 Pod 3개를 확장 중입니다.';
+    } else if(kind === 'scaled'){
+      health = 'Healthy'; healthCls = 'ok';
+      sync = 'Synced'; syncCls = 'ok';
+      svcLeaf = { cls:'lf-ok', meta:'endpoints: 6 ready (분산 완료)' };
+      hpaLeaf = { cls:'lf-ok', meta:'replicas 6/6 · stabilized' };
+      rsList = [{ name:'platform-api-7f2a', rev:'rev.4 · v1.3 (6/6)', cls:'rs-ok', pods:[
+        { id:'v1.3-a1', t:'v1.3-a1 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · 6개 중 1번 endpoint 활성', tone:'' },
+        { id:'v1.3-b2', t:'v1.3-b2 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · 6개 중 2번 endpoint 활성', tone:'' },
+        { id:'v1.3-c3', t:'v1.3-c3 Ready', n:'N1', c:'p-ok', ev:'Normal Ready — NODE-01 · 6개 중 3번 endpoint 활성', tone:'' },
+        { id:'v1.3-d4', t:'v1.3-d4 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · 6개 중 4번 endpoint 활성', tone:'' },
+        { id:'v1.3-e5', t:'v1.3-e5 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · 6개 중 5번 endpoint 활성', tone:'' },
+        { id:'v1.3-f6', t:'v1.3-f6 Ready', n:'N2', c:'p-ok', ev:'Normal Ready — NODE-02 · 6개 중 6번 endpoint 활성', tone:'' }
+      ]}];
+      defaultEvt = { name:'HPA/platform-api', event:'Normal Stabilized — 6개 Pod 모두 Ready · 트래픽 정상 분산', tone:'' };
+      note = '6개 Pod가 모두 Ready 상태로 NODE-01 · NODE-02에 분산되어 트래픽을 처리합니다.';
+    } else {
+      health = 'Healthy'; healthCls = isDriftExposed ? 'warn' : 'ok';
+      sync = 'Synced'; syncCls = 'ok';
+      svcLeaf = { cls: isDriftExposed ? 'lf-warn' : 'lf-ok', meta: isDriftExposed ? 'endpoints: 3 ready (하위 NSG 22 공개)' : 'endpoints: 3 ready (v1.3)' };
+      const pCls = isDriftExposed ? 'p-warn' : 'p-ok';
+      const pTxt = isDriftExposed ? '22 공개' : 'Ready';
+      rsList = [{ name:'platform-api-7f2a', rev:'rev.4 · v1.3 (3/3)', cls: isDriftExposed ? 'rs-warn' : 'rs-ok', pods:[
+        { id:'v1.3-d4', t:'v1.3-d4 ' + pTxt, n:'N1', c:pCls, ev: isDriftExposed ? 'Warning Exposed — 앱은 Ready이나 NSG 22번 포트 외부 공개 유지' : 'Normal Ready — NODE-01 · image v1.3 · /health/ready 200 OK', tone: isDriftExposed ? 'warn' : '' },
+        { id:'v1.3-e5', t:'v1.3-e5 ' + pTxt, n:'N1', c:pCls, ev: isDriftExposed ? 'Warning Exposed — 앱은 Ready이나 NSG 22번 포트 외부 공개 유지' : 'Normal Ready — NODE-01 · image v1.3 · /health/ready 200 OK', tone: isDriftExposed ? 'warn' : '' },
+        { id:'v1.3-f6', t:'v1.3-f6 ' + pTxt, n:'N2', c:pCls, ev: isDriftExposed ? 'Warning Exposed — 앱은 Ready이나 NSG 22번 포트 외부 공개 유지' : 'Normal Ready — NODE-02 · image v1.3 · /health/ready 200 OK', tone: isDriftExposed ? 'warn' : '' }
+      ]}];
+      defaultEvt = isDriftExposed
+        ? { name:'NSG/management-ssh', event:'Warning Exposed — Allow 0.0.0.0/0 -> port 22가 운영에 적용됨', tone:'warn' }
+        : { name:'Deployment/platform-api', event:'Normal ScaledUp — v1.3 Replica 3/3 Ready · Service endpoint 교체 완료', tone:'' };
+      note = isDriftExposed
+        ? 'K8s 앱은 Synced·Healthy지만, 하위 네트워크(NSG)에 22번 포트가 0.0.0.0/0에 열린 채 남았습니다.'
+        : 'Git 목표 버전(v1.3)과 클러스터 ReplicaSet(rev.4)이 Synced · Healthy 상태입니다.';
+    }
+
+    el('argoHealthBadge').textContent = health;
+    el('argoHealthBadge').className = 'tbadge ' + healthCls;
+    el('argoSyncBadge').textContent = sync;
+    el('argoSyncBadge').className = 'tbadge ' + syncCls;
+
+    renderArgoDiff(sync, kind, isRollback);
+
+    const rsHtml = rsList.map(rs =>
+      '<div class="argo-rs '+rs.cls+'">' +
+        '<div class="argo-rs-head">' +
+          '<span class="argo-name">'+esc(rs.name)+'</span>' +
+          '<span class="argo-meta">'+esc(rs.rev)+'</span>' +
+        '</div>' +
+        '<div class="pod-grid">' + rs.pods.map(p => {
+          const picked = selectedPodEvent && selectedPodEvent.id === p.id ? ' is-picked' : '';
+          return '<button type="button" class="pod-chip '+p.c+picked+'" data-pod-id="'+esc(p.id)+'" data-pod-name="Pod/'+esc(p.id)+' ('+esc(p.n)+')" data-pod-ev="'+esc(p.ev)+'" data-pod-tone="'+esc(p.tone)+'">'+esc(p.t)+' <small>'+esc(p.n)+'</small></button>';
+        }).join('') + '</div>' +
+      '</div>'
+    ).join('');
+
+    el('argoTree').innerHTML =
+      '<div class="argo-app">' +
+        '<div><span class="argo-kind">Application</span><span class="argo-name">platform-api</span></div>' +
+        '<span class="argo-meta">Deployment · RollingUpdate</span>' +
+      '</div>' +
+      '<div class="argo-branch">' +
+        '<div class="argo-leaf '+svcLeaf.cls+'"><span><b>Service</b> platform-api</span><span>'+esc(svcLeaf.meta)+'</span></div>' +
+        rsHtml +
+        '<div class="argo-leaf '+hpaLeaf.cls+'"><span><b>HPA</b> platform-api</span><span>'+esc(hpaLeaf.meta)+'</span></div>' +
+      '</div>';
+
+    renderPodEventBar(defaultEvt);
+    el('argoNote').textContent = note;
+  }
+
+  const stateLabel = { running:'실행 중', ok:'통과', warn:'주의', bad:'차단 · 복구' };
 
   function render(){
-    renderPipeline();
-    const data=scenarios[scenarioKey];
-    if(step<0){
-      el('stepTitle').textContent='시나리오를 선택하세요';el('stepDesc').textContent='다음 버튼이나 전체 재생으로 파이프라인을 시작합니다.';el('command').textContent='workflow_dispatch';el('checks').innerHTML='';el('gateStatus').textContent='대기';el('gateStatus').className='status';el('clusterStatus').textContent='대기';el('clusterStatus').className='status';el('log').innerHTML='<span class="log-line">$ 실행 대기 중…</span>';pods('old');return;
+    syncPrincipleCards();
+    const data = activeSteps();
+    const banner = el('customBanner');
+    if(customRun){
+      banner.classList.add('show');
+      banner.innerHTML = '<strong>직접 조합 실행:</strong> ' + esc(customRun.summary);
+    } else {
+      banner.classList.remove('show');
+      banner.textContent = '';
     }
-    const s=data[step];
-    el('stepTitle').textContent=s.title;el('stepDesc').textContent=s.desc;el('command').textContent=s.cmd;
-    el('checks').innerHTML=s.checks.map(c=>'<div class="check '+c[0]+'">'+c[1]+'</div>').join('');
-    el('gateStatus').textContent=stateLabel[s.state];el('gateStatus').className='status '+s.state;
-    el('clusterStatus').textContent=s.state==='bad'?'기존 서비스 유지':(s.pod==='scale'||s.pod==='scaled'?'오토스케일':'서비스 정상');
-    el('clusterStatus').className='status '+(s.state==='bad'?'bad':s.state);
-    pods(s.pod);
-    el('log').innerHTML=data.slice(0,step+1).map((x,i)=>'<span class="log-line '+(x.logClass||'')+'"><strong>['+String(i+1).padStart(2,'0')+']</strong> '+x.log+'</span>').join('');
-    el('log').scrollTop=el('log').scrollHeight;
+
+    if(step < 0){
+      el('stepTitle').textContent = '시나리오를 선택하세요';
+      el('stepDesc').textContent = '위에서 원인을 골라 배포하거나 아래 판단 스위치를 꺼 보세요.';
+      el('command').textContent = 'workflow_dispatch';
+      el('cmdInline').textContent = '$ workflow_dispatch';
+      el('checks').innerHTML = '';
+      el('gateStatus').textContent = '대기';
+      el('gateStatus').className = 'status';
+      el('log').innerHTML = '<span class="log-line">$ 실행 대기 중…</span>';
+      renderActionsDAG();
+      renderClusterAndArgo();
+      renderCode();
+      return;
+    }
+
+    const s = data[step];
+    el('stepTitle').textContent = s.title;
+    el('stepDesc').textContent = s.desc;
+    el('command').textContent = s.cmd;
+    el('cmdInline').textContent = '$ ' + s.cmd.split('\n')[0];
+    el('checks').innerHTML = s.checks.map(c => {
+      const sym = c[0] === 'pass' ? '✓' : (c[0] === 'fail' ? '×' : '!');
+      return '<span class="chk-item '+c[0]+'">'+sym+' '+esc(c[1])+'</span>';
+    }).join('');
+    el('gateStatus').textContent = s.pod === 'outage' ? '서비스 중단' : (stateLabel[s.state] || s.state);
+    el('gateStatus').className = 'status ' + s.state;
+
+    el('log').innerHTML = data.slice(0, step + 1).map((x, i) =>
+      '<span class="log-line '+(x.logClass||'')+'"><strong>['+String(i+1).padStart(2,'0')+']</strong> '+esc(x.log)+'</span>'
+    ).join('');
+    el('log').scrollTop = el('log').scrollHeight;
+
+    renderActionsDAG();
+    renderClusterAndArgo();
     autoSelectCodeFile();
     renderCode();
   }
-  function stop(){if(timer){clearInterval(timer);timer=null}el('play').textContent='▶ 전체 재생'}
-  function setScenario(key){stop();scenarioKey=key;step=-1;document.querySelectorAll('.scenario').forEach(b=>b.classList.toggle('active',b.dataset.scenario===key));render()}
-  function next(){const data=scenarios[scenarioKey];if(step<data.length-1){step++;render()}else stop()}
-  function play(){if(timer){stop();return}if(step>=scenarios[scenarioKey].length-1)step=-1;el('play').textContent='■ 정지';next();timer=setInterval(next,1700)}
-  el('scenarios').addEventListener('click',e=>{const b=e.target.closest('.scenario');if(b)setScenario(b.dataset.scenario)});
-  el('prev').onclick=()=>{stop();step=Math.max(-1,step-1);render()};el('next').onclick=()=>{stop();next()};el('play').onclick=play;
-  render();
+
+  function stop(){
+    if(timer){ clearInterval(timer); timer = null; }
+    el('play').textContent = '▶ 재생';
+  }
+
+  function setScenario(key, autoStart){
+    stop();
+    customRun = null;
+    manualHighlight = null;
+    selectedPodEvent = null;
+    argoDiffOpen = false;
+    scenarioKey = key;
+    step = -1;
+    const baseKey = key.replace(/Off$/, '');
+    document.querySelectorAll('.scenario').forEach(b => b.classList.toggle('active', b.dataset.scenario === baseKey));
+    if(autoStart){
+      if(prefersReduced()){
+        step = activeSteps().length - 1;
+        render();
+      } else {
+        play();
+      }
+    } else {
+      render();
+    }
+  }
+
+  function next(){
+    const data = activeSteps();
+    if(step < data.length - 1){
+      manualHighlight = null;
+      selectedPodEvent = null;
+      step++;
+      render();
+    } else {
+      stop();
+    }
+  }
+
+  function play(){
+    if(timer){ stop(); return; }
+    const data = activeSteps();
+    if(step >= data.length - 1) step = -1;
+    el('play').textContent = '■ 정지';
+    next();
+    timer = setInterval(next, 1450);
+  }
+
+  document.querySelectorAll('.scenario').forEach(btn => {
+    btn.addEventListener('click', () => setScenario(btn.dataset.scenario, true));
+  });
+
+  el('moreToggle').addEventListener('click', () => {
+    const box = el('moreBox');
+    const open = box.classList.toggle('open');
+    el('moreToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    el('moreToggle').textContent = open ? '더 해보기 ▴' : '더 해보기 ▾';
+  });
+
+  document.querySelectorAll('[data-toggle-off]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const base = btn.dataset.toggleOff;
+      const turningOn = btn.getAttribute('aria-pressed') !== 'true';
+      setScenario(turningOn ? (base + 'Off') : base, true);
+    });
+  });
+
+  function renderPrDiff(){
+    const bar = el('prDiffBar');
+    const items = [];
+    if(el('causeSsh').checked){
+      items.push('<span class="diff-pill"><span class="diff-file">main.tf</span><span class="diff-del">- 10.20.0.0/16</span><span class="diff-add">+ 0.0.0.0/0 (port 22)</span></span>');
+    }
+    if(el('causeBug').checked){
+      items.push('<span class="diff-pill"><span class="diff-file">app</span><span class="diff-del">- /health/ready 200</span><span class="diff-add">+ HTTP 500 (Readiness 실패)</span></span>');
+    }
+    if(el('causeTraffic').checked){
+      items.push('<span class="diff-pill"><span class="diff-file">load</span><span class="diff-warn">+ 트래픽 급증 → HPA 3→6</span></span>');
+    }
+    if(items.length){
+      bar.classList.add('show');
+      bar.innerHTML = '<span class="pr-diff-lbl">PR DIFF 미리보기</span>' + items.join('');
+    } else {
+      bar.classList.remove('show');
+      bar.innerHTML = '';
+    }
+  }
+
+  ['causeBug', 'causeSsh', 'causeTraffic'].forEach(id => {
+    const cb = el(id);
+    cb.addEventListener('change', () => {
+      cb.closest('.cause-chip').classList.toggle('on', cb.checked);
+      renderPrDiff();
+    });
+  });
+
+  el('dagTrack').addEventListener('click', e => {
+    const node = e.target.closest('.dag-node');
+    if(!node) return;
+    const jobId = node.dataset.job;
+    const target = jobCodeTarget[jobId];
+    if(target){
+      manualHighlight = target;
+      activeFile = target.file;
+      setDrawer(true, 'code');
+    }
+  });
+
+  el('toggleArgoDiff').addEventListener('click', () => {
+    argoDiffOpen = !argoDiffOpen;
+    renderClusterAndArgo();
+  });
+
+  el('argoTree').addEventListener('click', e => {
+    const chip = e.target.closest('.pod-chip');
+    if(!chip) return;
+    selectedPodEvent = {
+      id: chip.dataset.podId,
+      name: chip.dataset.podName,
+      event: chip.dataset.podEv,
+      tone: chip.dataset.podTone
+    };
+    renderClusterAndArgo();
+  });
+
+  el('deployCustom').addEventListener('click', () => {
+    stop();
+    manualHighlight = null;
+    selectedPodEvent = null;
+    argoDiffOpen = false;
+    const opts = {
+      buggyImage: el('causeBug').checked,
+      openSsh: el('causeSsh').checked,
+      highTraffic: el('causeTraffic').checked
+    };
+    customRun = buildCustomScenario(opts);
+    customRun.opts = opts;
+    step = -1;
+    document.querySelectorAll('.scenario').forEach(b => b.classList.remove('active'));
+    if(prefersReduced()){
+      step = customRun.steps.length - 1;
+      render();
+    } else {
+      play();
+    }
+  });
+
+  el('prev').onclick = () => { stop(); manualHighlight = null; selectedPodEvent = null; step = Math.max(-1, step - 1); render(); };
+  el('next').onclick = () => { stop(); next(); };
+  el('play').onclick = play;
+
+  renderPrDiff();
+  setScenario('probe', true);
 </script>
 </body>
 </html>

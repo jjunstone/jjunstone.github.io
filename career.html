@@ -101,8 +101,8 @@
 
   .page-grid{
     display:grid;
-    grid-template-columns:1fr 240px;
-    gap:48px;
+    grid-template-columns:minmax(0, 1fr) 280px;
+    gap:32px;
     align-items:start;
   }
 
@@ -113,11 +113,24 @@
     top:100px;
   }
 
-  .stack-sidebar .section-label{ margin-bottom:14px; }
+  .stack-sidebar .section-label{
+    margin-bottom:14px;
+  }
 
   @media (max-width:860px){
     .page-grid{ grid-template-columns:1fr; }
-    .stack-sidebar{ position:static; }
+    .stack-sidebar{
+      position:static;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:0 32px;
+      margin-top:48px;
+    }
+    .stack-sidebar .section-label{ grid-column:1 / -1; }
+  }
+
+  @media (max-width:560px){
+    .stack-sidebar{ grid-template-columns:1fr; }
   }
 
   .page-eyebrow{
@@ -380,37 +393,6 @@
   }
 
 
-  .stack-intro{
-    font-size:.76rem;
-    line-height:1.5;
-    color:var(--ink-soft);
-    margin:0 0 8px;
-  }
-
-  .stack-legend{
-    display:flex;
-    gap:12px;
-    margin:0 0 14px;
-  }
-
-  .stack-legend-item{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    font-size:.74rem;
-    color:var(--ink-soft);
-  }
-
-  .stack-dot{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    display:inline-block;
-  }
-
-  .stack-dot.work{ background:var(--accent); }
-  .stack-dot.lab{ background:#c9a227; }
-
   .stack-group{
     margin:0 0 12px;
     padding-top:10px;
@@ -425,13 +407,33 @@
     margin:0 0 7px;
   }
 
-  .stack-tags{
+  .stack-tag-row{
+    display:grid;
+    grid-template-columns:34px minmax(0, 1fr);
+    gap:6px;
+    align-items:start;
+    margin:0 0 5px;
     font-size:.75rem;
-    line-height:1.85;
+    line-height:1.8;
+  }
+
+  .stack-type{
+    font-size:.67rem;
+    font-weight:700;
+    padding-top:2px;
+  }
+
+  .stack-type.work{ color:var(--accent); }
+  .stack-type.lab{ color:#8a6d1c; }
+
+  .stack-tag-list{
+    min-width:0;
   }
 
   .stack-tag{
     position:relative;
+    display:inline-block;
+    white-space:nowrap;
     font-size:inherit;
     font-weight:500;
     padding:0;
@@ -492,6 +494,15 @@
     }
   }
 
+  @media (max-width:560px){
+    .stack-tag-row{
+      grid-template-columns:1fr;
+      gap:0;
+      font-size:.8rem;
+    }
+    .stack-type{ padding-top:0; }
+  }
+
   footer{
     max-width:760px;
     margin:0 auto;
@@ -522,7 +533,6 @@
     .topbar{ height:auto; padding:16px 20px; flex-wrap:wrap; gap:10px; }
     .timeline-item{ grid-template-columns:1fr; gap:6px; }
     .stack-group{ margin-bottom:10px; }
-    .stack-tags{ font-size:.8rem; }
   }
 </style>
 </head>
@@ -673,61 +683,85 @@
     </div>
     <aside class="stack-sidebar">
 <p class="section-label">Tech Stack</p>
-    <div class="stack-legend">
-      <span class="stack-legend-item"><span class="stack-dot work"></span>실무</span>
-      <span class="stack-legend-item"><span class="stack-dot lab"></span>Lab</span>
-    </div>
-
-    <p class="stack-intro"><strong>실무</strong> 회사에서 운영·개발하는 것</p>
-    <p class="stack-intro"><strong>Lab</strong> 개인 환경에서 직접 구축해 본 것</p>
-
     <div class="stack-group">
       <p class="stack-group-title">인프라 &amp; ID</p>
-      <div class="stack-tags">
-        <span class="stack-tag work" data-note="회사에서 AD 포리스트까지 직접 구성">Windows Server</span>
-        <span class="stack-tag work" data-note="매일 쓰는 AD·GPO">Active Directory</span>
-        <span class="stack-tag work" data-note="하이브리드 ID 연동 담당">Entra ID</span>
-        <span class="stack-tag work" data-note="회사 가상화 인프라 운영">VMware/vSphere</span>
-        <span class="stack-tag work" data-note="네트워크 기본 서비스 운영">DNS · DHCP · GPO</span>
-        <span class="stack-tag work" data-note="접근 정책 설계">Conditional Access</span>
-        <span class="stack-tag lab" data-note="Lab에서 IaC로 설계해본 것">Terraform</span>
-        <span class="stack-tag lab" data-note="Lab에서 배포 파이프라인 만들어본 것">Kubernetes</span>
+      <div class="stack-tag-row">
+        <span class="stack-type work">실무</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag work" data-note="회사에서 AD 포리스트까지 직접 구성">Windows Server</span>
+          <span class="stack-tag work" data-note="매일 쓰는 AD·GPO">Active Directory</span>
+          <span class="stack-tag work" data-note="하이브리드 ID 연동 담당">Entra ID</span>
+          <span class="stack-tag work" data-note="회사 가상화 인프라 운영">VMware/vSphere</span>
+          <span class="stack-tag work" data-note="네트워크 기본 서비스 운영">DNS · DHCP · GPO</span>
+          <span class="stack-tag work" data-note="접근 정책 설계">Conditional Access</span>
+        </div>
+      </div>
+      <div class="stack-tag-row">
+        <span class="stack-type lab">Lab</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag lab" data-note="Lab에서 IaC로 설계해본 것">Terraform</span>
+          <span class="stack-tag lab" data-note="Lab에서 배포 파이프라인 만들어본 것">Kubernetes</span>
+        </div>
       </div>
     </div>
 
     <div class="stack-group">
       <p class="stack-group-title">보안 &amp; 네트워크</p>
-      <div class="stack-tags">
-        <span class="stack-tag work" data-note="방화벽 정책 운영">Palo Alto</span>
-        <span class="stack-tag work" data-note="네트워크 접근 제어">NAC</span>
-        <span class="stack-tag work" data-note="USB 예외 처리, DLP 운영">DLP / Purview</span>
-        <span class="stack-tag work" data-note="SIEM 옮길 때 쿼리 다시 짬">Logpresso (SIEM)</span>
-        <span class="stack-tag work" data-note="DB 접근 통제 운영">ChakraMax</span>
-        <span class="stack-tag work" data-note="패치·웹 서버 장애 잡던 경험">WSUS / IIS</span>
-        <span class="stack-tag lab" data-note="Lab에서 정책 검사 흐름 만들어봄">conftest / OPA</span>
+      <div class="stack-tag-row">
+        <span class="stack-type work">실무</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag work" data-note="방화벽 정책 운영">Palo Alto</span>
+          <span class="stack-tag work" data-note="네트워크 접근 제어">NAC</span>
+          <span class="stack-tag work" data-note="USB 예외 처리, DLP 운영">DLP / Purview</span>
+          <span class="stack-tag work" data-note="SIEM 옮길 때 쿼리 다시 짬">Logpresso (SIEM)</span>
+          <span class="stack-tag work" data-note="DB 접근 통제 운영">ChakraMax</span>
+          <span class="stack-tag work" data-note="패치·웹 서버 장애 잡던 경험">WSUS / IIS</span>
+        </div>
+      </div>
+      <div class="stack-tag-row">
+        <span class="stack-type lab">Lab</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag lab" data-note="Lab에서 정책 검사 흐름 만들어봄">conftest / OPA</span>
+        </div>
       </div>
     </div>
 
     <div class="stack-group">
       <p class="stack-group-title">개발 &amp; 자동화</p>
-      <div class="stack-tags">
-        <span class="stack-tag work" data-note="점검 자동화는 거의 이걸로">PowerShell</span>
-        <span class="stack-tag work" data-note="사내 권한관리 시스템 이걸로 짬">Classic ASP / VBScript</span>
-        <span class="stack-tag work" data-note="권한관리 DB 쿼리">MSSQL</span>
-        <span class="stack-tag work" data-note="사내 업무 흐름 자동화">Power Automate</span>
-        <span class="stack-tag lab" data-note="RAG 챗봇, 자동화 도구 만들 때">Python</span>
-        <span class="stack-tag lab" data-note="Lab 시뮬레이터 UI 직접 구현">JavaScript (Vanilla)</span>
+      <div class="stack-tag-row">
+        <span class="stack-type work">실무</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag work" data-note="점검 자동화는 거의 이걸로">PowerShell</span>
+          <span class="stack-tag work" data-note="사내 권한관리 시스템 이걸로 짬">Classic ASP / VBScript</span>
+          <span class="stack-tag work" data-note="권한관리 DB 쿼리">MSSQL</span>
+          <span class="stack-tag work" data-note="사내 업무 흐름 자동화">Power Automate</span>
+        </div>
+      </div>
+      <div class="stack-tag-row">
+        <span class="stack-type lab">Lab</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag lab" data-note="RAG 챗봇, 자동화 도구 만들 때">Python</span>
+          <span class="stack-tag lab" data-note="Lab 시뮬레이터 UI 직접 구현">JavaScript (Vanilla)</span>
+        </div>
       </div>
     </div>
 
     <div class="stack-group">
       <p class="stack-group-title">클라우드 &amp; AI</p>
-      <div class="stack-tags">
-        <span class="stack-tag work" data-note="사내 AI 업무 플랫폼 운영">Azure OpenAI</span>
-        <span class="stack-tag work" data-note="사내 AI 플랫폼 구축">Copilot Studio</span>
-        <span class="stack-tag work" data-note="사내 지식 검색, SSO 연동">SharePoint / M365</span>
-        <span class="stack-tag lab" data-note="온라인 스토어 CS 챗봇에 써봄">OpenAI API · FAISS (RAG)</span>
-        <span class="stack-tag lab" data-note="GitHub Actions 배포 파이프라인 익힘">GitHub Actions / OIDC</span>
+      <div class="stack-tag-row">
+        <span class="stack-type work">실무</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag work" data-note="사내 AI 업무 플랫폼 운영">Azure OpenAI</span>
+          <span class="stack-tag work" data-note="사내 AI 플랫폼 구축">Copilot Studio</span>
+          <span class="stack-tag work" data-note="사내 지식 검색, SSO 연동">SharePoint / M365</span>
+        </div>
+      </div>
+      <div class="stack-tag-row">
+        <span class="stack-type lab">Lab</span>
+        <div class="stack-tag-list">
+          <span class="stack-tag lab" data-note="온라인 스토어 CS 챗봇에 써봄">OpenAI API · FAISS (RAG)</span>
+          <span class="stack-tag lab" data-note="GitHub Actions 배포 파이프라인 익힘">GitHub Actions / OIDC</span>
+        </div>
       </div>
     </div>
     </aside>
