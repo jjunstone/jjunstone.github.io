@@ -3,12 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IT Team Simulator | 이준석</title>
+<title>전산실 조직 운영 시뮬레이터 | 이준석</title>
+<meta name="description" content="전산보안실 14개 역할과 20개 운영·장애 시나리오에서 RACI·에스컬레이션·보고 라인 의사결정을 체험하는 조직 운영 시뮬레이터">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/portfolio/it-team-sim.html">
+<meta property="og:title" content="전산실 조직 운영 시뮬레이터 | 이준석">
+<meta property="og:description" content="전산보안실 14개 역할과 20개 운영·장애 시나리오에서 RACI·에스컬레이션·보고 라인 의사결정을 체험하는 조직 운영 시뮬레이터">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xpfijrd574");
+</script>
 <style>
   :root{
     --ink:#141414;
@@ -50,7 +63,7 @@
   }
   .site-topbar-brand-divider{ color:var(--ink-faint); font-weight:400; flex-shrink:0; }
   .site-topbar-title{ font-size:12px; font-weight:700; letter-spacing:.03em; color:var(--ink-soft); flex-shrink:0; white-space:nowrap; }
-  .site-topbar-nav{ display:flex; align-items:center; gap:24px; flex-shrink:0; }
+  .site-topbar-nav{ display:flex; align-items:center; gap:20px; flex-shrink:0; }
   .site-topbar-nav a{
     position:relative; font-size:15.2px; font-weight:600; color:#141414;
     text-decoration:none; padding-bottom:2px; line-height:1.2;
@@ -60,7 +73,8 @@
     height:1.5px; background:#141414;
     transition:right .22s cubic-bezier(.4,0,.2,1);
   }
-  .site-topbar-nav a:hover::after{ right:0; }
+  .site-topbar-nav a:hover::after,
+  .site-topbar-nav a.is-active::after{ right:0; }
   .site-topbar-nav a:hover{ color:#141414; }
   .site-topbar-case{
     font-size:12px; color:var(--ink-soft); font-weight:600; overflow:hidden; text-overflow:ellipsis;

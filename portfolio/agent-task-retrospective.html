@@ -4,8 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 에이전트 병렬 오케스트레이션 &amp; 카카오 챗봇 구축기 | 이준석</title>
+<meta name="description" content="7명 이해관계자 병렬 인터뷰(Fan-Out/Fan-In)로 업무 규칙을 끌어내 4단계 가드레일 카카오 챗봇으로 배포한 멀티 에이전트 설계 사례">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/portfolio/agent-task-retrospective.html">
+<meta property="og:title" content="AI 에이전트 병렬 오케스트레이션 &amp; 카카오 챗봇 구축기 | 이준석">
+<meta property="og:description" content="7명 이해관계자 병렬 인터뷰(Fan-Out/Fan-In)로 업무 규칙을 끌어내 4단계 가드레일 카카오 챗봇으로 배포한 멀티 에이전트 설계 사례">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xpfijrd574");
+</script>
 <style>
   :root{
     /* Kakao Tech & KakaoTalk Editorial Palette */
@@ -75,7 +88,8 @@
     height:1.5px; background:#141414;
     transition:right .22s cubic-bezier(.4,0,.2,1);
   }
-  .topbar-links a:hover::after{ right:0; }
+  .topbar-links a:hover::after,
+  .topbar-links a.is-active::after{ right:0; }
   .topbar-links a:hover{ color:#141414; }
 
   main{ max-width:1040px; margin:0 auto; padding:36px 24px 88px; }
@@ -777,11 +791,12 @@
 <body>
   <div class="topbar">
     <a class="topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-    <div class="topbar-links">
-      <a href="./projects.html">Production</a>
-      <a href="./lab.html">Personal Lab</a>
-      <a href="../index.html">Home</a>
-    </div>
+    <nav class="topbar-links" aria-label="주요 메뉴">
+      <a href="../career.html">Career</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
+      <a href="./notes.html">Archive</a>
+    </nav>
   </div>
 
   <main>

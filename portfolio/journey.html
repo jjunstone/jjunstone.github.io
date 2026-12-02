@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>금융 인증·거래 신뢰성 시뮬레이터</title>
+<title>금융 인증·거래 신뢰성 시뮬레이터 | 이준석</title>
+<meta name="description" content="로그인·거래 인증부터 주문·체결·T+2 결제까지 앱 화면과 내부 원장·감사 추적이 함께 움직이는 금융 신뢰성 시뮬레이터">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/portfolio/journey.html">
+<meta property="og:title" content="금융 인증·거래 신뢰성 시뮬레이터 | 이준석">
+<meta property="og:description" content="로그인·거래 인증부터 주문·체결·T+2 결제까지 앱 화면과 내부 원장·감사 추적이 함께 움직이는 금융 신뢰성 시뮬레이터">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xpfijrd574");
+</script>
 <style>
 :root{
   --bg:#f1f2f4; --panel:#ffffff; --ink:#000000; --mut:#6e6e73; --rule:rgba(60,60,67,.29);
@@ -219,7 +232,7 @@ kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:var
 .site-topbar-nav{display:flex;align-items:center;gap:24px}
 .site-topbar-nav a{position:relative;font-size:15.2px;font-weight:600;color:#141414;text-decoration:none;padding-bottom:2px;line-height:1.2}
 .site-topbar-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1.5px;background:#141414;transition:right .22s cubic-bezier(.4,0,.2,1)}
-.site-topbar-nav a:hover::after{right:0}
+.site-topbar-nav a:hover::after,.site-topbar-nav a.is-active::after{right:0}
 .site-topbar-nav a:hover{color:#141414}
 .demo-chip{font-size:11px;font-weight:700;color:#ff9500;border:1px solid #ff9500;border-radius:999px;padding:3px 10px}
 @media(max-width:640px){.site-topbar{justify-content:space-between;padding:0 16px}.site-topbar-brand{position:static}.site-topbar-nav{gap:16px}}
@@ -231,9 +244,11 @@ kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:var
 
 <header class="site-topbar">
   <a class="site-topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-  <nav class="site-topbar-nav">
-    <a href="lab.html">Personal Lab</a>
-    <a href="../index.html">Home</a>
+  <nav class="site-topbar-nav" aria-label="주요 메뉴">
+    <a href="../career.html">Career</a>
+    <a href="./projects.html">Projects</a>
+    <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="./notes.html">Archive</a>
   </nav>
 </header>
 

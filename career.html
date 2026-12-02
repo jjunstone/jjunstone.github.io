@@ -4,11 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>경력과 경험 | 이준석</title>
+<meta name="description" content="인프라·보안 엔지니어 이준석의 경력 타임라인, 핵심 프로젝트, 기술 스택 및 이력서">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/career.html">
+<meta property="og:title" content="경력과 경험 | 이준석">
+<meta property="og:description" content="인프라·보안 엔지니어 이준석의 경력 타임라인, 핵심 프로젝트, 기술 스택 및 이력서">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xpfijrd574");
+</script>
 <style>
   :root{
     --ink:#141414;
@@ -30,7 +43,7 @@
     position:sticky; top:0; z-index:50;
     display:flex;
     align-items:center;
-    justify-content:space-between;
+    justify-content:center;
     height:64px;
     padding:0 32px;
     background:#ffffff;
@@ -38,6 +51,8 @@
     box-shadow:none;
   }
   .topbar-brand{
+    position:absolute;
+    left:32px;
     font-weight:800;
     text-decoration:none;
     font-size:1.05rem;
@@ -51,25 +66,34 @@
     text-decoration:none;
     font-size:.95rem;
     font-weight:600;
+    padding-bottom:2px;
   }
-  .topbar-links a:not(.topbar-btn)::after{
+  .topbar-links a::after{
     content:"";
-    position:absolute; left:0; right:100%; bottom:-3px;
+    position:absolute; left:0; right:100%; bottom:-2px;
     height:1.5px;
     background:#141414;
     transition:right .22s cubic-bezier(.4,0,.2,1);
   }
-  .topbar-links a:not(.topbar-btn):hover::after{ right:0; }
+  .topbar-links a:hover::after,
+  .topbar-links a.is-active::after{ right:0; }
   .topbar-links a:hover{ color:#141414; }
+  .topbar-actions{
+    position:absolute;
+    right:32px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
 
   .topbar-btn{
     display:inline-flex;
     align-items:center;
     gap:6px;
-    padding:8px 16px;
+    padding:7px 14px;
     border-radius:999px;
     border:1.4px solid #d4d4d4;
-    font-size:.85rem;
+    font-size:.82rem;
     font-weight:600;
     color:#141414;
     text-decoration:none;
@@ -91,6 +115,11 @@
     border-color:#141414;
     color:#fff;
     box-shadow:0 6px 16px -4px rgba(0,0,0,.3);
+  }
+  @media (max-width:960px){
+    .topbar{ justify-content:space-between; height:auto; min-height:64px; padding:12px 20px; flex-wrap:wrap; gap:10px 16px; }
+    .topbar-brand, .topbar-actions{ position:static; }
+    .topbar-links{ gap:16px; }
   }
 
   main{
@@ -539,8 +568,13 @@
 <body>
   <div class="topbar">
     <a class="topbar-brand" href="./index.html" title="홈으로 돌아가기">이준석</a>
-    <div class="topbar-links">
-      <a href="./portfolio/projects.html">프로젝트</a>
+    <nav class="topbar-links" aria-label="주요 메뉴">
+      <a href="./career.html" class="is-active" aria-current="page">Career</a>
+      <a href="./portfolio/projects.html">Projects</a>
+      <a href="./portfolio/lab.html">Lab</a>
+      <a href="./portfolio/notes.html">Archive</a>
+    </nav>
+    <div class="topbar-actions">
       <a class="topbar-btn" href="mailto:happyday7190@gmail.com">✉ Email</a>
       <a class="topbar-btn primary" href="./etc/files/resume.html" target="_blank" rel="noopener">⬇ PDF 다운로드</a>
     </div>
@@ -554,7 +588,7 @@
     <p class="page-lead">법무법인에서 인프라와 보안을 맡고 있습니다. 게을러지기 위해 열심히 살고 있습니다. <br>자동화를 좋아해서 업무에 최대한 적용하고 있습니다.</p>
     <div class="focus-tags">
       <span>인프라·ID</span>
-      <span>사내 도구 개발</span>
+      <span>보안·현대화</span>
       <span>자동화</span>
       <span>AI·Azure</span>
     </div>
@@ -589,23 +623,23 @@
           <p class="timeline-org">법무법인(유) 율촌 · 전산보안실 인프라보안팀</p>
 
           <div class="role-block">
-            <p class="role-block-title">인프라·ID</p>
-            <p>사내 서버·AD·VMware 환경을 운영합니다.<br> 무선망 PC는 보안 분리를 위해 AD 포리스트와 DMZ를 따로 구축했습니다.</p>
+            <p class="role-block-title">인프라·ID &amp; 장애 해결</p>
+            <p>사내 서버·AD·VMware·Entra ID 하이브리드 환경을 운영합니다.<br> 회의실 공용 PC는 보안 분리를 위해 전용 AD 포리스트와 4중 접근통제를 따로 구축했고, WSUS·IIS 서버사이드 장애(0x80244007)도 원인 분석·조치했습니다.</p>
           </div>
 
           <div class="role-block">
-            <p class="role-block-title">권한관리 시스템</p>
-            <p>메일로 받던 방화벽 예외 신청을 웹 시스템으로 바꿨습니다. 신청·승인·이력을 한곳에서 관리하고, AD 권한과 파일 반출 예외 처리도 처리하는 프로세스를 만들었습니다. <br>(Classic ASP · MSSQL · PowerShell)</p>
+            <p class="role-block-title">권한 자동화 · DB 접근제어</p>
+            <p>메일로 받던 방화벽·USB DLP·보안 솔루션 예외 신청을 AD 그룹 단일 축(SSOT) 기반 자동화 파이프라인으로 바꿨습니다. <br>핵심 업무 DB 7종은 ChakraMax(Gateway/MFA · Sniffing 이원화)로 접근통제와 감사로그 체계를 구축했습니다.</p>
           </div>
 
           <div class="role-block">
-            <p class="role-block-title">점검·운영</p>
-            <p>ISO 27001 점검 항목들을 PowerShell로 자동화했습니다. <br> 손으로 하면 꼭 놓치는 부분들이 있어서요.<br> SIEM 버전이전 때는 쿼리를 새 버전에 맞게 다시 짰고, WSUS·IIS 장애도 대응합니다.</p>
+            <p class="role-block-title">SIEM 전환 · 보안 점검 · 레거시 현대화</p>
+            <p>약 90대 서버의 SIEM 수집 환경을 Logpresso Sonar Lite로 전환하고 Azure AI Foundry 일일 보안 리포트를 자동화했으며, ISO 27001 점검 84개 항목도 PowerShell로 자동화했습니다.<br> 현재는 Classic ASP 125개 파일·33개 web.config의 .NET 10 LTS 보안 현대화 아키텍처(ADR 10건·7대 취약점 개선)를 설계해 1차 합의를 마치고 파일럿 전환을 준비 중입니다.</p>
           </div>
 
           <div class="role-block">
-            <p class="role-block-title">AI 플랫폼</p>
-            <p>Copilot Studio·Azure OpenAI로 사내 AI 업무 도구를 운영합니다. <br>보안 정책 안에서 사내 문서를 RAG로 검색해 답하고, 도입 후 IT 문의 메일이 약 30% 줄었습니다.</p>
+            <p class="role-block-title">엔터프라이즈 AI 플랫폼</p>
+            <p>ERP 도입 과정의 의견·승인 변경을 관리하는 플랫폼(Dataverse·Power Automate·Copilot Studio)을 단독 구축해 AI 제안과 공식 변경을 분리했고, 승인 문서 기반 RAG 챗봇과 M365 Copilot을 운영합니다.</p>
           </div>
         </div>
       </div>
@@ -731,10 +765,12 @@
       <div class="stack-tag-row">
         <span class="stack-type work">실무</span>
         <div class="stack-tag-list">
-          <span class="stack-tag work" data-note="점검 자동화는 거의 이걸로">PowerShell</span>
-          <span class="stack-tag work" data-note="사내 권한관리 시스템 이걸로 짬">Classic ASP / VBScript</span>
-          <span class="stack-tag work" data-note="권한관리 DB 쿼리">MSSQL</span>
-          <span class="stack-tag work" data-note="사내 업무 흐름 자동화">Power Automate</span>
+          <span class="stack-tag work" data-note="점검·권한 자동화의 핵심 도구">PowerShell</span>
+          <span class="stack-tag work" data-note="Classic ASP 보안 현대화 아키텍처 설계·전환">C# / .NET 10 LTS</span>
+          <span class="stack-tag work" data-note="SQL 파라미터화 기반 데이터 접근 설계">Dapper</span>
+          <span class="stack-tag work" data-note="사내 인트라넷·권한관리 레거시 운영 및 분석">Classic ASP / VBScript</span>
+          <span class="stack-tag work" data-note="권한관리 DB 설계·튜닝·감사 로깅">MSSQL</span>
+          <span class="stack-tag work" data-note="사내 업무 흐름·승인 자동화 오케스트레이션">Power Automate</span>
         </div>
       </div>
       <div class="stack-tag-row">
@@ -751,14 +787,17 @@
       <div class="stack-tag-row">
         <span class="stack-type work">실무</span>
         <div class="stack-tag-list">
+          <span class="stack-tag work" data-note="SIEM 보안·운영 일일 LLM 리포트 자동화">Azure AI Foundry</span>
           <span class="stack-tag work" data-note="사내 AI 업무 플랫폼 운영">Azure OpenAI</span>
-          <span class="stack-tag work" data-note="사내 AI 플랫폼 구축">Copilot Studio</span>
+          <span class="stack-tag work" data-note="ERP 변경관리·RAG 에이전트 구축">Copilot Studio</span>
+          <span class="stack-tag work" data-note="ERP 변경관리 10개 테이블 단일 저장소 구축">Dataverse</span>
           <span class="stack-tag work" data-note="사내 지식 검색, SSO 연동">SharePoint / M365</span>
         </div>
       </div>
       <div class="stack-tag-row">
         <span class="stack-type lab">Lab</span>
         <div class="stack-tag-list">
+          <span class="stack-tag lab" data-note="7채널 병렬 인터뷰·가드레일 오케스트레이션 설계">Multi-Agent Orchestration</span>
           <span class="stack-tag lab" data-note="온라인 스토어 CS 챗봇에 써봄">OpenAI API · FAISS (RAG)</span>
           <span class="stack-tag lab" data-note="GitHub Actions 배포 파이프라인 익힘">GitHub Actions / OIDC</span>
         </div>

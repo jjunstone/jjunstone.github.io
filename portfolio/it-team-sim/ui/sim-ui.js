@@ -205,9 +205,11 @@
         '<span class="site-topbar-brand-divider">|</span>' +
         '<span class="site-topbar-title">IT TEAM SIMULATOR</span>' +
       '</div>' +
-      '<nav class="site-topbar-nav">' +
-        '<a href="lab.html">Personal Lab</a>' +
-        '<a href="../index.html">Home</a>' +
+      '<nav class="site-topbar-nav" aria-label="주요 메뉴">' +
+        '<a href="../career.html">Career</a>' +
+        '<a href="./projects.html">Projects</a>' +
+        '<a href="./lab.html" class="is-active" aria-current="page">Lab</a>' +
+        '<a href="./notes.html">Archive</a>' +
       '</nav>' +
       '<div class="site-topbar-right">' +
         '<span class="site-topbar-case">' + esc(scenarioLabel) + '</span>' +

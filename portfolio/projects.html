@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <title>Projects — Junseok Lee</title>
+  <title>Production Projects | 이준석</title>
+  <meta name="description" content="SIEM 전환·AD 권한 자동화·Classic ASP .NET 10 보안 현대화·DB 접근제어 등 실무 프로젝트 12건 관리문서" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://jjunstone.github.io/portfolio/projects.html" />
+  <meta property="og:title" content="Production Projects | 이준석" />
+  <meta property="og:description" content="SIEM 전환·AD 권한 자동화·Classic ASP .NET 10 보안 현대화·DB 접근제어 등 실무 프로젝트 12건 관리문서" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +64,8 @@
     .topbar-links { display: flex; gap: 24px; }
     .topbar-links a { position: relative; color: #141414; text-decoration: none; font-size: 15.2px; font-weight: 600; padding-bottom: 2px; }
     .topbar-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1.5px; background: #141414; transition: right .22s cubic-bezier(.4,0,.2,1); }
-    .topbar-links a:hover::after { right: 0; }
+    .topbar-links a:hover::after,
+    .topbar-links a.is-active::after { right: 0; }
     .topbar-links a:hover { color: #141414; }
     @media (max-width: 640px) {
       .topbar { justify-content: space-between; padding: 0 16px; }
@@ -477,10 +484,12 @@
 <!-- ── Topbar ── -->
 <header class="topbar">
   <a class="topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-  <div class="topbar-links">
-    <a href="lab.html">Personal Lab</a>
-    <a href="../index.html">Home</a>
-  </div>
+  <nav class="topbar-links" aria-label="주요 메뉴">
+    <a href="../career.html">Career</a>
+    <a href="./projects.html" class="is-active" aria-current="page">Projects</a>
+    <a href="./lab.html">Lab</a>
+    <a href="./notes.html">Archive</a>
+  </nav>
 </header>
 
 <div class="body-wrap">
@@ -536,13 +545,13 @@
 /* ══ Project data ══ */
 const projects = [
   {
-    id: 1,
+    id: 12,
     priority: 1,
     domain: 'Infrastructure',
     status: 'In Operation',
-    title: '공용 PC 전용 AD Forest',
-    tags: ['Active Directory', 'GPO', 'WSUS', 'IIS', 'VMware vSphere', 'Firewall'],
-    desc: '회의실 공용 PC 전용 AD Forest를 신규 구축해 사내 업무 환경과 분리했습니다. 별도 운영 개선으로 Upstream–Downstream WSUS의 단계적 패치 배포와 0x80244007 IIS 장애도 분석·조치했습니다.',
+    title: 'SIEM 전환·AI 보안 리포트',
+    tags: ['Logpresso', 'SIEM', 'Sonar Lite', 'Azure AI Foundry', 'LLM', 'PowerShell'],
+    desc: '1단계에서 약 90대 서버의 로그 수집 환경을 Sonar Lite로 전환하고, 2단계에서 Azure AI Foundry를 활용한 보안·운영 일일 리포트를 자동화했습니다. 두 단계의 전환·구현·운영 범위는 상세 문서에서 구분합니다.',
     icon: 'infra'
   },
   {
@@ -556,18 +565,38 @@ const projects = [
     icon: 'identity'
   },
   {
-    id: 12,
+    id: 9,
     priority: 3,
+    domain: 'Application Security',
+    status: 'In Progress',
+    title: 'Classic ASP 보안 현대화',
+    tags: ['Classic ASP', '.NET 10 LTS', 'C#', 'Dapper', 'IIS', 'SQL Server', 'AI Engineering'],
+    desc: '사내 인트라넷 Classic ASP 125개 파일과 33개 web.config를 전수 분석하고, .NET 10 LTS 기반 마스터 아키텍처(ADR 10건 · 7대 보안 개선) 및 팀장 1차 합의를 완료해 파일럿 전환을 준비 중입니다.',
+    icon: 'security'
+  },
+  {
+    id: 1,
+    priority: 4,
     domain: 'Infrastructure',
     status: 'In Operation',
-    title: 'SIEM 전환·AI 보안 리포트',
-    tags: ['Logpresso', 'SIEM', 'Sonar Lite', 'Azure AI Foundry', 'LLM', 'PowerShell'],
-    desc: '1단계에서 약 90대 서버의 로그 수집 환경을 Sonar Lite로 전환하고, 2단계에서 Azure AI Foundry를 활용한 보안·운영 일일 리포트를 자동화했습니다. 두 단계의 전환·구현·운영 범위는 상세 문서에서 구분합니다.',
+    title: '공용 PC 전용 AD Forest',
+    tags: ['Active Directory', 'GPO', 'WSUS', 'IIS', 'VMware vSphere', 'Firewall'],
+    desc: '회의실 공용 PC 전용 AD Forest를 신규 구축해 사내 업무 환경과 분리했습니다. 별도 운영 개선으로 Upstream–Downstream WSUS의 단계적 패치 배포와 0x80244007 IIS 장애도 분석·조치했습니다.',
     icon: 'infra'
   },
   {
+    id: 14,
+    priority: 5,
+    domain: 'Security',
+    status: 'In Operation',
+    title: 'DB 접근제어·감사로그',
+    tags: ['ChakraMax', 'DB Access Control', 'MFA', 'Audit Logging', 'Rocky Linux'],
+    desc: '핵심 업무 DB 7종의 접근과 SQL 실행 이력을 관리하는 DB 접근제어 환경을 구축했습니다. 사용자 직접 접속(Gateway)과 시스템 연동(Sniffing)을 접속 유형에 따라 나눠 설계했습니다.',
+    icon: 'security'
+  },
+  {
     id: 15,
-    priority: 4,
+    priority: 6,
     domain: 'AI',
     status: 'In Operation',
     title: 'ERP 변경관리 플랫폼',
@@ -576,8 +605,28 @@ const projects = [
     icon: 'ai'
   },
   {
+    id: 4,
+    priority: 7,
+    domain: 'Security',
+    status: 'In Operation',
+    title: 'Windows 보안점검 자동화',
+    tags: ['PowerShell', 'Logpresso', 'ISO 27001', 'Windows Server'],
+    desc: 'Windows Server 보안 설정 84개 항목을 PowerShell로 점검하고 Logpresso로 결과와 변경사항을 확인하도록 자동화했습니다. 일일 예약 점검과 변경 알림을 운영합니다.',
+    icon: 'security'
+  },
+  {
+    id: 13,
+    priority: 8,
+    domain: 'Database',
+    status: 'Completed',
+    title: 'MSSQL 운영·성능 개선',
+    tags: ['MSSQL', 'Data Modeling', 'Execution Plan', 'Database Mail', 'Linked Server', 'Audit Logging'],
+    desc: '사내 MSSQL 연결·동기화 구조를 분석하고, 신규 관리 DB의 감사 기준과 알림을 설계했습니다. 실행 계획 기반 쿼리 튜닝과 Linked Server 권한 정비도 별도 작업으로 수행했습니다.',
+    icon: 'infra'
+  },
+  {
     id: 5,
-    priority: 5,
+    priority: 9,
     domain: 'AI',
     status: 'In Operation',
     title: '사내 매뉴얼 AI 지원',
@@ -587,7 +636,7 @@ const projects = [
   },
   {
     id: 6,
-    priority: 6,
+    priority: 10,
     domain: 'Automation',
     status: 'In Operation',
     title: 'IT 운영 자동화',
@@ -596,38 +645,8 @@ const projects = [
     icon: 'automation'
   },
   {
-    id: 13,
-    priority: 7,
-    domain: 'Database',
-    status: 'Completed',
-    title: 'MSSQL 운영·성능 개선',
-    tags: ['MSSQL', 'Data Modeling', 'Execution Plan', 'Database Mail', 'Linked Server', 'Audit Logging'],
-    desc: '사내 MSSQL 연결·동기화 구조를 분석하고, 신규 관리 DB의 감사 기준과 알림을 설계했습니다. 실행 계획 기반 쿼리 튜닝과 Linked Server 권한 정비도 별도 작업으로 수행했습니다.',
-    icon: 'infra'
-  },
-  {
-    id: 14,
-    priority: 8,
-    domain: 'Security',
-    status: 'In Operation',
-    title: 'DB 접근제어·감사로그',
-    tags: ['ChakraMax', 'DB Access Control', 'MFA', 'Audit Logging', 'Rocky Linux'],
-    desc: '핵심 업무 DB 7종의 접근과 SQL 실행 이력을 관리하는 DB 접근제어 환경을 구축했습니다. 사용자 직접 접속(Gateway)과 시스템 연동(Sniffing)을 접속 유형에 따라 나눠 설계했습니다.',
-    icon: 'security'
-  },
-  {
-    id: 4,
-    priority: 9,
-    domain: 'Security',
-    status: 'In Operation',
-    title: 'Windows 보안점검 자동화',
-    tags: ['PowerShell', 'Logpresso', 'ISO 27001', 'Windows Server'],
-    desc: 'Windows Server 보안 설정 84개 항목을 PowerShell로 점검하고 Logpresso로 결과와 변경사항을 확인하도록 자동화했습니다. 일일 예약 점검과 변경 알림을 운영합니다.',
-    icon: 'security'
-  },
-  {
     id: 8,
-    priority: 10,
+    priority: 11,
     domain: 'Security',
     status: 'In Operation',
     title: 'M365 협업·정보보호',
@@ -637,23 +656,13 @@ const projects = [
   },
   {
     id: 10,
-    priority: 11,
+    priority: 12,
     domain: 'Data',
     status: 'In Progress',
     title: '데이터·AI 거버넌스',
     tags: ['Purview', 'Data Catalog', 'Azure SQL', 'On-prem MSSQL', 'AI Governance'],
     desc: '데이터·AI 거버넌스 협의체에 인프라 담당자로 참여해 Azure SQL·온프레미스 MSSQL 데이터 구조와 정책 요구사항을 검토하고, 구현 가능한 기술 대안을 제시하고 있습니다. 정책 수립은 진행 중입니다.',
     icon: 'data'
-  },
-  {
-    id: 9,
-    priority: 12,
-    domain: 'Application Security',
-    status: 'In Progress',
-    title: 'Classic ASP 보안 현대화',
-    tags: ['Classic ASP', 'C#', 'ASP.NET', 'IIS', 'SQL Server', 'AI 보조 개발'],
-    desc: '사내 인트라넷의 Classic ASP 125개 파일과 33개 web.config를 조사하고, Asset 모듈부터 보안 기준과 기존 업무 동작을 검증하며 단계적으로 전환을 준비하고 있습니다.',
-    icon: 'security'
   }
 ];
 
@@ -1181,115 +1190,133 @@ beginDialog:
 projectDocuments[9] = [
   mkDoc(9, '01', [
     { type: 'metaTable', rows: [
-      ['문서명', 'Classic ASP 관리자 보안 현대화 — 마이그레이션 현황'],
-      ['프로젝트명', 'Classic ASP 관리자 보안 현대화'],
+      ['문서명', 'Classic ASP 레거시 보안 현대화 — 마스터 설계서 (v2.1)'],
+      ['프로젝트명', '사내 인트라넷 Classic ASP 보안 현대화'],
       ['문서번호', 'APP-SEC-009'],
-      ['프로젝트 상태', 'In Progress (전수 조사 및 사전 설계 완료, 파일럿 구현 전)'],
-      ['대상 시스템', '사내 인트라넷 관리자 시스템 · Classic ASP(VBScript)'],
-      ['현황 기준', '125개 ASP 파일 · 33개 web.config · Blueprint v2.0'],
+      ['프로젝트 상태', 'In Progress (Stage 0 · 사전 설계 및 1차 합의 완료, 파일럿 착수 준비)'],
+      ['목표 기술 스택', 'ASP.NET Core 10 (LTS) · C# · Razor Pages · Minimal APIs · Dapper · IIS · SQL Server'],
+      ['전수 조사 범위', 'ASP 125개 · web.config 33개 전수 분류 (핵심 업무/API 50개 코드 감사 완료)'],
     ]},
-    { type: 'text', content: '보안 강화를 위해 사내 인트라넷의 Classic ASP 시스템을 C# 기반 ASP.NET Core로 단계적으로 전환하는 프로젝트입니다. 팀장님과 사전 설계의 핵심 방향을 합의했고, 팀 내부 Asset 모듈부터 기존 업무 동작을 검증하며 안전하게 진행할 계획입니다. 현재 완료된 범위는 파일 인벤토리·코드 분석과 마스터 설계이며, 신규 앱 구현과 운영 배포는 아직 시작 전입니다.' },
+    { type: 'text', content: '전 직원이 사용하는 사내 Classic ASP(VBScript) 인트라넷을 **보안 강화**와 **기술 스택 최신화(.NET 10 LTS / C#)**를 목표로 단계적 무중단 전환하는 현대화 프로젝트입니다. 현재 전체 파일 인벤토리 분류, 핵심 50개 파일 코드 감사, 7대 보안 취약점 식별, 10대 아키텍처 의사결정(ADR) 및 팀장 1차 합의까지 완료된 **Stage 0 단계**이며, 실제 C# 코드 전환과 운영 배포는 테스트 DB 확정 후 파일럿부터 착수합니다.' },
     { type: 'heading', text: '추진 배경' },
-    { type: 'text', content: '최근 보안사고를 계기로 팀 내부 관리자 시스템의 보안과 유지보수성을 개선하려 합니다. 이 시스템에는 팀장님의 운영 철학과 오랜 업무 규칙이 파일 구조와 처리 흐름에 반영되어 있어, 단순 문법 변환만으로는 안 됩니다. 기존 동작을 먼저 이해하고 보안 요구사항을 구체화한 뒤 단계별로 검증합니다.' },
-    { type: 'heading', text: '조사 완료 범위' },
+    { type: 'text', content: '오래된 Classic ASP 기반 사내 시스템은 유지보수성과 보안 통제 측면에서 한계가 누적되어 있었습니다. 다만 오랜 기간 쌓인 사내 운영 규칙과 자산·대여·권한 관리 흐름이 코드 전반에 녹아 있어 단순 문법 변환이나 일괄 재개발로는 업무 연속성을 보장할 수 없었습니다. 따라서 기존 동작을 100% 이해한 뒤, 보안 취약점을 구조적으로 제거하면서 안전하게 갈아끼우는 **점진적 현대화(Strangler Fig)** 전략을 먼저 수립했습니다.' },
+    { type: 'heading', text: '현황 및 문제점' },
+    { type: 'flow', steps: ['Classic ASP 125개 · 분산 web.config 33개 (AS-IS)', 'SQLi · 평문 접속정보 · 클라이언트 입력 신뢰 · 인코딩 혼재 (문제)', '보안 구조화 · .NET 10 LTS 전환 · 병행 배포/원복 체계 수립 (목표)'] },
+    { type: 'heading', text: '현재 완료된 사전 조사 및 설계 범위' },
     { type: 'list', items: [
-      'st.txt를 기준으로 Classic ASP 125개 파일과 폴더별 web.config 33개를 분류',
-      '파일럿 Asset 모듈 8개 화면과 operate 모듈 42개 파일의 실제 코드 검토',
-      'Asset 화면 8개 중 단독 조회형 3개와 CRUD 복합형 5개를 구분',
-      '앱 구조, DB 테스트, 인증·권한, URL 호환, 1차 리팩터링 범위, Git·배포 방향을 Blueprint v2.0에 정리',
+      '사내 인트라넷 전체 **Classic ASP 125개 파일** 및 폴더별 **web.config 33개** 전수 인벤토리 분류 완료',
+      '1차 파일럿 대상 **자산 관리 화면 8개**(단독 조회형 3개 · 복합 CRUD형 5개) 및 **운영 API 42개** 실제 코드 전수 감사 완료',
+      '실제 코드에서 확인된 **7대 보안 취약점**과 구버전 추정(11개)·중복 추정(7개) 정리 후보 목록 도출',
+      '아키텍처 마스터 설계서(Blueprint v2.1), Stage 0~5 작업 절차(Workflow), 125개 파일 진척표(Tracker), 미확인 이슈(Open Questions 6건) 관리 체계 구축 및 팀장 1차 미팅(8개 항목) 합의 완료',
     ]},
   ]),
   mkDoc(9, '02', [
-    { type: 'heading', text: '합의된 목표 구조' },
-    { type: 'table', headers: ['영역', '설계 방향', '검증할 조건'], rows: [
-      ['앱 구성', '단일 IntranetApp에 Razor Pages와 Minimal APIs 구성', '기존 Common·operate·정적 파일 공유와 IIS 호스팅 확인'],
-      ['데이터 접근', 'Dapper + Microsoft.Data.SqlClient', '기존 SQL·다중 결과셋을 파라미터화하고 결과를 ASP와 대조'],
-      ['인증·인가', 'IIS Windows Authentication + ASP.NET Core 정책, Default Deny 지향', '33개 web.config의 경로별 AD 그룹·권한 규칙을 매핑'],
-      ['UI·인코딩', '기존 HTML·w3.css·JavaScript 응답 형식 최대한 유지, UTF-8 통일', '화면·응답 호환 및 인코딩 회귀 확인'],
-      ['메일', '기존 msdb.dbo.sp_send_dbmail과 IMTINFRA 프로필 재사용', '저장 프로시저 파라미터·권한·테스트 환경 확인'],
-      ['설정·비밀정보', '환경별 설정 분리, 비밀정보 파일은 Git 제외', 'IIS 환경 변수와 배포 시 설정 보존 절차 확인'],
-      ['전환·배포', '기존 .asp 호환을 고려한 별도 경로/포트 병행 후 점진 전환', '서버 권한, 승인 절차, 실제 원복 시간을 테스트'],
-      ['테스트 DB', '사내 개발 DB 우선, 없으면 격리된 로컬 SQL 샌드박스', '운영 DB에 쓰기 작업을 하지 않는 테스트 경계 확인'],
+    { type: 'heading', text: '목표 및 개선 경계선 (팀장 1차 합의)' },
+    { type: 'text', content: '프로젝트 목표인 **보안 강화 + 런타임·언어 최신화**에 정확히 집중하기 위해 개선 경계선을 명확히 그었습니다. 보안·안정성 항목은 신규 구조에서 필수 개선하되, **1차 전환에서는 기존 UI(HTML/CSS/JS)·비즈니스 동작·DB 스키마·삭제 정책·AJAX 응답 포맷을 100% 호환 유지**해 리팩터링 버그 혼입을 원천 차단합니다.' },
+    { type: 'heading', text: '확정된 핵심 설계 결정 요약 (ADR 10건)' },
+    { type: 'table', headers: ['결정 영역', '확정 내용 (v2.1)', '핵심 근거'], rows: [
+      ['운영 환경', '기존 Windows + IIS + SQL Server 내부망 유지', '사내 AD/Windows 통합 인증 및 기존 인프라와의 운영 마찰 최소화'],
+      ['기술 스택', 'ASP.NET Core 10 (LTS) + Razor Pages + Minimal APIs + Dapper', '.NET 9(STS)은 2026-11-10 지원 종료 → 2028-11-14까지 지원되는 LTS 채택 필수'],
+      ['화면 · 인코딩', '기존 HTML / CSS / JS 최대한 유지, UTF-8 전면 통일', '사용자 혼란 0, 불필요한 SPA 재개발 배제, 기존 EUC-KR/UTF-8 혼재 해소'],
+      ['앱 구성', '단일 통합 앱(Modular Monolith) + 경로별 AD 권한 정책 분리', '공통 유틸·정적 리소스·전역 보안 정책 일괄 강제 및 1인 유지보수 최적화'],
+      ['개발 · 테스트 DB', '핵심 테이블 스키마 + 테스트 데이터 별도 추출(합의 완료)', '운영 DB 직접 조작 사고 원천 방지, 안전한 CRUD 회귀 테스트 환경 확보'],
+      ['인증 · 인가', 'Default Deny 정책 + AD 그룹/계정 설정 파일 분리 + #if DEBUG 이중 잠금', '33개 web.config 통합 관리, 권한 변경 시 재빌드 불필요, 개발 시뮬레이션 배포 차단'],
+      ['URL · 전환 방식', '신규 깔끔한 URL 기본 + 기존 .asp 호환/리다이렉트, 별도 경로/포트 병행 검증', '기존 사내 즐겨찾기·미전환 링크 보존 및 장애 시 신속한 원복 경로 확보'],
+      ['공용화 범위', '공통 유틸 5종(Db · User · AuditLog · Mail · ConfigCode) + 설정 통합', '하드코딩 이메일·메일 프로필·공통 코드 조회·DB 연결 일괄 공용화'],
+      ['형상관리 · 배포', '로컬 Git 1인 버전 관리 + 모듈 단위 팀장 검수 후 수동 배포', '시크릿 파일 .gitignore 제외, 파일별 검증 커밋으로 이력·롤백 안전망 확보'],
+      ['개선 경계선', '보안 필수 개선 + 1차 비즈니스·DB·삭제 방식 100% 호환 유지', '범위 팽창(Scope Creep) 방지 및 기존 ASP 대비 결과 일치 검증 용이성 확보'],
     ]},
-    { type: 'heading', text: '런타임 버전 재확인 필요' },
-    { type: 'text', content: 'Blueprint v2.0은 ASP.NET Core 9를 목표로 적었지만, .NET 9 지원은 2026년 11월 10일 종료되었습니다. 보안 중심의 신규 전환이므로 .NET 9를 그대로 확정하지 않고, 지원 중인 런타임과 IIS 환경 호환성을 확인해 구현 착수 전에 버전을 다시 정해야 합니다. .NET 10 LTS를 우선 대안으로 검토하되, 개발 PC SDK와 서버 Hosting Bundle 설치 가능 여부를 함께 확인합니다.' },
+    { type: 'heading', text: '비기능 요구사항 (NFR)' },
+    { type: 'list', items: [
+      '신뢰 경계(Trust Boundary) 재확립: 클라이언트 폼에서 넘어온 작성자 ID·IP 값을 신뢰하지 않고 서버 인증 주체에서 직접 추출',
+      '최소 권한(Least Privilege): 인증된 사용자라도 경로·모듈별 명시적 AD 권한 정책이 없으면 운영 API 호출을 기본 차단',
+      '운영 연속성: 운영 시스템을 덮어쓰지 않고 병행 검증을 거쳐 승인된 모듈부터 전환하며, 백업 기반 원복 절차를 실측 검증',
+    ]},
   ]),
   mkDoc(9, '03', [
-    { type: 'heading', text: '전환 아키텍처' },
-    { type: 'flow', steps: ['기존 Classic ASP 기능·권한·DB 호출 조사', '공통 IntranetApp 기반과 보안 정책 구성', 'Asset 조회 화면으로 IIS·인증·DB 연결 검증', 'CRUD 화면과 operate API를 기능 단위로 전환', '팀장 검토·회귀 테스트 후 모듈별 점진 배포'] },
-    { type: 'heading', text: '전환 원칙' },
-    { type: 'list', items: [
-      '보안·안정성은 개선하되 1차에는 비즈니스 동작, DB 스키마, 삭제 방식, 기존 JavaScript 응답 포맷을 호환 기준으로 유지',
-      '업무 화면은 Razor Pages, 기존 AJAX 엔드포인트는 Minimal APIs로 전환하는 방향',
-      '기존 SQL을 바인딩 파라미터로 바꾸고, 정렬·동적 연산은 허용 목록으로 제한',
-      '인증(Authentication)과 기능별 권한 검사(Authorization)를 분리하고 경로별 정책을 명시',
-      '기존 ASP와 신규 화면의 조회·필터·CRUD 결과를 대조해 회귀 여부 확인',
+    { type: 'heading', text: 'End-to-End 요청 및 보안 통제 흐름 (TO-BE)' },
+    { type: 'flow', steps: ['Browser (UTF-8 · CSRF 토큰)', 'IIS (Windows Auth · URL Rewrite)', 'Middleware (보안 헤더 · 전역 예외)', 'Authorization Policy (Default Deny · AD 그룹)', 'Razor Pages / Minimal APIs', 'Common 5종 (Dapper @param · AuditLog)', 'SQL Server (테스트/운영 분리)'] },
+    { type: 'heading', text: '단일 통합 앱 4폴더 구조 (Modular Monolith)' },
+    { type: 'code', code: `IntranetApp/
+├── .gitignore                   # appsettings.Development/Production.json, bin/, obj/, publish/ 제외
+├── Program.cs                   # Windows 인증, Default Deny 정책, 보안 헤더, .asp 호환 리다이렉트
+├── appsettings.json             # 공통 기본 설정 (비밀번호·운영 수신자 제외)
+├── Common/                      # ★ 1회 단단하게 구축하는 공통 기반 5종
+│   ├── DbHelper.cs              # SQL Server 연결 팩토리 (레거시 평문 연결 파일 대체)
+│   ├── UserHelper.cs            # Windows 인증 ID & 실제 Remote IP 서버 측 추출
+│   ├── AuditLogHelper.cs        # 감사 로그 테이블 기록 공용 함수
+│   ├── MailHelper.cs            # SQL Server DBMail 저장 프로시저 파라미터 호출 공용화
+│   └── ConfigCodeHelper.cs      # 공통 코드 테이블 조회 공용화
+├── Pages/                       # 기존 화면(.asp → .cshtml + .cshtml.cs, Razor Pages)
+│   ├── Shared/                  # 공통 레이아웃 및 모달 컴포넌트
+│   ├── Admin/                   # Phase 2 파일럿(자산 관리) 및 Phase 3 팀 내부 관리 도구
+│   └── SelfService/             # Phase 4 전사 타 부서 셀프서비스 화면
+├── Endpoints/                   # 기존 AJAX 운영 엔드포인트 41개 대체 (Minimal APIs)
+└── wwwroot/                     # 기존 정적 리소스(CSS · JS · 이미지 · 폰트) 그대로 이식`, caption: '기존 Classic ASP 파일 구조와 1:1 매핑되면서 공통 보안·DB·감사 기반을 중앙 통제하는 4폴더 구조 (경로·도메인 일반화).' },
+    { type: 'heading', text: '실제 코드에서 확인한 7대 보안 취약점 및 제거 설계' },
+    { type: 'table', headers: ['취약점 유형', '레거시 코드 확인 사항 (AS-IS)', 'ASP.NET Core 10 해결 설계 (TO-BE)'], rows: [
+      ['① SQL Injection', '대부분의 화면·운영 API에서 입력값을 문자열 결합으로 SQL에 직접 연결', 'Dapper @param 파라미터 바인딩 100% 강제 (동적 정렬·연산자는 화이트리스트 switch만 허용)'],
+      ['② DB 접속정보 노출', '공통 DB 연결 ASP 파일 내 평문 접속 정보 포함 추정', 'appsettings.Production.json 또는 IIS 환경변수로 분리하고 .gitignore로 저장소 유출 차단'],
+      ['③ 작성자·IP 위조', '수정/등록 API에서 작성자 ID·클라이언트 IP를 폼 입력값으로 직접 수신', '서버 측 UserHelper가 Windows 인증 계정(User.Identity.Name)과 실제 Remote IP 직접 추출'],
+      ['④ XSS·CSRF·보안 헤더', '무필터 출력 구문, CSRF 토큰 부재, 주석 처리된 채 방치된 CSP 설정', 'Razor 자동 HTML 인코딩(XSS) + Anti-Forgery 토큰(CSRF) + 전역 보안 헤더 미들웨어'],
+      ['⑤ 권한 누락·IDOR', '33개 폴더에 분산된 web.config로 인한 권한 누락 및 타 부서 API 무단 호출 위험', 'FallbackPolicy(Default Deny) + 경로별 명시적 AD 그룹 정책([Authorize(Policy)]) 일괄 적용'],
+      ['⑥ 개인 이메일 하드코딩', '담당자 개인 이메일 및 공용 메일 주소가 다수 소스 파일에 직접 기입', '모든 알림 수신처를 설정 파일의 Notifications 섹션으로 분리해 개발/운영 전환 용이화'],
+      ['⑦ 감사로그·에러 노출', '조건 분기 내 감사 로그 누락 가능성 및 내부 SQL 예외 메시지 노출 위험', '모든 쓰기·메일 작업에서 AuditLogHelper 일관 호출 + 전역 예외 핸들러로 내부 오류 은닉'],
     ]},
-    { type: 'heading', text: '테스트와 배포 경계' },
-    { type: 'text', content: '운영 시스템을 바로 덮어쓰지 않고 별도 IIS 경로 또는 포트에서 병행 검증한 뒤, 승인된 모듈부터 메뉴 링크나 라우팅을 전환하는 계획입니다. 장애 시 1분 내 원복은 설계 목표이며, 백업 복구와 실제 복구 시간을 검증하기 전에는 보장된 성과로 표현하지 않습니다.' },
+    { type: 'heading', text: '로컬 개발 시뮬레이션 이중 안전장치' },
+    { type: 'text', content: '로컬 개발 PC에서 권한별 화면을 테스트하기 위한 가상 사용자 시뮬레이션 기능은 **#if DEBUG 전처리기와 IsDevelopment() 환경 체크의 이중 조건**으로 감싸, 운영용 Release 빌드(dotnet publish) 산출물에는 해당 코드 자체가 포함되지 않도록 설계했습니다.' },
   ]),
   mkDoc(9, '04', [
-    { type: 'heading', text: 'Asset 파일럿 분석' },
-    { type: 'table', headers: ['구분', '대상', '전환 검증 포인트'], rows: [
-      ['단독 조회형 3개', 'firewall.asp(376줄), jobhistory.asp(395줄), receivehistory.asp(781줄)', 'operate 호출 없이 DB 연결·Windows 인증·Razor 렌더링 흐름 검증'],
-      ['CRUD 복합형 5개', 'desktoplist.asp(2,110줄), hostlist.asp, monitorlist.asp, etclist.asp, userassetlist.asp', '화면과 API 간 조회·등록·수정·삭제·중복 검사·감사 로그 대조'],
+    { type: 'text', content: '현재 프로젝트는 **Stage 0(사전 설계 및 착수 준비)** 상태이며 실제 C# 전환 파일은 아직 **0 / 125개**입니다. 구현 단계에서 품질 편차와 운영 사고를 막기 위해 파일럿 착수 순서와 AI 보조 개발 검증 게이트를 사전에 명문화했습니다.' },
+    { type: 'heading', text: '단계별 전환 및 파일럿 검증 계획' },
+    { type: 'table', headers: ['단계', '대상 범위', '핵심 검증 포인트'], rows: [
+      ['Stage 0 · 착수 준비 (진행 중)', '.NET 10 SDK 설치, 테스트 DB 추출, IIS/AD 권한 매트릭스·폐기 후보 확정', '운영 DB와 분리된 테스트 환경(핵심 9개 테이블 + 더미 데이터) 확보'],
+      ['Stage 1 · 공통 기반', 'IntranetApp 골조, Git·.gitignore, Common 헬퍼 5종, 전역 보안 미들웨어', 'Windows 인증 · Default Deny · DB 연결 · 보안 헤더 기본 동작 검증'],
+      ['Stage 2 · 스모크 테스트', '자산 관리 단독 조회형 화면 1종 (약 370~400줄 규모)', '외부 API 의존 없이 IIS 병행 배포 → 인증 → DB 조회 End-to-End 1회 관통'],
+      ['Stage 3 · CRUD 파일럿', '복합 CRUD 화면(약 2,100줄 규모) + 연관 API 6종 및 잔여 자산 화면', '조회·등록·수정·삭제·중복검사·감사로그를 기존 ASP 결과와 1:1 대조'],
+      ['Stage 4~5 · 확산 및 컷오버', '팀 내부 관리 도구(75개) → 전사 셀프서비스(29개) → 구버전 단계적 종료', '모듈별 팀장 검수·병행 배포 및 백업 기반 원복 절차 실측 검증'],
     ]},
-    { type: 'heading', text: '파일럿 순서' },
-    { type: 'list', items: [
-      'firewall.asp 또는 jobhistory.asp로 첫 스모크 테스트',
-      'desktoplist.asp와 연관 CRUD API를 대표 복합 사례로 전환',
-      '나머지 Asset 페이지와 공유 API를 검증한 뒤 범위 확대',
+    { type: 'heading', text: 'AI 보조 개발 통제 프로세스 (AI Engineering Harness)' },
+    { type: 'flow', steps: ['레거시 코드·SQL 분석', 'Blueprint 규칙 기반 C# 변환', '보안·신뢰경계 리뷰', '빌드 및 기존 ASP 결과 대조', '엔지니어 최종 검수 · 파일 단위 Git 커밋'] },
+    { type: 'checklist', items: [
+      '모든 SQL 쿼리에 Dapper 파라미터 바인딩(@param) 및 동적 정렬 화이트리스트 적용 확인',
+      '클라이언트 폼의 사용자 ID·IP 입력 제거 및 서버 측 UserHelper 추출 확인',
+      '모든 쓰기·메일 작업의 AuditLogHelper 호출 및 엔드포인트별 [Authorize(Policy)] 적용 확인',
+      'DB 접속 정보·개인 이메일·내부 서버명 하드코딩 제거 및 설정 분리 확인',
+      '빌드 통과, 조회·필터·CRUD 회귀 검증, 기존 ASP 결과 일치 확인 후 파일 단위 Git 커밋',
     ]},
-    { type: 'heading', text: '현지 개발 환경' },
-    { type: 'text', content: '설계서 작성 시점에 .NET SDK 9.0.307과 Git 2.51.0 설치를 확인했고, LocalDB는 미설치 상태였습니다. 따라서 사내 테스트 DB를 먼저 확인하고, 사용할 수 없다면 LocalDB 또는 SQL Express 등 분리된 샌드박스를 준비하는 것이 선행 조건입니다.' },
-    { type: 'heading', text: '인벤토리 수치 검증 메모' },
-    { type: 'text', content: 'operate 폴더는 42개 파일을 조사한 것으로 기록되어 있습니다. 다만 요약에는 Asset 화면이 공유하는 API 8개, Blueprint의 상세 파일럿 순서에는 첫 CRUD에 연관 API 6개가 기재되어 있어 파일 수와 엔드포인트 수를 착수 전에 대조해야 합니다.' },
+    { type: 'heading', text: '로컬 개발 환경 점검 결과' },
+    { type: 'text', content: '사전 점검에서 개발 PC에 **.NET SDK 9.0.307**과 **Git 2.51.0** 설치를 확인했습니다. 런타임 정책 확정(.NET 10 LTS)에 따라 **.NET 10 SDK 추가 설치**와 팀장 합의 기반 **테스트 DB 스키마·더미 데이터 추출**을 Stage 1 착수의 선행 조건으로 관리하고 있습니다.' },
   ]),
   mkDoc(9, '05', [
-    { type: 'heading', text: '코드 분석에서 발견한 보안 과제' },
-    { type: 'table', headers: ['위험', '전환 시 요구사항'], rows: [
-      ['SQL Injection', '문자열 결합 쿼리를 Dapper 파라미터 바인딩으로 전환하고 동적 SQL 입력을 허용 목록으로 제한'],
-      ['DB 접속 정보 노출', 'dbconYCMGMT.asp의 평문 접속 정보를 환경별 설정으로 분리하고 Git·배포물 노출 방지'],
-      ['사용자·IP 위조', '폼의 updateuser·clientip를 신뢰하지 않고 서버 측 인증 사용자와 요청 정보를 사용'],
-      ['XSS·CSRF·보안 헤더', 'Razor 출력 인코딩, Anti-Forgery 검증, CSP 등 보안 헤더 적용 후 기능별 검증'],
-      ['권한 누락·IDOR', 'Default Deny를 기준으로 화면·API별 AD 정책을 매핑하고 비인가 계정으로 부정 테스트'],
-      ['하드코딩된 이메일·설정', '개인/공용 메일과 서버별 값을 소스에서 분리해 설정으로 관리'],
-      ['인코딩·감사 추적', 'EUC-KR/UTF-8 혼재를 정리하고 tbAssetAuditLog 기록을 공통화'],
-    ]},
-    { type: 'heading', text: '착수 전 팀장님 확인 사항' },
-    { type: 'list', items: [
-      '개발·테스트 DB 존재 여부와 운영 데이터 없이 로컬 샌드박스를 만들 수 있는지',
-      'Common/dbconYCMGMT.asp, checkuserid.asp 및 주요 web.config 열람 범위',
-      'IIS에 지원 중인 .NET Hosting Bundle 설치 가능 여부와 테스트 서버 조건',
-      '별도 경로/포트 병행 검증, 팀장 검토·승인, 수동 배포와 원복 방식',
-      '개인 메일 수신처, 구버전 추정 파일, 기존 삭제 정책, Asset 이후 우선 모듈',
-    ]},
-    { type: 'text', content: '코드 감사에서 확인한 취약점은 전환 전 요구사항으로 기록한 것입니다. 신규 구현과 부정 테스트를 통과하기 전에는 취약점이 해결됐다고 표현하지 않습니다. 구버전 추정 파일도 팀장 확인 전에는 폐기 범위로 확정하지 않습니다.' },
+    { type: 'heading', text: '주요 아키텍처 의사결정 (ADR)' },
+    { type: 'decision', qid: 'ADR-001', question: '왜 로컬에 이미 설치된 .NET 9 대신 .NET 10 (LTS)을 확정했는가?', alternative: '개발 PC에 설치된 .NET 9(STS) SDK를 그대로 사용해 즉시 구현에 착수', chosen: '.NET 10 (LTS, 2028-11-14 공식 지원) 채택', reason: '.NET 9은 2026-11-10 지원이 종료되는 STS 버전이므로, 보안 강화를 목적으로 하는 신규 전환에서 지원 종료 런타임을 채택하는 리스크를 사전에 차단하기 위함' },
+    { type: 'decision', qid: 'ADR-002', question: '왜 ORM(EF Core) 대신 Dapper를 데이터 접근 계층으로 선택했는가?', alternative: 'Entity Framework Core로 기존 레거시 테이블 전체를 엔티티 모델링', chosen: 'Dapper + Microsoft.Data.SqlClient', reason: '수십 개 레거시 테이블의 역설계 비용을 피하고, 기존 다중 결과셋(QueryMultipleAsync) 및 조건부 쿼리 패턴과 호환되면서도 @param 바인딩으로 SQL Injection을 100% 차단하기 위함' },
+    { type: 'decision', qid: 'ADR-003', question: '왜 Node.js/Python 백엔드나 React/Vue SPA 재개발을 배제했는가?', alternative: '백엔드를 Node.js/Python으로 전환하거나 프론트엔드를 SPA로 전면 재구축', chosen: 'ASP.NET Core + 기존 HTML/CSS/JS 유지', reason: '기존 Windows·IIS·AD 통합 인증(33개 web.config)과의 연계 마찰을 최소화하고, 프로젝트 핵심 목표(보안 강화 + 언어 최신화) 대비 과투자와 현업 사용자 혼란을 방지하기 위함' },
+    { type: 'decision', qid: 'ADR-004', question: '왜 모듈별 다중 앱이나 일괄 교체가 아닌 단일 앱 + Strangler Fig인가?', alternative: '기능별 개별 웹 앱 분리 또는 전체 125개 파일 일괄 빅뱅(Big-Bang) 전환', chosen: '단일 통합 앱(Modular Monolith) + IIS 병행 점진 전환', reason: '공통 유틸 5종·정적 리소스·전역 보안 정책을 한 곳에서 일괄 강제해 1인 유지보수 복잡도를 낮추고, 장애 시 기존 ASP로 즉시 복구할 수 있는 안전망을 확보하기 위함' },
+    { type: 'heading', text: '사전 분석에서 도출한 오픈 이슈 (Stage 0 추적 중)' },
+    { type: 'issue', problem: '전체 125개 파일 중 구버전·백업 추정 파일 11개와 폴더 간 중복 추정 파일 7개가 혼재해 불필요한 전환 공수와 혼선 위험이 존재함', resolution: 'PowerShell 전체 참조 스캔 및 IIS 접속 로그 대조를 통해 실사용 여부를 확인한 뒤, 팀장 승인을 거쳐 미사용 파일은 폐기([SKIP])로 확정할 계획' },
+    { type: 'issue', problem: '일부 조회 화면에 외부 분석 트래킹 스크립트가 잔존하고, 메일 발송 로직 곳곳에 담당자 개인 이메일이 하드코딩되어 있었음', resolution: '오픈 이슈(Open Questions)로 등록해 외부 스크립트 제거 여부를 협의하고, 운영 알림 수신처는 공용 메일 그룹 기준 설정 파일로 일괄 이관하도록 설계 반영' },
+    { type: 'issue', problem: '33개 폴더별 web.config 권한 규칙의 전체 매트릭스와 운영 DB와 격리된 테스트 DB 구성이 구현 착수 전 선행되어야 함', resolution: '팀장님과 핵심 9개 테이블 스키마·테스트 데이터 분리 추출 및 IIS 권한 설정 공유에 합의했으며, 확보 즉시 Stage 1 공통 기반 구축으로 진입 예정' },
   ]),
   mkDoc(9, '06', [
-    { type: 'heading', text: '현재까지의 진행 현황' },
+    { type: 'heading', text: '현재까지의 진척 현황 (Stage 0 기준)' },
     { type: 'metric', items: [
-      { value: '125개 ASP 파일', label: '전체 인벤토리 분류 완료' },
-      { value: '33개 web.config', label: '폴더별 권한 설정 분류 완료' },
-      { value: 'Asset 8개 · operate 42개', label: '파일럿 후보 코드 검토 완료' },
-      { value: 'Blueprint v2.0', label: '사전 설계와 전환 원칙 정리 완료' },
+      { value: '125개 · 33개', label: 'Classic ASP 파일 및 폴더별 web.config 전수 분류 완료' },
+      { value: '50개 코드 감사', label: '파일럿 자산 관리 8개 · 운영 API 42개 실제 코드 분석 완료' },
+      { value: '7대 보안 · 10대 ADR', label: '취약점 제거 설계 및 팀장 1차 미팅(8개 항목) 합의 완료' },
+      { value: 'Stage 0 (0 / 125)', label: '구현 착수 전 — .NET 10 SDK·테스트 DB 준비 완료 후 파일럿 진입' },
     ]},
-    { type: 'heading', text: '단계별 로드맵' },
-    { type: 'table', headers: ['단계', '주요 작업', '완료 기준'], rows: [
-      ['Phase 0 · 사전 확인', '테스트 DB, Common·web.config, IIS 호스팅, 권한 매트릭스', '팀장님과 환경·범위·배포 승인 합의'],
-      ['Phase 1 · 공통 기반', 'IntranetApp, Git, DB·사용자·감사·메일 헬퍼, 보안 미들웨어', '빌드·인증·DB 연결 기본 검증'],
-      ['Phase 2 · Asset 파일럿', '조회 화면부터 CRUD와 나머지 Asset 페이지 전환', '기존 ASP와 결과 대조 후 첫 병행 배포 승인'],
-      ['Phase 3 · 팀 내부 도구', 'Policy, DataExport, Capacity, Configuration 및 잔여 operate', '팀 내부 모듈별 테스트·전환'],
-      ['Phase 4 · 전사 서비스', 'Rent, RentReturn, Tablet, MailGroup, ShareFolder 등', '부서별 승인과 점진 전환 완료'],
-    ]},
-    { type: 'heading', text: 'AI 보조 개발의 파일별 완료 기준' },
+    { type: 'heading', text: '향후 검증 및 성과 측정 계획' },
+    { type: 'text', content: '설계 완료와 운영 환경 검증 완료를 명확히 구분해 관리합니다. Stage 2~5 진행에 따라 아래 항목의 **실측 수치**를 확보해 문서를 갱신할 예정입니다.' },
     { type: 'list', items: [
-      'SQL 파라미터화와 서버 측 사용자/IP 처리 확인',
-      '쓰기·메일 작업 감사 로그와 엔드포인트별 권한 정책 확인',
-      '비밀정보·개인 메일·서버명 하드코딩 제거 또는 이슈화',
-      '빌드, 조회·필터·CRUD, 기존 ASP 결과 비교, 테스트 기록 후 커밋',
+      '전환·검증 지표: 모듈별 전환 완료 파일 수, 기존 ASP 대비 조회·CRUD 회귀 테스트 통과율',
+      '보안 검증 지표: 7대 취약점 조치 건수 및 비인가 계정 API 호출(IDOR) 부정 테스트 통과 결과',
+      '운영 안정성 지표: IIS 병행 배포 소요 시간 및 백업 기반 구버전 롤백 실측 소요 시간 (설계 목표 1분 내 원복 검증)',
+      '클라우드 확장 검토: 온프레미스 현대화 구조(Windows Auth · SQL Server · DBMail)를 기반으로 향후 Azure IaaS / PaaS(App Service · Entra ID · Key Vault) 전환 시 대안 아키텍처 비교 정리 병행',
     ]},
-    { type: 'retro', content: '이 프로젝트에서 AI는 생소한 언어와 프레임워크를 학습하고 구현을 보조하는 도구입니다. 생성 코드가 안전하거나 기존 동작과 같다고 가정하지 않고, 운영 규칙과 대조해 이해한 뒤 테스트와 팀장 검토를 통과한 변경만 반영하는 과정을 함께 기록합니다.' },
+    { type: 'heading', text: '회고 (사전 설계 단계)' },
+    { type: 'retro', content: '코드를 한 줄도 바꾸기 전에 125개 파일과 33개 권한 설정을 전수 조사하고, **.NET 9 지원 종료(EOL) 리스크와 클라이언트 입력 신뢰 경계(Trust Boundary) 취약점, 중복·미사용 파일까지 먼저 드러낸 과정**이 레거시 현대화에서 가장 중요한 아키텍처 작업임을 체감했습니다. AI를 단순 코드 생성 도구가 아니라 Blueprint·Workflow·검증 게이트 안에서 통제되는 엔지니어링 체계로 엮어, 파일럿부터 실제 운영 전환과 롤백 검증까지 책임지고 완주할 계획입니다.' },
   ]),
 ];
 projectDocuments[6] = [
@@ -2282,7 +2309,7 @@ const CATEGORY_PROJECT_LINKS = {
   infra: [
     { id: 12, reason: 'SIEM 플랫폼 전환과 로그 분석 자동화를 운영한 경험입니다.' },
     { id: 1, reason: '공용 PC 전용 AD Forest를 신규 구축하고 중앙관리한 경험입니다.' },
-    { id: 9, reason: 'Classic ASP 관리자 시스템의 보안 현대화를 주도하는 경험입니다.' },
+    { id: 9, reason: 'Classic ASP 125개 파일의 .NET 10 LTS 보안 현대화 아키텍처를 설계한 경험입니다.' },
     { id: 4, reason: 'Windows Server 보안 점검을 자동화 체계로 구축한 경험입니다.' },
   ],
   dx: [

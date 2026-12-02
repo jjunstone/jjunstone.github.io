@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이준석 | Infrastructure &amp; Security Engineer</title>
+<meta name="description" content="엔터프라이즈 인프라·보안 운영, Classic ASP → .NET 10 현대화, 클라우드·AI 아키텍처 포트폴리오">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/">
+<meta property="og:title" content="이준석 | Infrastructure &amp; Security Engineer">
+<meta property="og:description" content="엔터프라이즈 인프라·보안 운영, Classic ASP → .NET 10 현대화, 클라우드·AI 아키텍처 포트폴리오">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +43,13 @@
     align-items:center;
     justify-content:center;
     padding:24px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
   }
 
   .home{
     width:100%;
-    max-width:640px;
+    max-width:700px;
     text-align:center;
   }
 
@@ -67,7 +75,7 @@
     font-size:1.05rem;
     line-height:1.7;
     color:var(--ink-soft);
-    margin:0 0 44px;
+    margin:0 0 40px;
     opacity:0;
     word-break:keep-all;
     overflow-wrap:break-word;
@@ -86,7 +94,7 @@
     justify-content:flex-start;
     text-align:left;
     gap:10px;
-    padding:26px 24px;
+    padding:24px 24px;
     border:1.4px solid var(--line);
     border-radius:16px;
     text-decoration:none;
@@ -106,7 +114,7 @@
   }
 
   .action-title{
-    font-size:1.1rem;
+    font-size:1.08rem;
     font-weight:700;
     letter-spacing:-.01em;
   }
@@ -119,8 +127,8 @@
   }
 
   .action-sub{
-    font-size:.86rem;
-    line-height:1.6;
+    font-size:.85rem;
+    line-height:1.58;
     color:var(--ink-soft);
   }
 
@@ -138,24 +146,45 @@
     color:var(--accent);
   }
 
-    /* Motion 로드 전/비활성 환경(스크립트 차단, prefers-reduced-motion)에서도
+  .home-util{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    font-size:.84rem;
+    color:var(--ink-soft);
+    opacity:0;
+  }
+  .home-util a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-weight:500;
+    transition:color .18s ease;
+  }
+  .home-util a:hover{ color:var(--accent); }
+  .home-util .sep{ color:#d0d0d0; }
+
+  /* Motion 로드 전/비활성 환경(스크립트 차단, prefers-reduced-motion)에서도
      콘텐츠가 보이도록 하는 안전장치 — JS가 opacity를 올리지 못하면 CSS가 대신 보여준다 */
   .no-js .eyebrow,
   .no-js .name,
   .no-js .desc,
   .no-js .action,
+  .no-js .home-util,
   html:not(.motion-ready) .eyebrow,
   html:not(.motion-ready) .name,
   html:not(.motion-ready) .desc,
-  html:not(.motion-ready) .action{
+  html:not(.motion-ready) .action,
+  html:not(.motion-ready) .home-util{
     opacity:1;
   }
 
   @media (prefers-reduced-motion: reduce){
-    .eyebrow, .name, .desc, .action{ opacity:1 !important; transform:none !important; }
+    .eyebrow, .name, .desc, .action, .home-util{ opacity:1 !important; transform:none !important; }
   }
 
-  @media (max-width:520px){
+  @media (max-width:560px){
     .actions{ grid-template-columns:1fr; }
     .name{ font-size:2.1rem; }
   }
@@ -165,7 +194,7 @@
   <div class="home">
     <p class="eyebrow">Infrastructure &amp; Security Engineer</p>
     <h1 class="name">이준석</h1>
-    <p class="desc">인프라 운영을 기반으로 시스템을 이해하고,<br>자동화와 클라우드 플랫폼으로 확장하는 엔지니어입니다.</p>
+    <p class="desc">인프라 운영을 기반으로 시스템을 이해하고,<br>자동화와 클라우드·AI 아키텍처로 확장하는 엔지니어입니다.</p>
 
     <div class="actions">
       <a class="action" href="./career.html">
@@ -177,19 +206,35 @@
       </a>
       <a class="action" href="./portfolio/projects.html">
         <span class="action-title-row">
-          <span class="action-title">프로젝트</span>
+          <span class="action-title">Production Projects</span>
           <span class="action-arrow">→</span>
         </span>
-        <span class="action-sub">실무 12건 · 개인 Lab 5건</span>
+        <span class="action-sub">실무 인프라 · 보안 · 현대화 12건</span>
       </a>
+      <a class="action" href="./portfolio/lab.html">
+        <span class="action-title-row">
+          <span class="action-title">Personal Lab</span>
+          <span class="action-arrow">→</span>
+        </span>
+        <span class="action-sub">K8s · AI 오케스트레이션 · 아키텍처 5건</span>
+      </a>
+      <a class="action" href="./portfolio/notes.html">
+        <span class="action-title-row">
+          <span class="action-title">SSD Archive</span>
+          <span class="action-arrow">→</span>
+        </span>
+        <span class="action-sub">실무 트러블슈팅 · 아키텍처 기술 노트</span>
+      </a>
+    </div>
+
+    <div class="home-util">
+      <a href="./etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
+      <span class="sep">·</span>
+      <a href="mailto:happyday7190@gmail.com">happyday7190@gmail.com</a>
     </div>
   </div>
 
   <script type="module">
-    // Motion(바닐라, framer-motion의 non-React 버전)을 CDN에서 불러와
-    // 진입 애니메이션과 버튼 호버의 스프링감을 구현한다.
-    // 스크립트 로드가 실패해도(오프라인, 광고차단 등) 위 CSS 안전장치가
-    // 콘텐츠를 그대로 보여주므로 접근성이 깨지지 않는다.
     try {
       const { animate, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11/+esm');
       document.documentElement.classList.add('motion-ready');
@@ -205,7 +250,12 @@
         animate(
           '.action',
           { opacity: [0, 1], y: [14, 0] },
-          { duration: 0.5, delay: stagger(0.08, { startDelay: 0.2 }), easing: [0.22, 1, 0.36, 1] }
+          { duration: 0.48, delay: stagger(0.06, { startDelay: 0.18 }), easing: [0.22, 1, 0.36, 1] }
+        );
+        animate(
+          '.home-util',
+          { opacity: [0, 1], y: [8, 0] },
+          { duration: 0.45, delay: 0.46, easing: [0.22, 1, 0.36, 1] }
         );
 
         document.querySelectorAll('.action').forEach((el) => {
@@ -217,13 +267,11 @@
           });
         });
       } else {
-        animate('.eyebrow, .name, .desc, .action', { opacity: 1 }, { duration: 0 });
+        animate('.eyebrow, .name, .desc, .action, .home-util', { opacity: 1 }, { duration: 0 });
       }
     } catch (e) {
-      // Motion 로드 실패 시 콘텐츠는 이미 CSS 안전장치로 보이는 상태이므로 조용히 넘어간다.
       document.documentElement.classList.add('motion-ready');
     }
   </script>
 </body>
 </html>
-

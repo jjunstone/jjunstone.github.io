@@ -3,12 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAB | 이준석</title>
+<title>Personal Lab | 이준석</title>
+<meta name="description" content="Terraform·K8s 배포 파이프라인, AI 에이전트 오케스트레이션, 클라우드 기술 지도 등 직접 만들고 검증한 프로토타입 5건">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jjunstone.github.io/portfolio/lab.html">
+<meta property="og:title" content="Personal Lab | 이준석">
+<meta property="og:description" content="Terraform·K8s 배포 파이프라인, AI 에이전트 오케스트레이션, 클라우드 기술 지도 등 직접 만들고 검증한 프로토타입 5건">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xpfijrd574");
+</script>
 <style>
   :root{
     --ink:#0f172a;
@@ -66,7 +79,8 @@
     background:#141414;
     transition:right .22s cubic-bezier(.4,0,.2,1);
   }
-  .topbar-links a:hover::after{ right:0; }
+  .topbar-links a:hover::after,
+  .topbar-links a.is-active::after{ right:0; }
   .topbar-links a:hover{ color:#141414; }
 
   main{
@@ -394,78 +408,26 @@
 <body>
   <div class="topbar">
     <a class="topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-    <div class="topbar-links">
-      <a href="./projects.html">Production</a>
+    <nav class="topbar-links" aria-label="주요 메뉴">
+      <a href="../career.html">Career</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
       <a href="./notes.html">Archive</a>
-      <a href="../index.html">Home</a>
-    </div>
+    </nav>
   </div>
 
   <main>
     <p class="page-eyebrow">Lab</p>
     <h1 class="page-title">직접 만들고 검증하는 것들</h1>
     <p class="page-lead">운영 현장에서 출발해 클라우드 아키텍처, 자동화 배포, AI 에이전트, 금융 플랫폼 신뢰성까지 직접 설계하고 검증한 과정을 정리했습니다. 카드에 마우스를 올리면 상세 설명이 보입니다.</p>
-    <p class="page-note">대표작 5개는 운영 → 설계 → 배포 → 자동화 → 도메인 적용의 순서로 이어집니다. 실무 경험과 개인 학습·프로토타입의 범위는 각 페이지에 구분해 표시했습니다.</p>
+    <p class="page-note">대표작 5개는 클라우드 배포(IaC·K8s) → AI 에이전트 오케스트레이션 → 클라우드 아키텍처 지도 → 금융 신뢰성 설계 → 전산실 조직 운영 순으로 배치했습니다. 실무 경험과 개인 학습·프로토타입의 범위는 각 페이지에 구분해 표시했습니다.</p>
 
   <div class="lab-grid">
-
-      <a class="lab-card" href="./it-team-sim.html">
-        <span class="lab-card-thumb">
-          <img class="lab-card-thumb-img" src="./thumbnails/it-team-sim.jpg" alt="" loading="lazy">
-          <span class="lab-card-num">01</span>
-          <span class="lab-card-domain-tag">Operations Org</span>
-        </span>
-        <span class="lab-card-titlebar">
-          <span class="lab-card-title">전산실 조직 운영 시뮬레이터</span>
-          <p class="lab-card-summary">전산보안실 14개 역할·20개 시나리오. 사건을 고르면 담당자가 상황실로 이동하고 결과가 갈립니다.</p>
-        </span>
-        <span class="lab-card-overlay">
-          <span class="lab-card-overlay-domain">Operations Org</span>
-          <span class="lab-card-overlay-title">전산실 조직 운영 시뮬레이터</span>
-          <p class="lab-card-desc">전산보안실 14개 역할(CISO + 5개 팀)과 20개 운영 서비스 기반. 심화 장애 5종·운영 15종에서 선택에 따라 보고 라인과 결과가 갈립니다.</p>
-          <span class="lab-card-tags">
-            <span class="lab-tag">조직 설계</span>
-            <span class="lab-tag">RACI</span>
-            <span class="lab-tag">에스컬레이션</span>
-            <span class="lab-tag">IAM/SOC</span>
-          </span>
-          <span class="lab-card-footer">
-            <span class="lab-card-type">가상 시나리오</span>
-            <span class="lab-card-arrow">→</span>
-          </span>
-        </span>
-      </a>
-
-      <a class="lab-card" href="./technology-map.html">
-        <span class="lab-card-thumb illus-techmap lab-illus">
-          <img class="lab-card-thumb-img" src="./thumbnails/technology-map.png" alt="" loading="lazy">
-          <span class="lab-card-num">02</span>
-          <span class="lab-card-domain-tag">Cloud Architecture</span>
-        </span>
-        <span class="lab-card-titlebar">
-          <span class="lab-card-title">엔터프라이즈 클라우드 기술 지도</span>
-          <p class="lab-card-summary">8개 영역 · 68개 서비스를 프로젝트 경험과 연결해 정리한 지도.</p>
-        </span>
-        <span class="lab-card-overlay">
-          <span class="lab-card-overlay-domain">Cloud Architecture</span>
-          <span class="lab-card-overlay-title">엔터프라이즈 클라우드 기술 지도</span>
-          <p class="lab-card-desc">Identity·Network·Hybrid Infra·DevOps·Data·Operations·Workplace를 연결하고, 서비스별 역할과 적용 시점을 탐색하는 기술 지도입니다.</p>
-          <span class="lab-card-tags">
-            <span class="lab-tag">Azure · M365</span>
-            <span class="lab-tag">Hybrid Infra</span>
-            <span class="lab-tag">Architecture Map</span>
-          </span>
-          <span class="lab-card-footer">
-            <span class="lab-card-type">인터랙티브 기술 지도</span>
-            <span class="lab-card-arrow">→</span>
-          </span>
-        </span>
-      </a>
 
       <a class="lab-card" href="./k8s-cicd-sim.html">
         <span class="lab-card-thumb illus-data lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/k8s-cicd-sim.png" alt="" loading="lazy">
-          <span class="lab-card-num">03</span>
+          <span class="lab-card-num">01</span>
           <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
         </span>
         <span class="lab-card-titlebar">
@@ -491,24 +453,50 @@
       <a class="lab-card" href="./agent-task-retrospective.html">
         <span class="lab-card-thumb illus-agent lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/agent-task-retrospective.png" alt="" loading="lazy">
-          <span class="lab-card-num">04</span>
+          <span class="lab-card-num">02</span>
           <span class="lab-card-domain-tag">AI Agent Orchestration</span>
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-title">AI 에이전트 오케스트레이션</span>
-          <p class="lab-card-summary">7개 병렬 채널 지식수집 과제의 구현과 재설계 회고.</p>
+          <p class="lab-card-summary">7명 이해관계자 병렬 인터뷰로 업무 규칙을 끌어내 카톡 챗봇으로 배포한 설계 사례.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">AI Agent Orchestration</span>
           <span class="lab-card-overlay-title">AI 에이전트 오케스트레이션</span>
-          <p class="lab-card-desc">7개 병렬 채널에서 지식을 수집하고 종합 에이전트로 연결한 뒤, 4단계 순차 판정과 API 호출 경계를 검증한 과제입니다.</p>
+          <p class="lab-card-desc">7개 병렬 채널에서 현업 담당자 인터뷰로 흩어진 업무 규칙을 구조화하고, 4단계 순차 판정 가드레일과 API 호출 경계를 검증한 멀티 에이전트 설계 사례입니다.</p>
           <span class="lab-card-tags">
             <span class="lab-tag">Multi-Agent</span>
             <span class="lab-tag">판정 가드레일</span>
             <span class="lab-tag">API Schema</span>
           </span>
           <span class="lab-card-footer">
-            <span class="lab-card-type">대회 과제 · 구현/재설계</span>
+            <span class="lab-card-type">직접 설계 · 오케스트레이션 사례</span>
+            <span class="lab-card-arrow">→</span>
+          </span>
+        </span>
+      </a>
+
+      <a class="lab-card" href="./technology-map.html">
+        <span class="lab-card-thumb illus-techmap lab-illus">
+          <img class="lab-card-thumb-img" src="./thumbnails/technology-map.png" alt="" loading="lazy">
+          <span class="lab-card-num">03</span>
+          <span class="lab-card-domain-tag">Cloud Architecture</span>
+        </span>
+        <span class="lab-card-titlebar">
+          <span class="lab-card-title">엔터프라이즈 클라우드 기술 지도</span>
+          <p class="lab-card-summary">8개 영역 · 68개 서비스를 프로젝트 경험과 연결해 정리한 지도.</p>
+        </span>
+        <span class="lab-card-overlay">
+          <span class="lab-card-overlay-domain">Cloud Architecture</span>
+          <span class="lab-card-overlay-title">엔터프라이즈 클라우드 기술 지도</span>
+          <p class="lab-card-desc">Identity·Network·Hybrid Infra·DevOps·Data·Operations·Workplace를 연결하고, 서비스별 역할과 적용 시점을 탐색하는 기술 지도입니다.</p>
+          <span class="lab-card-tags">
+            <span class="lab-tag">Azure · M365</span>
+            <span class="lab-tag">Hybrid Infra</span>
+            <span class="lab-tag">Architecture Map</span>
+          </span>
+          <span class="lab-card-footer">
+            <span class="lab-card-type">인터랙티브 기술 지도</span>
             <span class="lab-card-arrow">→</span>
           </span>
         </span>
@@ -517,7 +505,7 @@
       <a class="lab-card" href="./journey.html">
         <span class="lab-card-thumb illus-auth lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/journey.png" alt="" loading="lazy">
-          <span class="lab-card-num">05</span>
+          <span class="lab-card-num">04</span>
           <span class="lab-card-domain-tag">Financial Platform</span>
         </span>
         <span class="lab-card-titlebar">
@@ -535,6 +523,33 @@
           </span>
           <span class="lab-card-footer">
             <span class="lab-card-type">직접 구현 · 데모(가상 시나리오)</span>
+            <span class="lab-card-arrow">→</span>
+          </span>
+        </span>
+      </a>
+
+      <a class="lab-card" href="./it-team-sim.html">
+        <span class="lab-card-thumb">
+          <img class="lab-card-thumb-img" src="./thumbnails/it-team-sim.jpg" alt="" loading="lazy">
+          <span class="lab-card-num">05</span>
+          <span class="lab-card-domain-tag">Operations Org</span>
+        </span>
+        <span class="lab-card-titlebar">
+          <span class="lab-card-title">전산실 조직 운영 시뮬레이터</span>
+          <p class="lab-card-summary">전산보안실 14개 역할·20개 시나리오. 사건을 고르면 담당자가 상황실로 이동하고 결과가 갈립니다.</p>
+        </span>
+        <span class="lab-card-overlay">
+          <span class="lab-card-overlay-domain">Operations Org</span>
+          <span class="lab-card-overlay-title">전산실 조직 운영 시뮬레이터</span>
+          <p class="lab-card-desc">전산보안실 14개 역할(CISO + 5개 팀)과 20개 운영 서비스 기반. 심화 장애 5종·운영 15종에서 선택에 따라 보고 라인과 결과가 갈립니다.</p>
+          <span class="lab-card-tags">
+            <span class="lab-tag">조직 설계</span>
+            <span class="lab-tag">RACI</span>
+            <span class="lab-tag">에스컬레이션</span>
+            <span class="lab-tag">IAM/SOC</span>
+          </span>
+          <span class="lab-card-footer">
+            <span class="lab-card-type">가상 시나리오</span>
             <span class="lab-card-arrow">→</span>
           </span>
         </span>
