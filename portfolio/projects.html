@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark light" />
   <title>Production Projects | 이준석</title>
   <meta name="description" content="SIEM 전환·AD 권한 자동화·Classic ASP .NET 10 보안 현대화·DB 접근제어 등 실무 프로젝트 12건 관리문서" />
@@ -571,7 +572,7 @@ const projects = [
     status: 'In Progress',
     title: 'Classic ASP 보안 현대화',
     tags: ['Classic ASP', '.NET 10 LTS', 'C#', 'Dapper', 'IIS', 'SQL Server', 'AI Engineering'],
-    desc: '사내 인트라넷 Classic ASP 125개 파일과 33개 web.config를 전수 분석하고, .NET 10 LTS 기반 마스터 아키텍처(ADR 10건 · 7대 보안 개선) 및 팀장 1차 합의를 완료해 파일럿 전환을 준비 중입니다.',
+    desc: '사내 인트라넷 Classic ASP 125개 파일과 33개 web.config를 전수 분석하고, .NET 10 LTS 기반 마스터 아키텍처(ADR 10건 · 7대 보안 강화) 및 사전 설계 합의를 완료해 파일럿 전환을 준비 중입니다.',
     icon: 'security'
   },
   {
@@ -1197,17 +1198,17 @@ projectDocuments[9] = [
       ['목표 기술 스택', 'ASP.NET Core 10 (LTS) · C# · Razor Pages · Minimal APIs · Dapper · IIS · SQL Server'],
       ['전수 조사 범위', 'ASP 125개 · web.config 33개 전수 분류 (핵심 업무/API 50개 코드 감사 완료)'],
     ]},
-    { type: 'text', content: '전 직원이 사용하는 사내 Classic ASP(VBScript) 인트라넷을 **보안 강화**와 **기술 스택 최신화(.NET 10 LTS / C#)**를 목표로 단계적 무중단 전환하는 현대화 프로젝트입니다. 현재 전체 파일 인벤토리 분류, 핵심 50개 파일 코드 감사, 7대 보안 취약점 식별, 10대 아키텍처 의사결정(ADR) 및 팀장 1차 합의까지 완료된 **Stage 0 단계**이며, 실제 C# 코드 전환과 운영 배포는 테스트 DB 확정 후 파일럿부터 착수합니다.' },
+    { type: 'text', content: '전 직원이 사용하는 사내 Classic ASP(VBScript) 인트라넷을 **보안 강화**와 **기술 스택 최신화(.NET 10 LTS / C#)**를 목표로 단계적 무중단 전환하는 현대화 프로젝트입니다. 현재 전체 파일 인벤토리 분류, 핵심 50개 파일 코드 분석, 7대 보안 강화 설계, 10대 아키텍처 의사결정(ADR) 및 사전 설계 합의까지 완료된 **Stage 0 단계**이며, 실제 C# 코드 전환과 운영 배포는 테스트 DB 확정 후 파일럿부터 착수합니다.' },
     { type: 'heading', text: '추진 배경' },
-    { type: 'text', content: '오래된 Classic ASP 기반 사내 시스템은 유지보수성과 보안 통제 측면에서 한계가 누적되어 있었습니다. 다만 오랜 기간 쌓인 사내 운영 규칙과 자산·대여·권한 관리 흐름이 코드 전반에 녹아 있어 단순 문법 변환이나 일괄 재개발로는 업무 연속성을 보장할 수 없었습니다. 따라서 기존 동작을 100% 이해한 뒤, 보안 취약점을 구조적으로 제거하면서 안전하게 갈아끼우는 **점진적 현대화(Strangler Fig)** 전략을 먼저 수립했습니다.' },
+    { type: 'text', content: '오래된 Classic ASP 기반 사내 시스템은 유지보수성과 보안 통제 측면에서 구조적 개선 수요가 누적되어 있었습니다. 다만 오랜 기간 쌓인 사내 운영 규칙과 자산·대여·권한 관리 흐름이 코드 전반에 녹아 있어 단순 문법 변환이나 일괄 재개발로는 업무 연속성을 보장할 수 없었습니다. 따라서 기존 동작을 100% 이해한 뒤, 현대적인 보안 통제 기준을 내재화하면서 안전하게 전환하는 **점진적 현대화(Strangler Fig)** 전략을 먼저 수립했습니다.' },
     { type: 'heading', text: '현황 및 문제점' },
-    { type: 'flow', steps: ['Classic ASP 125개 · 분산 web.config 33개 (AS-IS)', 'SQLi · 평문 접속정보 · 클라이언트 입력 신뢰 · 인코딩 혼재 (문제)', '보안 구조화 · .NET 10 LTS 전환 · 병행 배포/원복 체계 수립 (목표)'] },
+    { type: 'flow', steps: ['Classic ASP 125개 · 분산 web.config 33개 (AS-IS)', '레거시 스택 유지보수 한계 · 분산 권한 관리 · 인코딩 혼재 (과제)', '보안 아키텍처 표준화 · .NET 10 LTS 전환 · 병행 배포/원복 체계 (목표)'] },
     { type: 'heading', text: '현재 완료된 사전 조사 및 설계 범위' },
     { type: 'list', items: [
       '사내 인트라넷 전체 **Classic ASP 125개 파일** 및 폴더별 **web.config 33개** 전수 인벤토리 분류 완료',
-      '1차 파일럿 대상 **자산 관리 화면 8개**(단독 조회형 3개 · 복합 CRUD형 5개) 및 **운영 API 42개** 실제 코드 전수 감사 완료',
-      '실제 코드에서 확인된 **7대 보안 취약점**과 구버전 추정(11개)·중복 추정(7개) 정리 후보 목록 도출',
-      '아키텍처 마스터 설계서(Blueprint v2.1), Stage 0~5 작업 절차(Workflow), 125개 파일 진척표(Tracker), 미확인 이슈(Open Questions 6건) 관리 체계 구축 및 팀장 1차 미팅(8개 항목) 합의 완료',
+      '1차 파일럿 대상 **자산 관리 화면 8개**(단독 조회형 3개 · 복합 CRUD형 5개) 및 **운영 API 42개** 코드 구조 분석 완료',
+      '레거시 전환 시 적용할 **7대 보안 아키텍처 개선 과제**와 미사용·중복 추정 파일 정리 후보 목록 도출',
+      '아키텍처 마스터 설계서(Blueprint v2.1), Stage 0~5 작업 절차(Workflow), 125개 파일 진척표(Tracker), 미확인 이슈(Open Questions 6건) 관리 체계 구축 및 사전 설계 핵심 항목 합의 완료',
     ]},
   ]),
   mkDoc(9, '02', [
@@ -1253,15 +1254,15 @@ projectDocuments[9] = [
 │   └── SelfService/             # Phase 4 전사 타 부서 셀프서비스 화면
 ├── Endpoints/                   # 기존 AJAX 운영 엔드포인트 41개 대체 (Minimal APIs)
 └── wwwroot/                     # 기존 정적 리소스(CSS · JS · 이미지 · 폰트) 그대로 이식`, caption: '기존 Classic ASP 파일 구조와 1:1 매핑되면서 공통 보안·DB·감사 기반을 중앙 통제하는 4폴더 구조 (경로·도메인 일반화).' },
-    { type: 'heading', text: '실제 코드에서 확인한 7대 보안 취약점 및 제거 설계' },
-    { type: 'table', headers: ['취약점 유형', '레거시 코드 확인 사항 (AS-IS)', 'ASP.NET Core 10 해결 설계 (TO-BE)'], rows: [
-      ['① SQL Injection', '대부분의 화면·운영 API에서 입력값을 문자열 결합으로 SQL에 직접 연결', 'Dapper @param 파라미터 바인딩 100% 강제 (동적 정렬·연산자는 화이트리스트 switch만 허용)'],
-      ['② DB 접속정보 노출', '공통 DB 연결 ASP 파일 내 평문 접속 정보 포함 추정', 'appsettings.Production.json 또는 IIS 환경변수로 분리하고 .gitignore로 저장소 유출 차단'],
-      ['③ 작성자·IP 위조', '수정/등록 API에서 작성자 ID·클라이언트 IP를 폼 입력값으로 직접 수신', '서버 측 UserHelper가 Windows 인증 계정(User.Identity.Name)과 실제 Remote IP 직접 추출'],
-      ['④ XSS·CSRF·보안 헤더', '무필터 출력 구문, CSRF 토큰 부재, 주석 처리된 채 방치된 CSP 설정', 'Razor 자동 HTML 인코딩(XSS) + Anti-Forgery 토큰(CSRF) + 전역 보안 헤더 미들웨어'],
-      ['⑤ 권한 누락·IDOR', '33개 폴더에 분산된 web.config로 인한 권한 누락 및 타 부서 API 무단 호출 위험', 'FallbackPolicy(Default Deny) + 경로별 명시적 AD 그룹 정책([Authorize(Policy)]) 일괄 적용'],
-      ['⑥ 개인 이메일 하드코딩', '담당자 개인 이메일 및 공용 메일 주소가 다수 소스 파일에 직접 기입', '모든 알림 수신처를 설정 파일의 Notifications 섹션으로 분리해 개발/운영 전환 용이화'],
-      ['⑦ 감사로그·에러 노출', '조건 분기 내 감사 로그 누락 가능성 및 내부 SQL 예외 메시지 노출 위험', '모든 쓰기·메일 작업에서 AuditLogHelper 일관 호출 + 전역 예외 핸들러로 내부 오류 은닉'],
+    { type: 'heading', text: '전환 시 적용하는 7대 보안 아키텍처 강화 설계' },
+    { type: 'table', headers: ['보안 영역', '레거시 구조적 개선 목표', 'ASP.NET Core 10 해결 설계 (TO-BE)'], rows: [
+      ['① 쿼리 보안 (SQLi 차단)', '레거시 동적 문자열 쿼리 패턴의 구조적 제거', 'Dapper @param 파라미터 바인딩 100% 강제 (동적 정렬·연산자는 화이트리스트 switch만 허용)'],
+      ['② 설정·시크릿 분리', '애플리케이션 코드와 DB 접속·환경 설정의 물리적 분리', 'appsettings.Production.json 또는 IIS 환경변수로 분리하고 .gitignore로 저장소 유출 차단'],
+      ['③ 신뢰 경계 (Trust Boundary)', '클라이언트 요청 값에 의존하지 않는 서버 측 주체 식별 확립', '서버 측 UserHelper가 Windows 인증 계정(User.Identity.Name)과 실제 Remote IP 직접 추출'],
+      ['④ 웹 방어 (XSS·CSRF·헤더)', '출력 인코딩·요청 위조 방지·보안 헤더의 프레임워크 일괄 통제', 'Razor 자동 HTML 인코딩(XSS) + Anti-Forgery 토큰(CSRF) + 전역 보안 헤더 미들웨어(CSP 등)'],
+      ['⑤ 권한 정책 통합 (Default Deny)', '33개 폴더에 분산된 web.config 규칙의 중앙화 및 최소 권한 적용', 'FallbackPolicy(Default Deny) + 경로별 명시적 AD 그룹 정책([Authorize(Policy)]) 일괄 적용'],
+      ['⑥ 알림 설정 외부화', '코드 내 고정 수신처 대신 환경별 알림 설정 일원화', '모든 알림 수신처를 설정 파일의 Notifications 섹션으로 분리해 개발/운영 전환 용이화'],
+      ['⑦ 감사 추적 · 예외 은닉', '쓰기 작업 감사 로그 일관성 확보 및 내부 시스템 오류 은닉', '모든 쓰기·메일 작업에서 AuditLogHelper 일관 호출 + 전역 예외 핸들러로 내부 오류 은닉'],
     ]},
     { type: 'heading', text: '로컬 개발 시뮬레이션 이중 안전장치' },
     { type: 'text', content: '로컬 개발 PC에서 권한별 화면을 테스트하기 위한 가상 사용자 시뮬레이션 기능은 **#if DEBUG 전처리기와 IsDevelopment() 환경 체크의 이중 조건**으로 감싸, 운영용 Release 빌드(dotnet publish) 산출물에는 해당 코드 자체가 포함되지 않도록 설계했습니다.' },
@@ -1282,11 +1283,11 @@ projectDocuments[9] = [
       '모든 SQL 쿼리에 Dapper 파라미터 바인딩(@param) 및 동적 정렬 화이트리스트 적용 확인',
       '클라이언트 폼의 사용자 ID·IP 입력 제거 및 서버 측 UserHelper 추출 확인',
       '모든 쓰기·메일 작업의 AuditLogHelper 호출 및 엔드포인트별 [Authorize(Policy)] 적용 확인',
-      'DB 접속 정보·개인 이메일·내부 서버명 하드코딩 제거 및 설정 분리 확인',
+      '접속 정보·알림 수신처·서버 환경값의 설정 파일 분리 확인',
       '빌드 통과, 조회·필터·CRUD 회귀 검증, 기존 ASP 결과 일치 확인 후 파일 단위 Git 커밋',
     ]},
     { type: 'heading', text: '로컬 개발 환경 점검 결과' },
-    { type: 'text', content: '사전 점검에서 개발 PC에 **.NET SDK 9.0.307**과 **Git 2.51.0** 설치를 확인했습니다. 런타임 정책 확정(.NET 10 LTS)에 따라 **.NET 10 SDK 추가 설치**와 팀장 합의 기반 **테스트 DB 스키마·더미 데이터 추출**을 Stage 1 착수의 선행 조건으로 관리하고 있습니다.' },
+    { type: 'text', content: '사전 점검에서 개발 PC의 기존 **.NET 9 SDK**와 **로컬 Git** 환경을 확인했습니다. 런타임 정책 확정(.NET 10 LTS)에 따라 **.NET 10 SDK 추가 설치**와 사전 합의된 **테스트 DB 스키마·더미 데이터 추출**을 Stage 1 착수의 선행 조건으로 관리하고 있습니다.' },
   ]),
   mkDoc(9, '05', [
     { type: 'heading', text: '주요 아키텍처 의사결정 (ADR)' },
@@ -1295,28 +1296,28 @@ projectDocuments[9] = [
     { type: 'decision', qid: 'ADR-003', question: '왜 Node.js/Python 백엔드나 React/Vue SPA 재개발을 배제했는가?', alternative: '백엔드를 Node.js/Python으로 전환하거나 프론트엔드를 SPA로 전면 재구축', chosen: 'ASP.NET Core + 기존 HTML/CSS/JS 유지', reason: '기존 Windows·IIS·AD 통합 인증(33개 web.config)과의 연계 마찰을 최소화하고, 프로젝트 핵심 목표(보안 강화 + 언어 최신화) 대비 과투자와 현업 사용자 혼란을 방지하기 위함' },
     { type: 'decision', qid: 'ADR-004', question: '왜 모듈별 다중 앱이나 일괄 교체가 아닌 단일 앱 + Strangler Fig인가?', alternative: '기능별 개별 웹 앱 분리 또는 전체 125개 파일 일괄 빅뱅(Big-Bang) 전환', chosen: '단일 통합 앱(Modular Monolith) + IIS 병행 점진 전환', reason: '공통 유틸 5종·정적 리소스·전역 보안 정책을 한 곳에서 일괄 강제해 1인 유지보수 복잡도를 낮추고, 장애 시 기존 ASP로 즉시 복구할 수 있는 안전망을 확보하기 위함' },
     { type: 'heading', text: '사전 분석에서 도출한 오픈 이슈 (Stage 0 추적 중)' },
-    { type: 'issue', problem: '전체 125개 파일 중 구버전·백업 추정 파일 11개와 폴더 간 중복 추정 파일 7개가 혼재해 불필요한 전환 공수와 혼선 위험이 존재함', resolution: 'PowerShell 전체 참조 스캔 및 IIS 접속 로그 대조를 통해 실사용 여부를 확인한 뒤, 팀장 승인을 거쳐 미사용 파일은 폐기([SKIP])로 확정할 계획' },
-    { type: 'issue', problem: '일부 조회 화면에 외부 분석 트래킹 스크립트가 잔존하고, 메일 발송 로직 곳곳에 담당자 개인 이메일이 하드코딩되어 있었음', resolution: '오픈 이슈(Open Questions)로 등록해 외부 스크립트 제거 여부를 협의하고, 운영 알림 수신처는 공용 메일 그룹 기준 설정 파일로 일괄 이관하도록 설계 반영' },
-    { type: 'issue', problem: '33개 폴더별 web.config 권한 규칙의 전체 매트릭스와 운영 DB와 격리된 테스트 DB 구성이 구현 착수 전 선행되어야 함', resolution: '팀장님과 핵심 9개 테이블 스키마·테스트 데이터 분리 추출 및 IIS 권한 설정 공유에 합의했으며, 확보 즉시 Stage 1 공통 기반 구축으로 진입 예정' },
+    { type: 'issue', problem: '전체 125개 파일 중 구버전·백업 추정 파일과 폴더 간 중복 추정 파일이 혼재해 불필요한 전환 공수와 혼선 위험이 존재함', resolution: 'PowerShell 전체 참조 스캔 및 IIS 접속 로그 대조를 통해 실사용 여부를 확인한 뒤, 검토 승인을 거쳐 미사용 파일은 폐기([SKIP])로 확정할 계획' },
+    { type: 'issue', problem: '일부 화면의 불필요한 외부 스크립트 잔존 여부와 알림 수신처 설정 분리가 전환 전에 정비될 필요가 있었음', resolution: '오픈 이슈(Open Questions)로 등록해 외부 스크립트 정리 방향을 협의하고, 운영 알림 수신처는 공용 메일 그룹 기준 설정 파일로 일괄 이관하도록 설계 반영' },
+    { type: 'issue', problem: '33개 폴더별 web.config 권한 규칙의 전체 매트릭스와 운영 DB와 격리된 테스트 DB 구성이 구현 착수 전 선행되어야 함', resolution: '핵심 테이블 스키마·테스트 데이터 분리 추출 및 IIS 권한 설정 정리에 합의했으며, 확보 즉시 Stage 1 공통 기반 구축으로 진입 예정' },
   ]),
   mkDoc(9, '06', [
     { type: 'heading', text: '현재까지의 진척 현황 (Stage 0 기준)' },
     { type: 'metric', items: [
       { value: '125개 · 33개', label: 'Classic ASP 파일 및 폴더별 web.config 전수 분류 완료' },
-      { value: '50개 코드 감사', label: '파일럿 자산 관리 8개 · 운영 API 42개 실제 코드 분석 완료' },
-      { value: '7대 보안 · 10대 ADR', label: '취약점 제거 설계 및 팀장 1차 미팅(8개 항목) 합의 완료' },
+      { value: '50개 코드 분석', label: '파일럿 자산 관리 8개 · 운영 API 42개 구조 분석 완료' },
+      { value: '7대 보안 · 10대 ADR', label: '보안 아키텍처 강화 설계 및 사전 설계 합의 완료' },
       { value: 'Stage 0 (0 / 125)', label: '구현 착수 전 — .NET 10 SDK·테스트 DB 준비 완료 후 파일럿 진입' },
     ]},
     { type: 'heading', text: '향후 검증 및 성과 측정 계획' },
     { type: 'text', content: '설계 완료와 운영 환경 검증 완료를 명확히 구분해 관리합니다. Stage 2~5 진행에 따라 아래 항목의 **실측 수치**를 확보해 문서를 갱신할 예정입니다.' },
     { type: 'list', items: [
       '전환·검증 지표: 모듈별 전환 완료 파일 수, 기존 ASP 대비 조회·CRUD 회귀 테스트 통과율',
-      '보안 검증 지표: 7대 취약점 조치 건수 및 비인가 계정 API 호출(IDOR) 부정 테스트 통과 결과',
+      '보안 검증 지표: 7대 보안 강화 항목 적용률 및 비인가 접근 차단 부정 테스트 통과 결과',
       '운영 안정성 지표: IIS 병행 배포 소요 시간 및 백업 기반 구버전 롤백 실측 소요 시간 (설계 목표 1분 내 원복 검증)',
       '클라우드 확장 검토: 온프레미스 현대화 구조(Windows Auth · SQL Server · DBMail)를 기반으로 향후 Azure IaaS / PaaS(App Service · Entra ID · Key Vault) 전환 시 대안 아키텍처 비교 정리 병행',
     ]},
     { type: 'heading', text: '회고 (사전 설계 단계)' },
-    { type: 'retro', content: '코드를 한 줄도 바꾸기 전에 125개 파일과 33개 권한 설정을 전수 조사하고, **.NET 9 지원 종료(EOL) 리스크와 클라이언트 입력 신뢰 경계(Trust Boundary) 취약점, 중복·미사용 파일까지 먼저 드러낸 과정**이 레거시 현대화에서 가장 중요한 아키텍처 작업임을 체감했습니다. AI를 단순 코드 생성 도구가 아니라 Blueprint·Workflow·검증 게이트 안에서 통제되는 엔지니어링 체계로 엮어, 파일럿부터 실제 운영 전환과 롤백 검증까지 책임지고 완주할 계획입니다.' },
+    { type: 'retro', content: '코드를 한 줄도 바꾸기 전에 125개 파일과 33개 권한 설정을 전수 조사하고, **.NET 9 지원 종료(EOL) 리스크와 신뢰 경계(Trust Boundary) 설계 기준, 중복·미사용 파일 정리 방향까지 먼저 구조화한 과정**이 레거시 현대화에서 가장 중요한 아키텍처 작업임을 체감했습니다. AI를 단순 코드 생성 도구가 아니라 Blueprint·Workflow·검증 게이트 안에서 통제되는 엔지니어링 체계로 엮어, 파일럿부터 실제 운영 전환과 롤백 검증까지 책임지고 완주할 계획입니다.' },
   ]),
 ];
 projectDocuments[6] = [
@@ -1609,7 +1610,7 @@ projectDocuments[1] = [
       ['프로젝트명', '공용 PC 격리용 AD Forest 구축'],
       ['문서번호', 'INF-OPS-001'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
-      ['관련 기술', 'Windows Server 2022/2016 · Active Directory · DNS · GPO · WSUS · IIS · VMware vSphere · Firewall'],
+      ['관련 기술', 'Windows Server · Active Directory · DNS · GPO · WSUS · IIS · VMware vSphere · Firewall'],
     ]},
     { type: 'text', content: '대표 구축은 회의실 공용 PC를 위해 사내 업무용 AD와 분리된 전용 AD Forest를 새로 구성한 작업입니다. 전사 Windows PC용 WSUS 운영과 서버 오류 대응은 별도로 수행한 관련 운영 개선이며, 아래에서 구분해 설명합니다.' },
     { type: 'heading', text: '대표 구축 — 공용 PC 전용 AD Forest' },
@@ -1633,7 +1634,7 @@ projectDocuments[1] = [
   mkDoc(1, '03', [
     { type: 'heading', text: '대표 구축 — 격리 구간 전용 AD Forest 아키텍처' },
     { type: 'architecture', image: '../etc/Images/Meetingroom.png' },
-    { type: 'flow', steps: ['관리자 PC (지정 관리 대역)', '전용 AD 서버 (격리 구간, Windows Server 2022 — AD DS · DNS · GPO · 배포용 공유폴더)', '회의실 공용 PC N대 (전용 도메인 Join)', '지정 공용 계정 로그인'] },
+    { type: 'flow', steps: ['관리자 PC (지정 관리 대역)', '전용 AD 서버 (격리 구간, Windows Server — AD DS · DNS · GPO · 배포용 공유폴더)', '회의실 공용 PC N대 (전용 도메인 Join)', '지정 공용 계정 로그인'] },
     { type: 'text', content: '사내 업무용 AD는 임직원 개인 계정과 업무 연속성을 다루지만, 공용 PC 전용 AD는 단일 공용 계정, 강한 로컬 로그온 제한, 매일 심야 데이터 삭제 및 강제 종료 등 정반대의 운영 목적을 가지므로 **별도 AD Forest로 완전히 분리**했습니다.' },
     { type: 'list', items: [
       'OU 및 도메인 조인 이중 통제: MeetingRoom_PCs OU와 MeetingRoom_Accounts OU를 분리하고, MachineAccountQuota=0 설정으로 일반 계정의 컴퓨터 객체 생성을 차단한 뒤 전용 관리 계정에만 OU 위임 권한을 부여했습니다.',
@@ -1715,7 +1716,7 @@ projectDocuments[14] = [
       ['프로젝트명', 'DB 접근제어·감사로그 구축'],
       ['문서번호', 'SEC-DB-014'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
-      ['관련 기술', 'WAREVALLEY ChakraMax v4.0 · Gateway · Sniffing · MS OTP (2FA) · Rocky Linux 9.x · LVM'],
+      ['관련 기술', 'WAREVALLEY ChakraMax · Gateway · Sniffing · MS OTP (2FA) · Rocky Linux · LVM'],
     ]},
     { type: 'text', content: '사내 주요 데이터베이스에 대한 사용자 접근을 통제하고 SQL 실행 이력을 중앙에서 관리하기 위해 DB 접근제어 환경을 구축한 프로젝트입니다. 단순히 솔루션을 설치하는 데 그치지 않고, 내부 사용자 접근·기간계 시스템 연동·외부 유지보수 인력 통제·MFA·장기 감사로그 아카이빙·서버 하드닝을 하나의 보안 아키텍처로 통합 설계했습니다.' },
     { type: 'heading', text: '추진 배경' },
@@ -1726,7 +1727,7 @@ projectDocuments[14] = [
   mkDoc(14, '02', [
     { type: 'table', headers: ['요구사항', '관련 영역'], rows: [
       ['사내 핵심 업무 DB(ERP, 사건·프로젝트 관리, 회계, 인사/채용, 지식관리 등 주요 DB 7종) 접근권한 중앙 관리', '접근통제'],
-      ['**외부 유지보수 인력의 접근 허용 시간대 제한** (지정된 주간 업무 시간 외 차단)', '외부 접근 통제'],
+      ['**외부 유지보수 인력의 접근 허용 시간대 제한** (지정된 허용 시간대 외 차단)', '외부 접근 통제'],
       ['DB 접근 시 **MS OTP 기반 2차 인증(MFA) 강제**', '인증 강화'],
       ['모든 SQL 실행 이력 및 감사로그 확보', '감사 추적성'],
       ['기존 WEB/WAS 등 시스템 간 DB 연동 트래픽의 무중단 모니터링', '서비스 가용성'],
@@ -1742,23 +1743,23 @@ projectDocuments[14] = [
     ]},
     { type: 'heading', text: '외부 유지보수 계정 통제 및 감사로그 이원화 보관' },
     { type: 'list', items: [
-      '외부 계정 정책: 지정된 주간 업무 시간대만 접근을 허용(Allow)하고 야간·휴일은 **자동 차단(Deny)**하며, **MS OTP 2차 인증을 필수로 결합**했습니다.',
-      '감사로그 아카이빙 구조: 실시간 조회가 필요한 최근 로그(예: 10일 이내)는 접근제어 서버 로컬 고성능 볼륨에 유지하고, 경과 로그는 별도 파일 스토리지로 자동 이관하는 이원화 구조로 VM 디스크 포화를 방지했습니다.'
+      '외부 계정 정책: 지정된 허용 시간대만 접근을 허용(Allow)하고 허용 시간 외에는 **자동 차단(Deny)**하며, **MS OTP 2차 인증을 필수로 결합**했습니다.',
+      '감사로그 아카이빙 구조: 실시간 조회가 필요한 단기 로그는 접근제어 서버 로컬 고성능 볼륨에 유지하고, 경과 로그는 별도 파일 스토리지로 자동 이관하는 이원화 구조로 VM 디스크 포화를 방지했습니다.'
     ]},
     { type: 'heading', text: 'DB 접근제어 VM 및 LVM 스토리지 설계' },
-    { type: 'text', content: 'Rocky Linux 9.x 기반 VM을 구성하면서 OS 영역(VG_OS: /, swap)과 데이터·로그 영역(VG_DATA: /home, 초기 500GB)을 별도 디스크 및 LVM 볼륨 그룹으로 분리해, 향후 감사로그 증가 시 **서비스 중단 없이 데이터 볼륨만 온라인 증설**할 수 있도록 설계했습니다.' },
+    { type: 'text', content: 'Rocky Linux 기반 VM을 구성하면서 OS 영역(VG_OS: /, swap)과 데이터·로그 영역(VG_DATA: /home)을 별도 디스크 및 LVM 볼륨 그룹으로 분리해, 향후 감사로그 증가 시 **서비스 중단 없이 데이터 볼륨만 온라인 증설**할 수 있도록 설계했습니다.' },
   ]),
   mkDoc(14, '04', [
     { type: 'code', code: `# 1) 외부 유지보수 계정 접근정책 구성 예시 (명칭 및 시간대 일반화)
 Policy Name    : EXT_MAINTENANCE_POLICY
 Target         : External Vendor Accounts
-Allowed Window : Business Hours Only (Weekday Daytime) -> ALLOW
-Outside Window : Nights & Weekends                     -> DENY
+Allowed Window : Approved Maintenance Window -> ALLOW
+Outside Window : Outside Approved Window     -> DENY
 Authentication : DB Credential + MS OTP (2FA Mandatory)
 
 
 # 2) LVM 기반 OS / 데이터 볼륨 분리 구조 (호스트명 마스킹)
-DBAC-SRV-01 (Rocky Linux 9.x)
+DBAC-SRV-01 (Rocky Linux)
 ├── Disk 1 (OS Volume)   -> VG_OS   -> / , swap
 └── Disk 2 (Data Volume) -> VG_DATA -> /home (Expandable via LVM)
 
@@ -1775,7 +1776,7 @@ Live SQL Audit Log
     { type: 'issue', problem: 'MSSQL 환경에서 Sniffing 구성 시 암호화 설정이나 세션 구조에 따라 세부 메타데이터(DB 계정, Hostname, Application명) 식별 범위에 차이가 발생할 수 있었음', resolution: '무조건적인 DB 재기동을 요구하기보다, 설정 적용 및 재기동 전후에 실제로 식별 가능한 로그 필드의 차이를 사전 비교 검증하여 운영 환경 반영 수준을 결정' },
     { type: 'heading', text: '주요 의사결정' },
     { type: 'decision', qid: 'DEC-001', question: '전면 Gateway 강제 vs Gateway + Sniffing 하이브리드 구성', alternative: '모든 DB 연결을 Gateway 방식으로 일괄 전환', chosen: '사용자 접근은 Gateway, 시스템 연동은 Sniffing으로 분리', reason: '애플리케이션 연결 구조 변경에 따른 서비스 영향 리스크를 원천 배제하기 위함' },
-    { type: 'decision', qid: 'DEC-002', question: '감사로그 단일 서버 대용량 할당 vs Hot/Archive 티어 분리', alternative: 'ChakraMax 서버 로컬 디스크에 장기 로그를 계속 누적 보관', chosen: '초기 500GB LVM 데이터 볼륨 + 외부 장기 보관 스토리지 이원화', reason: '운영 서버의 I/O 및 용량 부담을 줄이고 스토리지 증설 유연성을 높이기 위함' },
+    { type: 'decision', qid: 'DEC-002', question: '감사로그 단일 서버 대용량 할당 vs Hot/Archive 티어 분리', alternative: 'ChakraMax 서버 로컬 디스크에 장기 로그를 계속 누적 보관', chosen: '별도 LVM 데이터 볼륨 + 외부 장기 보관 스토리지 이원화', reason: '운영 서버의 I/O 및 용량 부담을 줄이고 스토리지 증설 유연성을 높이기 위함' },
   ]),
   mkDoc(14, '06', [
     { type: 'heading', text: '결과 및 성과' },
@@ -1865,19 +1866,19 @@ projectDocuments[12] = [
       ['문서번호', 'INF-SIEM-012'],
       ['담당 역할', '1단계 SIEM 전환·에이전트 자동화 / 2단계 SIEM 쿼리·Azure AI Foundry API 연동·인증 구성·HTML 메일 파이프라인 구현 (프롬프트는 팀 내 공동 설계)'],
       ['프로젝트 상태', 'In Operation (1단계 완료 · 2단계 운영 중)'],
-      ['관련 기술', 'Logpresso Sonar Lite V4.0 · Logpresso STD · Rocky Linux 9.x · Azure AI Foundry · PowerShell · SIEM'],
+      ['관련 기술', 'Logpresso Sonar Lite · Logpresso STD · Rocky Linux · Azure AI Foundry · PowerShell · SIEM'],
     ]},
-    { type: 'text', content: '1단계로 구버전 Logpresso STD 환경을 차세대 SIEM인 Sonar Lite V4.0으로 무중단 전환하고, 2단계로 수집된 서버·보안장비 로그를 SIEM 쿼리 안에서 가공해 Azure AI Foundry 모델로 전달하여 영역별 분석 리포트를 매일 HTML 메일로 자동 발송하는 파이프라인까지 확장한 프로젝트입니다.' },
+    { type: 'text', content: '1단계로 구버전 Logpresso STD 환경을 차세대 SIEM인 Sonar Lite로 무중단 전환하고, 2단계로 수집된 서버·보안장비 로그를 SIEM 쿼리 안에서 가공해 Azure AI Foundry 모델로 전달하여 영역별 분석 리포트를 매일 HTML 메일로 자동 발송하는 파이프라인까지 확장한 프로젝트입니다.' },
     { type: 'heading', text: '1단계 추진 배경 — SIEM 플랫폼 무중단 전환' },
-    { type: 'text', content: '기존 Logpresso STD 구버전 환경의 기능적 한계를 해소하기 위해 차세대 플랫폼인 Sonar Lite V4.0으로 전환해야 했습니다. SIEM 서버 OS 재설치(Rocky Linux 8.x → 9.x)부터 **약 90여 대 전체 관리 대상 서버의 수집 에이전트(Sentry) 교체**, 기존 대시보드·쿼리 문법 이관까지 수반되는 대규모 마이그레이션이었으며, 전환 과정에서 로그 유실이나 모니터링 공백이 없도록 설계하는 것이 핵심이었습니다.' },
+    { type: 'text', content: '기존 Logpresso STD 구버전 환경의 기능적 한계를 해소하기 위해 차세대 플랫폼인 Sonar Lite로 전환해야 했습니다. SIEM 서버 OS 업그레이드(Rocky Linux)부터 **약 90여 대 전체 관리 대상 서버의 수집 에이전트(Sentry) 교체**, 기존 대시보드·쿼리 문법 이관까지 수반되는 대규모 마이그레이션이었으며, 전환 과정에서 로그 유실이나 모니터링 공백이 없도록 설계하는 것이 핵심이었습니다.' },
     { type: 'heading', text: '2단계 추진 배경 — 스케줄 기반 LLM 분석 리포트 자동화' },
     { type: 'text', content: '1단계 전환으로 서버·보안장비 로그가 한곳에 모였지만, 방화벽 위협·로그인 이벤트·DLP 반출·서버 자원 사용량처럼 매일 쌓이는 로그를 담당자가 직접 열어 초동 분석하고 판단해야 했습니다. 로그가 늘수록 분석 시간이 길어지고 담당자마다 판단 기준이 달라질 수 있어, **정해진 기준으로 요약·분류한 결과를 매일 같은 형식의 HTML 리포트로 받는 자동화 구조**가 필요했습니다.' },
-    { type: 'flow', steps: ['Logpresso STD 운영 (1단계 AS-IS)', 'Sonar Lite V4.0 무중단 전환 · 90대 수집 통합 (1단계)', '매일 누적 로그 수동 초동 분석 부담 (2단계 문제)', 'SIEM 쿼리 기반 AI 분석 리포트 자동 발송 (2단계 해결)'] },
+    { type: 'flow', steps: ['Logpresso STD 운영 (1단계 AS-IS)', 'Sonar Lite 무중단 전환 · 90대 수집 통합 (1단계)', '매일 누적 로그 수동 초동 분석 부담 (2단계 문제)', 'SIEM 쿼리 기반 AI 분석 리포트 자동 발송 (2단계 해결)'] },
   ]),
   mkDoc(12, '02', [
     { type: 'heading', text: '1단계 요구사항 — SIEM 전환' },
     { type: 'table', headers: ['요구사항', '관련 영역'], rows: [
-      ['서버 OS 업그레이드(Rocky Linux 8.x → 9.x) 및 Sonar Lite V4.0 전환 계획 수립', '마이그레이션 계획'],
+      ['서버 OS 업그레이드(Rocky Linux) 및 Sonar Lite 전환 계획 수립', '마이그레이션 계획'],
       ['전체 관리 대상 서버(약 90여 대 Windows/Linux) 에이전트 제거·재설치 자동화', '에이전트 전환'],
       ['전환 기간 중 서비스 영향 및 로그 유실 0건 보장', '무중단·무손실 운영'],
       ['기존 대시보드·탐지 쿼리를 신규 버전 스키마 및 문법에 맞게 전면 재작성', '대시보드 이관'],
@@ -1892,7 +1893,7 @@ projectDocuments[12] = [
   ]),
   mkDoc(12, '03', [
     { type: 'heading', text: '1단계 전환 전략 플로우' },
-    { type: 'flow', steps: ['점프 서버 3대 사전 배치 테스트', 'SIEM 서버 OS 업그레이드 및 Sonar V4.0 구축', '구버전 STD 별도 포트 병행 운영 유지', '약 90여 대 서버 에이전트 무중단 자동 재설치', '신규 스키마·문법 기반 대시보드 쿼리 전면 재작성'] },
+    { type: 'flow', steps: ['점프 서버 3대 사전 배치 테스트', 'SIEM 서버 OS 업그레이드 및 Sonar Lite 구축', '구버전 STD 별도 포트 병행 운영 유지', '약 90여 대 서버 에이전트 무중단 자동 재설치', '신규 스키마·문법 기반 대시보드 쿼리 전면 재작성'] },
     { type: 'list', items: [
       '서비스 영향 최소화: 기존 STD와 신규 Sonar를 병행 운영하고, 에이전트 재설치도 서버 재부팅 없이 자동화 배치 스크립트로 진행해 서비스 공백을 최소화했습니다.',
       '안전한 전환: 본 작업 전 점프 서버 3대에서 배치 스크립트를 사전 테스트해 리스크를 검증한 뒤 전체 서버에 확대 적용했습니다.',
@@ -1969,7 +1970,7 @@ table duration=<분석_기간> <로그_테이블>
   mkDoc(12, '06', [
     { type: 'heading', text: '결과 및 성과' },
     { type: 'metric', items: [
-      { value: 'STD → Sonar Lite V4.0', label: '약 90여 대 서버 에이전트 자동 전환 및 로그 유실 0건 달성' },
+      { value: 'STD → Sonar Lite', label: '약 90여 대 서버 에이전트 자동 전환 및 로그 유실 0건 달성' },
       { value: '4개 영역 일일 리포트', label: '방화벽·로그인·시스템 사용량·DLP 반출 분석 HTML 메일 자동 발송' },
       { value: '용량 계획 근거 활용', label: '시스템 사용량 3일 추이 리포트 수치를 서버 증설·감축 검토 근거로 활용' },
       { value: '별도 서버 없는 단순 구조', label: 'SIEM 쿼리 내부에서 조회·가공·API 호출·메일 발송까지 일괄 처리' }
