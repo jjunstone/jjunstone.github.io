@@ -200,18 +200,15 @@
   .lab-icon-wrap svg{ width:42%; height:42%; }
 
   .lab-card-domain-tag{
-    position:absolute;
-    bottom:68px;
-    left:12px;
-    right:12px;
-    z-index:2;
+    display:block;
     font-size:.64rem;
     font-weight:700;
-    letter-spacing:.04em;
+    letter-spacing:.05em;
     text-transform:uppercase;
-    color:rgba(255,255,255,.75);
-    transition:opacity .2s ease;
-    text-shadow:0 1px 3px rgba(0,0,0,.55);
+    color:#93c5fd;
+    margin:0 0 5px;
+    line-height:1.25;
+    text-shadow:0 1px 2px rgba(0,0,0,.55);
   }
 
   /* ── 항상 보이는 제목 바(하단 고정) ── */
@@ -219,25 +216,27 @@
     position:absolute;
     left:0; right:0; bottom:0;
     z-index:3;
-    padding:14px 14px 14px;
-    background:linear-gradient(0deg, rgba(5,12,28,.92) 10%, rgba(5,12,28,0) 100%);
-    transition:padding-top .25s ease;
+    padding:52px 14px 15px;
+    background:linear-gradient(0deg, rgba(5,12,28,.95) 0%, rgba(5,12,28,.82) 56%, rgba(5,12,28,.34) 82%, rgba(5,12,28,0) 100%);
+    transition:opacity .22s ease;
   }
 
   .lab-card-title{
+    display:block;
     font-size:1rem;
     font-weight:700;
-    line-height:1.4;
+    line-height:1.36;
     color:#ffffff;
     margin:0;
     word-break:keep-all;
+    text-shadow:0 1px 3px rgba(0,0,0,.45);
   }
 
   /* ── 항상 보이는 한 줄 설명(모바일 포함) ── */
   .lab-card-summary{
-    font-size:.72rem;
+    font-size:.73rem;
     line-height:1.5;
-    color:rgba(255,255,255,.82);
+    color:rgba(255,255,255,.86);
     margin:6px 0 0;
     word-break:keep-all;
     display:-webkit-box;
@@ -429,9 +428,9 @@
         <span class="lab-card-thumb illus-data lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/k8s-cicd-sim.png" alt="" loading="lazy">
           <span class="lab-card-num">01</span>
-          <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
         </span>
         <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
           <span class="lab-card-title">Terraform · K8s 배포 파이프라인</span>
           <p class="lab-card-summary">Git push부터 AKS 롤링 업데이트·복구까지 재생합니다.</p>
         </span>
@@ -453,11 +452,11 @@
 
       <a class="lab-card" href="./agent-task-retrospective.html">
         <span class="lab-card-thumb illus-agent lab-illus">
-          <img class="lab-card-thumb-img" src="./thumbnails/agent-task-retrospective.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/agent-task-retrospective.jpg" alt="" loading="lazy">
           <span class="lab-card-num">02</span>
-          <span class="lab-card-domain-tag">AI Agent Orchestration</span>
         </span>
         <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">AI Agent Orchestration</span>
           <span class="lab-card-title">AI 에이전트 오케스트레이션</span>
           <p class="lab-card-summary">7명 이해관계자 병렬 인터뷰로 업무 규칙을 끌어내 카톡 챗봇으로 배포한 설계 사례.</p>
         </span>
@@ -466,9 +465,9 @@
           <span class="lab-card-overlay-title">AI 에이전트 오케스트레이션</span>
           <p class="lab-card-desc">7개 병렬 채널에서 현업 담당자 인터뷰로 흩어진 업무 규칙을 구조화하고, 4단계 순차 판정 가드레일과 API 호출 경계를 검증한 멀티 에이전트 설계 사례입니다.</p>
           <span class="lab-card-tags">
+            <span class="lab-tag">Python · SQL · MCP</span>
             <span class="lab-tag">Multi-Agent</span>
             <span class="lab-tag">판정 가드레일</span>
-            <span class="lab-tag">API Schema</span>
           </span>
           <span class="lab-card-footer">
             <span class="lab-card-type">직접 설계 · 오케스트레이션 사례</span>
@@ -479,11 +478,11 @@
 
       <a class="lab-card" href="./technology-map.html">
         <span class="lab-card-thumb illus-techmap lab-illus">
-          <img class="lab-card-thumb-img" src="./thumbnails/technology-map.png" alt="" loading="lazy">
+          <img class="lab-card-thumb-img" src="./thumbnails/technology-map.jpg" alt="" loading="lazy">
           <span class="lab-card-num">03</span>
-          <span class="lab-card-domain-tag">Cloud Architecture</span>
         </span>
         <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">Cloud Architecture</span>
           <span class="lab-card-title">엔터프라이즈 클라우드 기술 지도</span>
           <p class="lab-card-summary">8개 영역 · 68개 서비스를 프로젝트 경험과 연결해 정리한 지도.</p>
         </span>
@@ -507,9 +506,9 @@
         <span class="lab-card-thumb illus-auth lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/journey.png" alt="" loading="lazy">
           <span class="lab-card-num">04</span>
-          <span class="lab-card-domain-tag">Financial Platform</span>
         </span>
         <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">Financial Platform</span>
           <span class="lab-card-title">금융 인증·거래 신뢰성 시뮬레이터</span>
           <p class="lab-card-summary">로그인부터 T+2 결제까지 앱 화면과 내부 원장이 같이 움직입니다.</p>
         </span>
@@ -533,9 +532,9 @@
         <span class="lab-card-thumb">
           <img class="lab-card-thumb-img" src="./thumbnails/it-team-sim.jpg" alt="" loading="lazy">
           <span class="lab-card-num">05</span>
-          <span class="lab-card-domain-tag">Operations Org</span>
         </span>
         <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">Operations Org</span>
           <span class="lab-card-title">전산실 조직 운영 시뮬레이터</span>
           <p class="lab-card-summary">전산보안실 14개 역할·20개 시나리오. 사건을 고르면 담당자가 상황실로 이동하고 결과가 갈립니다.</p>
         </span>

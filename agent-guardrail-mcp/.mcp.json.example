@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-guardrail-mcp": {
+      "command": "python",
+      "args": ["-m", "src.server", "--stdio"],
+      "cwd": "./agent-guardrail-mcp"
+    }
+  }
+}

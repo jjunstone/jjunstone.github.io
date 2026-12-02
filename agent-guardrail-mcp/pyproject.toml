@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-guardrail-mcp"
+version = "1.0.0"
+description = "Deterministic 4-stage guardrail engine, SQL analytics, and MCP server for CS & Compliance Ops automation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2.0"]
+dev = ["pytest>=8.0.0"]

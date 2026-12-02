@@ -1,0 +1,4 @@
+# Optional official MCP Python SDK (FastMCP).
+# Even without installing external packages, `python -m src.server --stdio`
+# runs a zero-dependency JSON-RPC 2.0 MCP stdio server on Python 3.11+.
+mcp>=1.2.0

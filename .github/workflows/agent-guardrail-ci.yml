@@ -1,0 +1,37 @@
+name: agent-guardrail-mcp CI
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'agent-guardrail-mcp/**'
+      - '.github/workflows/agent-guardrail-ci.yml'
+  pull_request:
+    paths:
+      - 'agent-guardrail-mcp/**'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-guardrail-mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run full unit, compliance, SQL, and MCP protocol test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Run end-to-end CLI demo
+        run: python -m src.demo
+
+      - name: Verify live MCP stdio JSON-RPC handshake
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' \
+            | python -m src.server --stdio --db :memory: \
+            | grep -q '"run_compliance_prescreen"'
