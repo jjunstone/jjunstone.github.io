@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">SECURITY AUTOMATION · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">INF-SEC-004</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">ISO 27001 Windows 보안점검 84개 항목 자동화 · Drift 탐지</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">PowerShell 일일 예약 진단(5대 영역 84개 항목) → Logpresso 수집·정규화 → 전일 대비 설정 변경(Drift) 자동 비교 및 알림</text>
+
+  <!-- LEFT: 점검 대상 서버 & 5대 영역 84개 기준 -->
+  <rect x="28" y="96" width="286" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="171" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">사내 맞춤형 체크리스트 (84개)</text>
+  <line x1="46" y1="136" x2="296" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="150" width="254" height="64" rx="8" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="58" y="174" font-size="12.5" font-weight="700" fill="#7dd3fc">점검 대상: 사내 Windows Server 군</text>
+  <text x="58" y="196" font-size="11" fill="#cbd5e1">테스트 서버 사전 검증 · 최소 권한 계정 실행</text>
+
+  <!-- 5 Domains -->
+  <rect x="44" y="226" width="254" height="60" rx="7" fill="#0d1b33" stroke="#254975"/>
+  <text x="58" y="248" font-size="12" font-weight="700" fill="#f1f5f9">① 계정 관리 (18개)</text>
+  <text x="58" y="268" font-size="10.5" fill="#94a3b8">관리자명 변경 · 잠금 임계값 ≤5 · 암호 복잡성</text>
+
+  <rect x="44" y="294" width="254" height="60" rx="7" fill="#0d1b33" stroke="#254975"/>
+  <text x="58" y="316" font-size="12" font-weight="700" fill="#f1f5f9">② 서비스 관리</text>
+  <text x="58" y="336" font-size="10.5" fill="#94a3b8">불필요 서비스 중지 · IIS/FTP/SNMP 취약 차단</text>
+
+  <rect x="44" y="362" width="254" height="58" rx="7" fill="#0d1b33" stroke="#254975"/>
+  <text x="58" y="384" font-size="12" font-weight="700" fill="#f1f5f9">③ 패치 관리 (3개)</text>
+  <text x="58" y="403" font-size="10.5" fill="#94a3b8">최신 보안 패치 · 백신 최신화 · 감사 정책</text>
+
+  <rect x="44" y="428" width="254" height="58" rx="7" fill="#0d1b33" stroke="#254975"/>
+  <text x="58" y="450" font-size="12" font-weight="700" fill="#f1f5f9">④ 로그 관리 (4개)</text>
+  <text x="58" y="469" font-size="10.5" fill="#94a3b8">이벤트 로그 최대 크기 · Remote Registry 차단</text>
+
+  <rect x="44" y="494" width="254" height="58" rx="7" fill="#0d1b33" stroke="#254975"/>
+  <text x="58" y="516" font-size="12" font-weight="700" fill="#f1f5f9">⑤ 보안 관리 (20개)</text>
+  <text x="58" y="535" font-size="10.5" fill="#94a3b8">SAM ACL · NTLMv2 강제 · 화면보호기 · 암호화</text>
+
+  <rect x="44" y="562" width="254" height="50" rx="7" fill="#171e3f" stroke="#818cf8"/>
+  <text x="58" y="582" font-size="11.5" font-weight="700" fill="#c7d2fe">+ 고도화: MITRE ATT&amp;CK · 앱 버전</text>
+  <text x="58" y="599" font-size="10.5" fill="#cbd5e1">방화벽·스케줄러 변조 및 WEB/WAS/DB 식별</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="314" y1="300" x2="344" y2="300" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: 자동 진단 & Logpresso Drift 파이프라인 -->
+  <rect x="348" y="96" width="600" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="648" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">일일 자동 진단 · Logpresso 수집 · 전일 대비 변경(Drift) 탐지</text>
+  <line x1="366" y1="136" x2="930" y2="136" stroke="#1e3a5f"/>
+
+  <!-- Step 1 & 2: On-Prem Execution -->
+  <rect x="366" y="152" width="272" height="156" rx="9" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="382" y="176" font-size="13" font-weight="700" fill="#7dd3fc">① PowerShell 자동 진단</text>
+  <text x="382" y="198" font-size="11.5" fill="#e2e8f0">• Task Scheduler 매일 정해진 시각 실행</text>
+  <text x="382" y="218" font-size="11.5" fill="#cbd5e1">• 사내 Pass / Nonpass 기준 자동 판정</text>
+  <text x="382" y="238" font-size="11.5" fill="#cbd5e1">• 읽기·조회 중심 최소 권한 계정 사용</text>
+  <rect x="382" y="254" width="240" height="38" rx="6" fill="#0a1526" stroke="#254975"/>
+  <text x="502" y="271" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a7f3d0">표준 결과 파일 생성</text>
+  <text x="502" y="285" text-anchor="middle" font-size="10" fill="#94a3b8">JSON (SIEM 수집) · CSV · HTML</text>
+
+  <line x1="638" y1="230" x2="664" y2="230" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 3: Logpresso Collection -->
+  <rect x="668" y="152" width="262" height="156" rx="9" fill="#0c172e" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="684" y="176" font-size="13" font-weight="700" fill="#a5b4fc">② Logpresso 수집·정규화</text>
+  <text x="684" y="198" font-size="11.5" fill="#e2e8f0">• JSON 결과 자동 수집·파싱·인덱싱</text>
+  <text x="684" y="218" font-size="11.5" fill="#cbd5e1">• 자산 DB 연동으로 대상 서버 식별</text>
+  <text x="684" y="238" font-size="11.5" fill="#cbd5e1">• 서버별·항목별 결과 시계열 적재</text>
+  <rect x="684" y="254" width="230" height="38" rx="6" fill="#141d3b" stroke="#6366f1"/>
+  <text x="799" y="277" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c7d2fe">수집 1시간 뒤 자동 비교 쿼리 실행</text>
+
+  <!-- Down Arrow to Drift Comparison -->
+  <line x1="799" y1="308" x2="799" y2="334" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Step 4: Daily Drift Comparison Engine -->
+  <rect x="366" y="338" width="564" height="148" rx="10" fill="url(#amberCardGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="384" y="364" font-size="13.5" font-weight="700" fill="#fbbf24">③ 전일 대비 설정 변경(Configuration Drift) 자동 비교 쿼리</text>
+
+  <rect x="384" y="380" width="156" height="86" rx="7" fill="#141826" stroke="#475569"/>
+  <text x="462" y="404" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">전일 결과 (D-1)</text>
+  <text x="462" y="426" text-anchor="middle" font-size="10.5" fill="#94a3b8">SV-03: Pass</text>
+  <text x="462" y="446" text-anchor="middle" font-size="10.5" fill="#94a3b8">Lockout: ≤5 (Pass)</text>
+
+  <text x="562" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">VS</text>
+
+  <rect x="584" y="380" width="156" height="86" rx="7" fill="#231521" stroke="#f87171"/>
+  <text x="662" y="404" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">당일 결과 (D-Day)</text>
+  <text x="662" y="426" text-anchor="middle" font-size="10.5" fill="#fde68a">SV-03: Nonpass</text>
+  <text x="662" y="446" text-anchor="middle" font-size="10.5" fill="#fca5a5">(Spooler Running)</text>
+
+  <line x1="740" y1="423" x2="764" y2="423" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="768" y="380" width="144" height="86" rx="7" fill="#0d2630" stroke="#34d399"/>
+  <text x="840" y="404" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">[변경 발생] 마킹</text>
+  <text x="840" y="426" text-anchor="middle" font-size="10.5" fill="#e2e8f0">담당자 자동 메일</text>
+  <text x="840" y="446" text-anchor="middle" font-size="10.5" fill="#a7f3d0">즉시 원인 확인</text>
+
+  <!-- Step 5: Design Decision Box -->
+  <rect x="366" y="502" width="564" height="110" rx="9" fill="#0a1528" stroke="#34d399" stroke-width="1.2"/>
+  <text x="384" y="526" font-size="12.5" font-weight="700" fill="#34d399">핵심 엔지니어링 의사결정 — "시각화보다 탐지 내실화"</text>
+  <text x="384" y="549" font-size="11.5" fill="#e2e8f0">• 대시보드 UI 과잉 확장 대신 핵심 지표(자산 식별 · 신규/변경 · Non-pass 건수)에 집중</text>
+  <text x="384" y="570" font-size="11.5" fill="#cbd5e1">• 외부 진단업체 매뉴얼 복사 대신 사내 운영 환경·임계치를 반영해 84개 판정 기준 재정의</text>
+  <text x="384" y="591" font-size="11.5" fill="#94a3b8">• 외주 유지보수 환경 가시성을 위해 ATT&amp;CK 기반 변조 징후 및 주요 앱 버전 식별 확장</text>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="948" y1="412" x2="978" y2="412" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- RIGHT: 보안 운영 대시보드 & 알림 -->
+  <rect x="982" y="96" width="270" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1117" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">보안 가시성 · 알림 대응</text>
+  <line x1="1000" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="998" y="152" width="238" height="130" rx="9" fill="#0a1426" stroke="#38bdf8"/>
+  <text x="1012" y="176" font-size="13" font-weight="700" fill="#7dd3fc">Logpresso 보안 대시보드</text>
+  <text x="1012" y="199" font-size="11.5" fill="#cbd5e1">• 자산 DB 연계 서버 식별</text>
+  <text x="1012" y="219" font-size="11.5" fill="#cbd5e1">• 전체 서버 준수율(Pass) 추이</text>
+  <text x="1012" y="239" font-size="11.5" fill="#fca5a5">• 미준수(Non-pass) 항목 집중 파악</text>
+  <text x="1012" y="259" font-size="11.5" fill="#fbbf24">• 전일 대비 신규/변경 건수 강조</text>
+
+  <rect x="998" y="298" width="238" height="170" rx="9" fill="#0c1a24" stroke="#f59e0b"/>
+  <text x="1012" y="322" font-size="12.5" font-weight="700" fill="#fbbf24">자동 변경 감지 알림 예시</text>
+  <line x1="1012" y1="332" x2="1222" y2="332" stroke="#451a03"/>
+  <text x="1012" y="352" font-size="10.5" font-family="monospace" fill="#e2e8f0">시스템: TEST-SVR01</text>
+  <text x="1012" y="370" font-size="10.5" font-family="monospace" fill="#cbd5e1">항목: SV-03 불필요 서비스</text>
+  <text x="1012" y="388" font-size="10.5" font-family="monospace" fill="#94a3b8">전일: Pass / 유지</text>
+  <text x="1012" y="406" font-size="10.5" font-family="monospace" fill="#fca5a5">당일: Nonpass (Spooler)</text>
+  <text x="1012" y="426" font-size="10.5" font-family="monospace" font-weight="700" fill="#fbbf24">비교: [변경 발생]</text>
+  <text x="1012" y="452" font-size="10.5" fill="#a7f3d0">→ 정기 심사 전 조기 발견·즉시 조치</text>
+
+  <rect x="998" y="484" width="238" height="128" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="1012" y="508" font-size="12.5" font-weight="700" fill="#6ee7b7">운영 전환 효과</text>
+  <text x="1012" y="532" font-size="11.5" fill="#e2e8f0">• 연 1회 외주 수동 점검의</text>
+  <text x="1012" y="550" font-size="11.5" fill="#e2e8f0">  주기 간 탐지 공백 해소</text>
+  <text x="1012" y="574" font-size="11.5" fill="#a7f3d0">• ISO 27001 상시 자체 진단</text>
+  <text x="1012" y="592" font-size="11.5" fill="#a7f3d0">  및 감사 증적 자동화 체계 확립</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">핵심 성과</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">상시 보안 진단</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f"/>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">84개 항목 일일 자동화</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">5대 영역 PowerShell 표준 JSON 진단</text>
+  <text x="456" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">전일 대비 Drift 탐지</text>
+  <text x="456" y="695" font-size="11" fill="#94a3b8">SIEM 예약 비교 쿼리 및 메일 자동 알림</text>
+  <text x="742" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">단계적 안전 배포</text>
+  <text x="742" y="695" font-size="11" fill="#94a3b8">테스트 서버 검증 + 최소 권한 실행</text>
+  <text x="1028" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">외주 의존도 절감</text>
+  <text x="1028" y="695" font-size="11" fill="#94a3b8">연 1회 점검 → 상시 자체 진단 체계</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 서버 호스트명, 수집 경로 및 점검 코드 세부 임계치 등 민감 정보는 일반화·마스킹 처리되었습니다.</text>
+</svg>

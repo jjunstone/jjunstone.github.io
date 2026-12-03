@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#34d399">ENTERPRISE AI · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">INF-AI-005 (RAG)</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">사내 매뉴얼 기반 RAG 업무지원 · 위임 권한(OBO) 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">반복 업무 매뉴얼 정제·벡터 색인 기반 Strict Grounding 응답과 로그인 사용자 위임 권한(Delegated Permission) 개인화 호출 구조</text>
+
+  <!-- LEFT: 사용자 & 협업 부서 -->
+  <rect x="28" y="96" width="250" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="153" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">사용자 · 협업 거버넌스</text>
+  <line x1="46" y1="136" x2="260" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="218" height="128" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">전사 구성원 (24/7 질의)</text>
+  <text x="58" y="199" font-size="11.5" fill="#e2e8f0">• Teams 사이드바 앱 단일 접점</text>
+  <text x="58" y="219" font-size="11.5" fill="#cbd5e1">• IT / 총무 / 복리후생 반복 문의</text>
+  <text x="58" y="239" font-size="11.5" fill="#cbd5e1">• 개인 일정·메일 조회 요청</text>
+  <text x="58" y="264" font-size="10.5" fill="#34d399">별도 웹 접속 장벽 제거 → 사용률 제고</text>
+
+  <rect x="44" y="296" width="218" height="196" rx="9" fill="#0a1528" stroke="#818cf8"/>
+  <text x="58" y="320" font-size="13" font-weight="700" fill="#a5b4fc">3개 부서 협업 역할 분담</text>
+  <line x1="58" y1="330" x2="248" y2="330" stroke="#312e81"/>
+  <text x="58" y="352" font-size="11.5" font-weight="700" fill="#f1f5f9">① 업무지원 부서</text>
+  <text x="58" y="370" font-size="10.5" fill="#94a3b8">반복 문의 선별 · 표준 매뉴얼 정리</text>
+  <text x="58" y="396" font-size="11.5" font-weight="700" fill="#f1f5f9">② 지식관리 전산지원</text>
+  <text x="58" y="414" font-size="10.5" fill="#94a3b8">승인 문서 라이프사이클 관리</text>
+  <text x="58" y="440" font-size="11.5" font-weight="700" fill="#6ee7b7">③ 인프라 담당 (본인)</text>
+  <text x="58" y="458" font-size="10.5" fill="#cbd5e1">AI 구성·연동 · 위임 권한 통제 ·</text>
+  <text x="58" y="474" font-size="10.5" fill="#cbd5e1">접근제어 및 변경관리 기준 수립</text>
+
+  <rect x="44" y="508" width="218" height="104" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="58" y="532" font-size="12" font-weight="700" fill="#6ee7b7">색인 최신성 검증 절차</text>
+  <text x="58" y="553" font-size="10.5" fill="#e2e8f0">• 매뉴얼 수정·철회 시 재색인 주기 관리</text>
+  <text x="58" y="572" font-size="10.5" fill="#cbd5e1">• 대표 질문 회귀 테스트로 구버전</text>
+  <text x="58" y="589" font-size="10.5" fill="#cbd5e1">  답변 잔존 여부 지속 검증</text>
+
+  <line x1="278" y1="220" x2="308" y2="220" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: Online RAG + Delegated Routing + Offline Indexing -->
+  <rect x="312" y="96" width="668" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="646" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">의도 기반 에이전트 라우팅 · Strict Grounding RAG · 위임 권한(OBO)</text>
+  <line x1="330" y1="136" x2="962" y2="136" stroke="#1e3a5f"/>
+
+  <!-- Path A: Strict Grounding RAG -->
+  <rect x="330" y="150" width="632" height="168" rx="9" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="346" y="174" font-size="13" font-weight="700" fill="#7dd3fc">① 사내 매뉴얼 질의 경로 — Strict Grounding RAG (allowGeneralKnowledge: false)</text>
+
+  <rect x="346" y="190" width="136" height="112" rx="7" fill="#0a162b" stroke="#254975"/>
+  <text x="414" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">1. 의도 분류</text>
+  <text x="414" y="232" text-anchor="middle" font-size="10.5" fill="#cbd5e1">IT 지원 / 총무</text>
+  <text x="414" y="250" text-anchor="middle" font-size="10.5" fill="#cbd5e1">전문 에이전트 분기</text>
+  <text x="414" y="278" text-anchor="middle" font-size="9.5" fill="#94a3b8">도메인 혼선 방지</text>
+  <line x1="482" y1="246" x2="498" y2="246" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="500" y="190" width="142" height="112" rx="7" fill="#0a162b" stroke="#38bdf8"/>
+  <text x="571" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">2. 검색 (Retrieval)</text>
+  <text x="571" y="232" text-anchor="middle" font-size="10.5" fill="#e2e8f0">승인 매뉴얼 인덱스</text>
+  <text x="571" y="250" text-anchor="middle" font-size="10.5" fill="#cbd5e1">벡터 + 키워드 검색</text>
+  <text x="571" y="278" text-anchor="middle" font-size="9.5" fill="#34d399">사용자 권한 필터링</text>
+  <line x1="642" y1="246" x2="658" y2="246" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="660" y="190" width="142" height="112" rx="7" fill="#141e42" stroke="#818cf8"/>
+  <text x="731" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c7d2fe">3. 생성 (Azure OpenAI)</text>
+  <text x="731" y="232" text-anchor="middle" font-size="10.5" fill="#e2e8f0">검색 문서 근거 전용</text>
+  <text x="731" y="250" text-anchor="middle" font-size="10.5" fill="#fca5a5">외부 일반상식 차단</text>
+  <text x="731" y="278" text-anchor="middle" font-size="9.5" fill="#a5b4fc">환각(Hallucination) 최소화</text>
+  <line x1="802" y1="246" x2="818" y2="246" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+
+  <rect x="820" y="190" width="128" height="112" rx="7" fill="#0d2630" stroke="#34d399"/>
+  <text x="884" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">4. 근거 응답</text>
+  <text x="884" y="232" text-anchor="middle" font-size="10.5" fill="#e2e8f0">출처 매뉴얼 첨부</text>
+  <text x="884" y="250" text-anchor="middle" font-size="10.5" fill="#a7f3d0">미매칭 시 이관</text>
+  <text x="884" y="278" text-anchor="middle" font-size="9.5" fill="#94a3b8">티켓 자동 생성 연계</text>
+
+  <!-- Path B: Delegated Permission (OBO) -->
+  <rect x="330" y="332" width="632" height="122" rx="9" fill="url(#amberCardGrad)" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="346" y="356" font-size="13" font-weight="700" fill="#fbbf24">② 개인화 데이터 조회 경로 — 위임 권한(Delegated Permission / InvokerUserContext) 강제</text>
+  <rect x="346" y="372" width="286" height="66" rx="6" fill="#231521" stroke="#f87171"/>
+  <text x="360" y="394" font-size="11.5" font-weight="700" fill="#fca5a5">배제: App-only (Application Permission)</text>
+  <text x="360" y="414" font-size="10.5" fill="#cbd5e1">서비스 계정 과다 권한 · 타인 메일/일정 노출 위험 차단</text>
+  <line x1="632" y1="405" x2="656" y2="405" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <rect x="660" y="372" width="288" height="66" rx="6" fill="#0d2630" stroke="#34d399"/>
+  <text x="674" y="394" font-size="11.5" font-weight="700" fill="#6ee7b7">채택: 로그인 사용자 위임 토큰 (OBO)</text>
+  <text x="674" y="414" font-size="10.5" fill="#e2e8f0">호출자 본인 세션 권한 범위 내 Graph API만 조회</text>
+
+  <!-- Offline Knowledge Indexing -->
+  <rect x="330" y="468" width="632" height="144" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="346" y="492" font-size="13" font-weight="700" fill="#60a5fa">③ 오프라인 지식 구성 흐름 (정제된 텍스트 업무 데이터 기반)</text>
+  <rect x="346" y="508" width="136" height="62" rx="6" fill="#101f38" stroke="#254975"/>
+  <text x="414" y="531" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">반복 업무 선별</text>
+  <text x="414" y="550" text-anchor="middle" font-size="10" fill="#94a3b8">빈출 문의 도출</text>
+  <line x1="482" y1="539" x2="498" y2="539" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="500" y="508" width="142" height="62" rx="6" fill="#101f38" stroke="#254975"/>
+  <text x="571" y="531" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">표준 매뉴얼 작성</text>
+  <text x="571" y="550" text-anchor="middle" font-size="10" fill="#94a3b8">관리 가능 범위 한정</text>
+  <line x1="642" y1="539" x2="658" y2="539" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="660" y="508" width="142" height="62" rx="6" fill="#101f38" stroke="#254975"/>
+  <text x="731" y="531" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">청킹 · 임베딩</text>
+  <text x="731" y="550" text-anchor="middle" font-size="10" fill="#94a3b8">SharePoint 승인본</text>
+  <line x1="802" y1="539" x2="818" y2="539" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="820" y="508" width="128" height="62" rx="6" fill="#13294d" stroke="#38bdf8"/>
+  <text x="884" y="531" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">벡터 인덱스 적재</text>
+  <text x="884" y="550" text-anchor="middle" font-size="10" fill="#a7f3d0">메타·권한 포함</text>
+  <text x="346" y="596" font-size="11" fill="#94a3b8">※ 기존 산재 문서를 그대로 연결하지 않고, 반복 업무 중심으로 승인 매뉴얼을 새로 정제해 답변 정확도 확보</text>
+
+  <!-- RIGHT: M365 Copilot 도입·교육 & 거버넌스 -->
+  <rect x="998" y="96" width="254" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1125" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">M365 Copilot 도입 · 통제</text>
+  <line x1="1016" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1014" y="152" width="222" height="146" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="1028" y="176" font-size="13" font-weight="700" fill="#7dd3fc">도입 전 데이터 점검</text>
+  <text x="1028" y="199" font-size="11.5" fill="#cbd5e1">• Purview 데이터 분류 검토</text>
+  <text x="1028" y="219" font-size="11.5" fill="#cbd5e1">• 과도 공유 파일 사전 정리</text>
+  <text x="1028" y="239" font-size="11.5" fill="#cbd5e1">• 사용자 위임 권한 경계 확인</text>
+  <text x="1028" y="266" font-size="10.5" fill="#94a3b8">전사 DLP·Ethical Wall과 연계</text>
+
+  <rect x="1014" y="314" width="222" height="136" rx="9" fill="#0a1528" stroke="#34d399"/>
+  <text x="1028" y="338" font-size="13" font-weight="700" fill="#6ee7b7">직군별 교육 · 채택 확산</text>
+  <text x="1028" y="361" font-size="11.5" fill="#cbd5e1">• 부서별 활용 시나리오 정의</text>
+  <text x="1028" y="381" font-size="11.5" fill="#cbd5e1">  (회의 요약 · 문서 초안 작성)</text>
+  <text x="1028" y="401" font-size="11.5" fill="#cbd5e1">• 직군별 실습 커리큘럼 운영</text>
+  <text x="1028" y="424" font-size="10.5" fill="#a7f3d0">• 사용 현황 모니터링 체계 수립</text>
+
+  <rect x="1014" y="466" width="222" height="146" rx="9" fill="#0a1426" stroke="#818cf8"/>
+  <text x="1028" y="490" font-size="12.5" font-weight="700" fill="#a5b4fc">내장 AI 변경관리 합리화</text>
+  <text x="1028" y="514" font-size="11" fill="#e2e8f0">상용 SW 내장 AI 업데이트 시:</text>
+  <text x="1028" y="536" font-size="11" fill="#34d399">• 기존 승인 경로·계약 범위 내</text>
+  <text x="1028" y="553" font-size="11" fill="#cbd5e1">  → 운영 설정으로 신속 처리</text>
+  <text x="1028" y="575" font-size="11" fill="#fca5a5">• 신규 외부 전송 경로 발생 시</text>
+  <text x="1028" y="592" font-size="11" fill="#cbd5e1">  → 보안 재심사 절차 적용</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#34d399">핵심 설계 가치</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">신뢰·권한·채택</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f"/>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Strict Grounding RAG</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">승인 매뉴얼 외 일반 상식 추론 차단</text>
+  <text x="456" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">위임 권한(OBO) 최소 통제</text>
+  <text x="456" y="695" font-size="11" fill="#94a3b8">App 권한 배제 · 본인 세션 권한만 조회</text>
+  <text x="744" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Teams 사이드바 접근성</text>
+  <text x="744" y="695" font-size="11" fill="#94a3b8">별도 사이트 장벽 해소 · 24/7 즉시 대응</text>
+  <text x="1032" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">지식 최신성 · 교육 병행</text>
+  <text x="1032" y="695" font-size="11" fill="#94a3b8">재색인 검증 + 직군별 실습으로 실사용 정착</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 사내 인덱스명, 매뉴얼 원문 및 Graph API 연동 플로우 ID 등 민감 정보는 일반화 표기되었습니다.</text>
+</svg>

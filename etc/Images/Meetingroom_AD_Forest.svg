@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">INFRASTRUCTURE · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">INF-OPS-001 (대표)</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">회의실 공용 PC 격리용 전용 AD Forest 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">사내 업무용 AD와 완전 분리된 전용 Forest 구축 · MachineAccountQuota=0 이중 조인 통제 · 4중 접근통제 및 심야 자동 초기화</text>
+
+  <!-- LEFT: 관리 구간 & 방화벽 포트 화이트리스트 -->
+  <rect x="28" y="96" width="276" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="166" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">관리 대역 · 네트워크 경계</text>
+  <line x1="46" y1="136" x2="286" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="244" height="108" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">지정 관리 대역 (Admin Zone)</text>
+  <text x="58" y="198" font-size="11.5" fill="#cbd5e1">• 전용 관리 계정(MR_Infra_Admin)</text>
+  <text x="58" y="218" font-size="11.5" fill="#cbd5e1">• VMware vSphere 기반 전용 DC 운영</text>
+  <text x="58" y="238" font-size="11.5" fill="#94a3b8">• 내부 업무용 AD와 물리·논리 분리</text>
+
+  <line x1="166" y1="260" x2="166" y2="284" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <rect x="44" y="288" width="244" height="190" rx="9" fill="#211622" stroke="#f87171" stroke-width="1.3"/>
+  <text x="58" y="312" font-size="13" font-weight="700" fill="#fca5a5">경계 방화벽 (필수 포트 화이트리스트)</text>
+  <line x1="58" y1="322" x2="274" y2="322" stroke="#5b1e28"/>
+  <text x="58" y="344" font-size="11" font-family="monospace" fill="#e2e8f0">• TCP/UDP 53   (DNS)</text>
+  <text x="58" y="363" font-size="11" font-family="monospace" fill="#e2e8f0">• TCP/UDP 88   (Kerberos)</text>
+  <text x="58" y="382" font-size="11" font-family="monospace" fill="#e2e8f0">• TCP 389 / 3268 (LDAP / GC)</text>
+  <text x="58" y="401" font-size="11" font-family="monospace" fill="#e2e8f0">• TCP 135, 464 (RPC / Passwd)</text>
+  <text x="58" y="420" font-size="11" font-family="monospace" fill="#e2e8f0">• TCP 445 (SMB — 대역 분리 허용)</text>
+  <text x="58" y="439" font-size="11" font-family="monospace" fill="#e2e8f0">• UDP 123 (NTP 시간 동기화)</text>
+  <text x="58" y="464" font-size="10.5" fill="#fbbf24">※ 공용망 ↔ 핵심 업무망 직접 통신 차단</text>
+
+  <rect x="44" y="492" width="244" height="120" rx="9" fill="#0a1a26" stroke="#34d399" stroke-width="1.2"/>
+  <text x="58" y="516" font-size="12.5" font-weight="700" fill="#6ee7b7">배포 공유폴더 4중 접근통제</text>
+  <text x="58" y="538" font-size="11.5" fill="#cbd5e1">① 네트워크 방화벽 (소스 대역 제한)</text>
+  <text x="58" y="557" font-size="11.5" fill="#cbd5e1">② OS 방화벽 (Windows Defender FW)</text>
+  <text x="58" y="576" font-size="11.5" fill="#cbd5e1">③ SMB 공유 권한 최소화</text>
+  <text x="58" y="595" font-size="11.5" fill="#cbd5e1">④ NTFS 파일시스템 ACL 제한</text>
+
+  <line x1="304" y1="350" x2="334" y2="350" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: 격리 구간 전용 AD Forest & OU/위임/GPO -->
+  <rect x="338" y="96" width="632" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="654" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">격리 구간 (Isolated Zone) — 전용 AD Forest · OU 권한 위임 · GPO</text>
+  <line x1="356" y1="136" x2="952" y2="136" stroke="#1e3a5f"/>
+
+  <!-- Dedicated DC + Meetingroom PCs -->
+  <rect x="356" y="150" width="286" height="154" rx="9" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="372" y="175" font-size="13.5" font-weight="700" fill="#38bdf8">전용 DC (Windows Server)</text>
+  <text x="372" y="196" font-size="11.5" fill="#e2e8f0">• 별도 AD Forest 신규 구축 (업무망 격리)</text>
+  <text x="372" y="216" font-size="11.5" fill="#e2e8f0">• AD DS · DNS · GPO · 배포 공유폴더</text>
+  <text x="372" y="236" font-size="11.5" fill="#cbd5e1">• 기본 Administrator 보호 · Guest 비활성화</text>
+  <text x="372" y="256" font-size="11.5" fill="#34d399">• 보안 감사 로깅 활성화</text>
+  <text x="372" y="274" font-size="10.5" fill="#94a3b8">  (Logon · Account · DS Access · Policy)</text>
+
+  <line x1="642" y1="227" x2="670" y2="227" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="674" y="150" width="278" height="154" rx="9" fill="#0a1528" stroke="#6366f1" stroke-width="1.3"/>
+  <text x="690" y="175" font-size="13.5" font-weight="700" fill="#a5b4fc">회의실 공용 PC 군 (전용 도메인 Join)</text>
+  <text x="690" y="198" font-size="11.5" fill="#e2e8f0">• 지정 단일 공용 계정 로그온 통제</text>
+  <text x="690" y="218" font-size="11.5" fill="#cbd5e1">• DHCP 예약 고정 IP 기반 단말 식별</text>
+  <text x="690" y="238" font-size="11.5" fill="#cbd5e1">• 로컬 로그온 제한 및 바탕화면 표준화</text>
+  <rect x="690" y="254" width="246" height="34" rx="6" fill="#0d2f2b" stroke="#34d399"/>
+  <text x="813" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">비인가 단말 임의 Domain Join 원천 차단</text>
+
+  <!-- Lower Left: Double Join Control -->
+  <rect x="356" y="320" width="290" height="290" rx="9" fill="#0a1426" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="372" y="345" font-size="13" font-weight="700" fill="#60a5fa">도메인 조인 이중 통제 (OU · Delegation)</text>
+  <line x1="372" y1="355" x2="630" y2="355" stroke="#1e3a5f"/>
+
+  <rect x="372" y="368" width="258" height="54" rx="6" fill="#231521" stroke="#f87171"/>
+  <text x="384" y="388" font-size="11.5" font-weight="700" fill="#fca5a5">① MachineAccountQuota = 0</text>
+  <text x="384" y="407" font-size="10.5" fill="#e2e8f0">일반 계정의 컴퓨터 객체 생성 원천 차단</text>
+
+  <rect x="372" y="432" width="258" height="72" rx="6" fill="#102542" stroke="#38bdf8"/>
+  <text x="384" y="452" font-size="11.5" font-weight="700" fill="#7dd3fc">② 전용 OU 분리 및 최소 위임</text>
+  <text x="384" y="470" font-size="10.5" fill="#cbd5e1">• MeetingRoom_PCs / Accounts OU 분리</text>
+  <text x="384" y="487" font-size="10.5" fill="#cbd5e1">• MR_Infra_Admin에만 조인 권한 위임</text>
+
+  <rect x="372" y="514" width="258" height="82" rx="6" fill="#091522" stroke="#334155"/>
+  <text x="384" y="534" font-size="11" font-weight="700" fill="#34d399">검증 완료 (dsacls · gpresult /r)</text>
+  <text x="384" y="553" font-size="10" font-family="monospace" fill="#cbd5e1">MR_Infra_Admin: CREATE/DELETE PC</text>
+  <text x="384" y="569" font-size="10" font-family="monospace" fill="#94a3b8">Authenticated Users: READ ONLY</text>
+  <text x="384" y="585" font-size="10" font-family="monospace" fill="#7dd3fc">5종 GPO 정상 적용 실단말 검증</text>
+
+  <!-- Lower Right: Applied GPO Policies -->
+  <rect x="662" y="320" width="290" height="290" rx="9" fill="#0a1426" stroke="#34d399" stroke-width="1.2"/>
+  <text x="678" y="345" font-size="13" font-weight="700" fill="#6ee7b7">중앙 배포 GPO 5종 (gpresult 검증)</text>
+  <line x1="678" y1="355" x2="936" y2="355" stroke="#1e4b52"/>
+
+  <rect x="678" y="368" width="258" height="38" rx="5" fill="#101f38" stroke="#254975"/>
+  <text x="690" y="391" font-size="11.5" font-weight="600" fill="#f1f5f9">1. MeetingRoom_Logon_Restriction</text>
+  <rect x="678" y="414" width="258" height="38" rx="5" fill="#101f38" stroke="#254975"/>
+  <text x="690" y="437" font-size="11.5" font-weight="600" fill="#f1f5f9">2. MeetingRoom_Env_Standard</text>
+  <rect x="678" y="460" width="258" height="38" rx="5" fill="#101f38" stroke="#254975"/>
+  <text x="690" y="483" font-size="11.5" font-weight="600" fill="#f1f5f9">3. Windows_Defender_Security</text>
+  <rect x="678" y="506" width="258" height="38" rx="5" fill="#101f38" stroke="#254975"/>
+  <text x="690" y="529" font-size="11.5" font-weight="600" fill="#f1f5f9">4. BitLocker_Encryption_Policy</text>
+  <rect x="678" y="552" width="258" height="38" rx="5" fill="#101f38" stroke="#254975"/>
+  <text x="690" y="575" font-size="11.5" font-weight="600" fill="#f1f5f9">5. Windows_Update_Policy</text>
+
+  <!-- RIGHT: 심야 자동 초기화 & 트러블슈팅 -->
+  <rect x="990" y="96" width="262" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1121" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">심야 자동 초기화 · 장애 해결</text>
+  <line x1="1008" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1006" y="152" width="230" height="252" rx="9" fill="url(#amberCardGrad)" stroke="#d97706" stroke-width="1.3"/>
+  <text x="1020" y="176" font-size="13" font-weight="700" fill="#fbbf24">매일 심야 자동 초기화·종료</text>
+  <text x="1020" y="196" font-size="11" fill="#fde68a">발표 자료·임시 데이터 잔존 원천 제거</text>
+  <line x1="1020" y1="206" x2="1222" y2="206" stroke="#78350f"/>
+  <text x="1020" y="228" font-size="11.5" fill="#e2e8f0">• 사용자 프로필 잔존 파일 삭제</text>
+  <text x="1020" y="248" font-size="11.5" fill="#e2e8f0">• Temp · 메모리 덤프 일괄 정리</text>
+  <text x="1020" y="268" font-size="11.5" fill="#e2e8f0">• DNS 캐시 · 휴지통 · 최근 문서</text>
+  <text x="1020" y="288" font-size="11.5" fill="#e2e8f0">• 클립보드 · 협업툴 캐시 초기화</text>
+  <line x1="1020" y1="306" x2="1222" y2="306" stroke="#78350f"/>
+  <text x="1020" y="328" font-size="11.5" font-weight="700" fill="#6ee7b7">→ 지정 시각 자동 전원 종료</text>
+  <text x="1020" y="348" font-size="11" fill="#cbd5e1">→ 익일 아침 초기화된 표준 환경 제공</text>
+  <rect x="1020" y="366" width="202" height="26" rx="5" fill="#18221e" stroke="#34d399"/>
+  <text x="1121" y="383" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a7f3d0">수동 PC 점검·포맷 부담 제거</text>
+
+  <rect x="1006" y="420" width="230" height="192" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1020" y="444" font-size="12.5" font-weight="700" fill="#7dd3fc">구축 중 핵심 트러블슈팅</text>
+  <line x1="1020" y1="454" x2="1222" y2="454" stroke="#1e3a5f"/>
+  <text x="1020" y="476" font-size="11" font-weight="700" fill="#fca5a5">[문제] Domain Join 실패</text>
+  <text x="1020" y="494" font-size="10.5" fill="#cbd5e1">OS 방화벽 SMB 인바운드 제한이</text>
+  <text x="1020" y="510" font-size="10.5" fill="#cbd5e1">조인 시 RPC/인증 트래픽과 간섭</text>
+  <text x="1020" y="536" font-size="11" font-weight="700" fill="#34d399">[해결] 소스 대역별 정책 정교화</text>
+  <text x="1020" y="554" font-size="10.5" fill="#cbd5e1">공용 PC 필수 AD 통신과 관리 대역</text>
+  <text x="1020" y="570" font-size="10.5" fill="#cbd5e1">공유폴더 규칙을 분리해 충돌 해소</text>
+  <text x="1020" y="594" font-size="10.5" fill="#94a3b8">패킷 흐름 대조로 근본 원인 특정</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">주요 설계 결정</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">격리·통제 균형</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f"/>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">별도 AD Forest 완전 분리</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">강제 초기화·공용 정책을 업무 AD와 격리</text>
+  <text x="458" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">격리 구간 전용 DC 배치</text>
+  <text x="458" y="695" font-size="11" fill="#94a3b8">필수 포트 화이트리스트로 내부망 접점 차단</text>
+  <text x="748" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">이중 조인 차단</text>
+  <text x="748" y="695" font-size="11" fill="#94a3b8">MachineAccountQuota=0 + OU 최소 위임</text>
+  <text x="1028" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">공용 계정 암호 균형</text>
+  <text x="1028" y="695" font-size="11" fill="#94a3b8">복잡성 유지 + 격리 환경 맞춤 관리 절차</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 도메인명, OU 경로, 관리 계정명 및 대역 IP 등 민감 정보는 일반화·마스킹 처리되었습니다.</text>
+</svg>

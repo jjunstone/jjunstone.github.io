@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#fbbf24">DATA &amp; AI GOVERNANCE · IN PROGRESS</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#2a2217" stroke="#d97706" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#fde68a">DATA-GOV-010</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">하이브리드 데이터 카탈로그 · AI 입력 거버넌스 검토 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">Azure SQL · 온프레미스 MSSQL 통합 자산 분류, Matter ID 사건 식별, AI 입력 구분 레이어 및 Owner/Steward 이중 책임 설계</text>
+
+  <!-- LEFT: 하이브리드 데이터 자산 & 식별 기준 -->
+  <rect x="28" y="96" width="268" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="162" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">전사 하이브리드 데이터 자산</text>
+  <line x1="46" y1="136" x2="278" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="236" height="122" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">분산 저장소 현황 (이전 진행 중)</text>
+  <text x="58" y="199" font-size="11.5" fill="#e2e8f0">• Cloud: Azure SQL Database</text>
+  <text x="58" y="219" font-size="11.5" fill="#e2e8f0">• On-Prem: 사내 MSSQL 기간계</text>
+  <text x="58" y="239" font-size="11.5" fill="#cbd5e1">• 문서: SharePoint · KMS · 매뉴얼</text>
+  <text x="58" y="261" font-size="10.5" fill="#94a3b8">도메인: 사건관리 · 회계 · 인사 · 지식</text>
+
+  <rect x="44" y="290" width="236" height="156" rx="9" fill="#0a1528" stroke="#818cf8"/>
+  <text x="58" y="314" font-size="13" font-weight="700" fill="#a5b4fc">Matter ID 기반 레거시 정리 절차</text>
+  <line x1="58" y1="324" x2="266" y2="324" stroke="#312e81"/>
+  <text x="58" y="346" font-size="11.5" fill="#e2e8f0">1. 사건번호(Matter ID) 보유 테이블</text>
+  <text x="68" y="364" font-size="11" fill="#34d399">→ 통합 카탈로그 우선 등록</text>
+  <text x="58" y="388" font-size="11.5" fill="#e2e8f0">2. 미식별 구형 레거시 테이블</text>
+  <text x="68" y="406" font-size="11" fill="#fbbf24">→ 추정 매핑 금지 · '분류 보류'</text>
+  <text x="68" y="424" font-size="11" fill="#94a3b8">   상태로 별도 추적 후 단계 정비</text>
+
+  <rect x="44" y="462" width="236" height="150" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="58" y="486" font-size="12.5" font-weight="700" fill="#6ee7b7">이중 소유권 (책임 공백 방지)</text>
+  <line x1="58" y1="496" x2="266" y2="496" stroke="#1e4b52"/>
+  <text x="58" y="518" font-size="11.5" font-weight="700" fill="#f1f5f9">• Owner (개인 — 사건 담당자)</text>
+  <text x="68" y="536" font-size="10.5" fill="#cbd5e1">사건별 실질적 데이터 책임 수행</text>
+  <text x="58" y="562" font-size="11.5" font-weight="700" fill="#f1f5f9">• Steward (부서 — 소속 조직)</text>
+  <text x="68" y="580" font-size="10.5" fill="#cbd5e1">인사 이동·퇴사 시에도 책임 연속</text>
+  <text x="58" y="601" font-size="10.5" fill="#a7f3d0">→ 방치 데이터·권한 정리 지연 차단</text>
+
+  <line x1="296" y1="300" x2="326" y2="300" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: Purview 통합 카탈로그 + AI 입력 구분 3단계 + 데이터 유형별 통제 -->
+  <rect x="330" y="96" width="636" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="648" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">Microsoft Purview 통합 카탈로그 · AI 입력 구분 · 기술 통제선</text>
+  <line x1="348" y1="136" x2="948" y2="136" stroke="#1e3a5f"/>
+
+  <!-- AI Input Layer Separation (3 Tiers) -->
+  <rect x="348" y="150" width="600" height="164" rx="9" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="364" y="174" font-size="13" font-weight="700" fill="#7dd3fc">① 기존 보안 등급과 분리된 'AI 입력 구분' 3단계 레이어 (엔지니어링 제안)</text>
+  <text x="364" y="194" font-size="11" fill="#cbd5e1">기존 문서 등급(기밀·대외비)을 그대로 적용하면 승인 AI에서도 사건자료 처리 불가 → 별도 입력 경계 설계</text>
+
+  <rect x="364" y="208" width="182" height="92" rx="6" fill="#0d2630" stroke="#34d399"/>
+  <text x="455" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">공개 · 조건부 외부</text>
+  <text x="455" y="250" text-anchor="middle" font-size="10.5" fill="#e2e8f0">출처 이용 조건 확인 후</text>
+  <text x="455" y="268" text-anchor="middle" font-size="10.5" fill="#cbd5e1">AI 입력·참고 활용</text>
+
+  <rect x="556" y="208" width="190" height="92" rx="6" fill="#102542" stroke="#38bdf8"/>
+  <text x="651" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">일반 사건 · 내부 운영</text>
+  <text x="651" y="250" text-anchor="middle" font-size="10.5" fill="#e2e8f0">법인 승인 엔터프라이즈 AI 내</text>
+  <text x="651" y="268" text-anchor="middle" font-size="10.5" fill="#34d399">별도 예외 없이 기본 허용</text>
+  <text x="651" y="286" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Shadow AI 음지화 방지)</text>
+
+  <rect x="756" y="208" width="176" height="92" rx="6" fill="#231521" stroke="#f87171"/>
+  <text x="844" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">최고 민감 지정 자료</text>
+  <text x="844" y="250" text-anchor="middle" font-size="10.5" fill="#e2e8f0">원칙 제한 · 고객 금지 건</text>
+  <text x="844" y="268" text-anchor="middle" font-size="10.5" fill="#fde68a">한시적 예외 승인 시만</text>
+  <text x="844" y="286" text-anchor="middle" font-size="9.5" fill="#fca5a5">공용 검색 색인 제외</text>
+
+  <!-- Data Type Technical Control Matrix -->
+  <rect x="348" y="328" width="600" height="162" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="364" y="352" font-size="13" font-weight="700" fill="#60a5fa">② 데이터 유형별 현실적 기술 통제 방향 (시스템 한계 반영)</text>
+
+  <rect x="364" y="366" width="182" height="110" rx="7" fill="#101f38" stroke="#254975"/>
+  <text x="376" y="388" font-size="11.5" font-weight="700" fill="#f1f5f9">정제 텍스트 업무</text>
+  <text x="376" y="406" font-size="10" fill="#94a3b8">FAQ · 업무 매뉴얼</text>
+  <text x="376" y="428" font-size="10.5" fill="#fbbf24">위험: 구버전 답변 잔존</text>
+  <text x="376" y="448" font-size="10.5" fill="#34d399">→ 승인 주체 지정 &amp;</text>
+  <text x="376" y="464" font-size="10.5" fill="#34d399">  색인 갱신 주기 관리</text>
+
+  <rect x="556" y="366" width="186" height="110" rx="7" fill="#101f38" stroke="#254975"/>
+  <text x="568" y="388" font-size="11.5" font-weight="700" fill="#f1f5f9">문서 데이터 (KMS)</text>
+  <text x="568" y="406" font-size="10" fill="#94a3b8">지식·문서관리 자료</text>
+  <text x="568" y="428" font-size="10.5" fill="#fbbf24">위험: 원문 ACL 불일치</text>
+  <text x="568" y="448" font-size="10.5" fill="#34d399">→ 원문 권한 승계 연동</text>
+  <text x="568" y="464" font-size="10.5" fill="#34d399">  또는 승인 범위 분리</text>
+
+  <rect x="752" y="366" width="180" height="110" rx="7" fill="#181926" stroke="#f59e0b"/>
+  <text x="764" y="388" font-size="11.5" font-weight="700" fill="#fde68a">파생 데이터 (RAG)</text>
+  <text x="764" y="406" font-size="10" fill="#94a3b8">벡터 색인 · 청크 · 캐시</text>
+  <text x="764" y="428" font-size="10.5" fill="#fca5a5">한계: 수동 조각 추적 불가</text>
+  <text x="764" y="448" font-size="10.5" fill="#34d399">→ 원자료 메타 연동 &amp;</text>
+  <text x="764" y="464" font-size="10.5" fill="#34d399">  미검증 컬렉션 분리</text>
+
+  <!-- Data Structure Audit Scope -->
+  <rect x="348" y="504" width="600" height="108" rx="9" fill="#0d1b33" stroke="#254975"/>
+  <text x="364" y="528" font-size="12.5" font-weight="700" fill="#a5b4fc">③ 인프라 담당 현황 조사 4대 축 (정책 확정 기초 자료)</text>
+  <text x="364" y="553" font-size="11.5" fill="#e2e8f0">• 저장 위치 (Azure SQL vs On-prem MSSQL)       • 사건 식별 키 (Matter ID 컬럼 유무)</text>
+  <text x="364" y="576" font-size="11.5" fill="#e2e8f0">• 시스템 간 배치·동기화 계보(Lineage) 파악      • 검색 색인 · 외부 SaaS 반출 지점 식별</text>
+  <text x="364" y="598" font-size="10.5" fill="#94a3b8">※ 정책 문구와 실제 시스템 구조 간 간극을 사전에 드러내 구현 가능한 통제 기준 도출</text>
+
+  <!-- RIGHT: 협의체 핵심 조율 이슈 -->
+  <rect x="984" y="96" width="268" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1118" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">협의체 기술 조율 · 로그 원칙</text>
+  <line x1="1002" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1000" y="152" width="236" height="136" rx="9" fill="#0a1528" stroke="#f59e0b"/>
+  <text x="1014" y="176" font-size="12.5" font-weight="700" fill="#fbbf24">1. NDA 일괄 제한 병목 해소</text>
+  <text x="1014" y="198" font-size="11" fill="#cbd5e1">모든 NDA를 최고 등급에 묶으면</text>
+  <text x="1014" y="216" font-size="11" fill="#cbd5e1">예외 승인 폭주·운영 마비 위험</text>
+  <text x="1014" y="242" font-size="11" fill="#34d399">→ 승인 기업용 AI 내 기본 허용,</text>
+  <text x="1014" y="260" font-size="11" fill="#34d399">  고객 명시 금지 건만 예외 통제</text>
+
+  <rect x="1000" y="304" width="236" height="142" rx="9" fill="#0a1528" stroke="#f87171"/>
+  <text x="1014" y="328" font-size="12.5" font-weight="700" fill="#fca5a5">2. 프롬프트 로그 열람 원칙</text>
+  <text x="1014" y="350" font-size="11" fill="#e2e8f0">• 대화 전문 상시 수집·개인 평가</text>
+  <text x="1014" y="368" font-size="11" fill="#fca5a5">  목적 활용 명시적 금지</text>
+  <text x="1014" y="392" font-size="11" fill="#34d399">• 일상 모니터링: 통계·메타데이터</text>
+  <text x="1014" y="412" font-size="11" fill="#cbd5e1">• 원문 열람: 사고 대응·위반 조사 시</text>
+  <text x="1014" y="430" font-size="11" fill="#cbd5e1">  정보장벽 범위 내 최소한으로 제한</text>
+
+  <rect x="1000" y="462" width="236" height="150" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="1014" y="486" font-size="12.5" font-weight="700" fill="#6ee7b7">3. 경계 기반 자율 통제</text>
+  <line x1="1014" y1="496" x2="1220" y2="496" stroke="#1e4b52"/>
+  <text x="1014" y="518" font-size="11" fill="#e2e8f0">사소한 이용마다 사전 문의를</text>
+  <text x="1014" y="536" font-size="11" fill="#e2e8f0">강제하면 Shadow AI를 유발.</text>
+  <text x="1014" y="562" font-size="11.5" font-weight="700" fill="#a7f3d0">승인된 환경 경계 안에서는</text>
+  <text x="1014" y="580" font-size="11.5" font-weight="700" fill="#a7f3d0">자유롭게, 경계 이탈 시만 통제</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#fbbf24">현재 수행 상태</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">인프라 기술 검토</text>
+  <line x1="168" y1="658" x2="168" y2="706" stroke="#1e3a5f"/>
+  <text x="190" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">하이브리드 자산 구조 정리</text>
+  <text x="190" y="695" font-size="11" fill="#94a3b8">Azure SQL + MSSQL 통합 기준·분류 보류</text>
+  <text x="468" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">소유자 이중 지정 설계</text>
+  <text x="468" y="695" font-size="11" fill="#94a3b8">개인(Owner) + 부서(Steward) 연속성 확보</text>
+  <text x="752" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">현실적 AI 통제선 확립</text>
+  <text x="752" y="695" font-size="11" fill="#94a3b8">AI 입력 구분 · RAG 파생 한계 · 로그 원칙</text>
+  <text x="1032" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">정책 수립 진행 중</text>
+  <text x="1032" y="695" font-size="11" fill="#94a3b8">인프라 검토안을 정책 확정 기초 자료 활용</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 본 도식은 거버넌스 협의체 인프라 담당 검토 기준 아키텍처이며, 시스템·도메인 상세 명칭은 일반화되었습니다.</text>
+</svg>

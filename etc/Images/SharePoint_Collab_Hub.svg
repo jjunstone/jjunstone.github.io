@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">WORKPLACE · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">SEC-WP-008 (협업)</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">SharePoint Online 전사 협업 허브 · 정보 구조(IA) 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">분산된 사내 공지·부서 문서함·조직도를 단일 허브로 통합하고, Teams 협업 및 AI 지식 검색(RAG) 연계용 메타데이터·권한 구조 표준화</text>
+
+  <!-- LEFT: 사용자 & 접속 채널 -->
+  <rect x="28" y="96" width="246" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="151" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">사용자 · 접속 채널</text>
+  <line x1="46" y1="136" x2="256" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="214" height="162" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">사용자 그룹 (SSO · MFA)</text>
+  <text x="58" y="200" font-size="11.5" fill="#e2e8f0">• 전사 임직원 (공지·공통 지식)</text>
+  <text x="58" y="222" font-size="11.5" fill="#e2e8f0">• 부서·팀 사용자 (권한별 문서함)</text>
+  <text x="58" y="244" font-size="11.5" fill="#fbbf24">• 외부 자문사 (승인 예외 링크)</text>
+  <line x1="58" y1="262" x2="244" y2="262" stroke="#1e3a5f"/>
+  <text x="58" y="284" font-size="11" fill="#34d399">Entra ID 통합 인증 · 조건부 액세스</text>
+  <text x="58" y="301" font-size="10.5" fill="#94a3b8">부서·직무별 권한 매트릭스 적용</text>
+
+  <rect x="44" y="330" width="214" height="132" rx="9" fill="#0a1528" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="58" y="354" font-size="13" font-weight="700" fill="#a5b4fc">단일 진입 채널</text>
+  <text x="58" y="378" font-size="11.5" fill="#cbd5e1">• Microsoft Teams 채널·탭 통합</text>
+  <text x="58" y="399" font-size="11.5" fill="#cbd5e1">• 사내 웹 브라우저 (허브 포털)</text>
+  <text x="58" y="420" font-size="11.5" fill="#cbd5e1">• 모바일 Teams / SharePoint 앱</text>
+  <text x="58" y="446" font-size="10.5" fill="#94a3b8">문서 작업과 메신저 진입점 단일화</text>
+
+  <rect x="44" y="478" width="214" height="134" rx="9" fill="#0d2630" stroke="#34d399" stroke-width="1.2"/>
+  <text x="58" y="502" font-size="12.5" font-weight="700" fill="#6ee7b7">변화 관리 · 팀별 안착</text>
+  <text x="58" y="524" font-size="11" fill="#e2e8f0">• 부서별 활용 수준 편차 해소</text>
+  <text x="58" y="544" font-size="11" fill="#cbd5e1">• 팀별 맞춤 기능·문서 관리 세션</text>
+  <text x="58" y="564" font-size="11" fill="#cbd5e1">• 추가 라이선스 비용 0원 확산</text>
+  <text x="58" y="592" font-size="10.5" fill="#a7f3d0">→ AI 지식 소스 자산화 기반 확보</text>
+
+  <line x1="274" y1="280" x2="306" y2="280" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: SharePoint Hub + IA + Search/RAG Readiness -->
+  <rect x="310" y="96" width="664" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="642" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">SharePoint Online 협업 허브 · 정보 아키텍처(IA) · AI 검색 준비</text>
+  <line x1="328" y1="136" x2="956" y2="136" stroke="#1e3a5f"/>
+
+  <!-- Hub Components -->
+  <rect x="328" y="150" width="628" height="122" rx="9" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="344" y="174" font-size="13" font-weight="700" fill="#7dd3fc">전사 협업 허브 사이트 (Hub Site)</text>
+
+  <rect x="344" y="188" width="114" height="70" rx="6" fill="#0a162b" stroke="#254975"/>
+  <text x="401" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">공지사항</text>
+  <text x="401" y="232" text-anchor="middle" font-size="10" fill="#94a3b8">전사 공지·소식</text>
+  <text x="401" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">단일 채널화</text>
+
+  <rect x="466" y="188" width="114" height="70" rx="6" fill="#0a162b" stroke="#254975"/>
+  <text x="523" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">부서 문서함</text>
+  <text x="523" y="232" text-anchor="middle" font-size="10" fill="#94a3b8">표준 폴더·권한</text>
+  <text x="523" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">버전 관리</text>
+
+  <rect x="588" y="188" width="114" height="70" rx="6" fill="#0a162b" stroke="#254975"/>
+  <text x="645" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">조직도·연락처</text>
+  <text x="645" y="232" text-anchor="middle" font-size="10" fill="#94a3b8">부서·담당자</text>
+  <text x="645" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">탐색 비용 절감</text>
+
+  <rect x="710" y="188" width="114" height="70" rx="6" fill="#0a162b" stroke="#254975"/>
+  <text x="767" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">업무 매뉴얼</text>
+  <text x="767" y="232" text-anchor="middle" font-size="10" fill="#94a3b8">FAQ · 가이드</text>
+  <text x="767" y="246" text-anchor="middle" font-size="10" fill="#34d399">RAG 지식 원천</text>
+
+  <rect x="832" y="188" width="108" height="70" rx="6" fill="#0a162b" stroke="#254975"/>
+  <text x="886" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">빠른 링크</text>
+  <text x="886" y="232" text-anchor="middle" font-size="10" fill="#94a3b8">사내 주요</text>
+  <text x="886" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">시스템 포털</text>
+
+  <!-- Site Hierarchy + IA -->
+  <rect x="328" y="286" width="628" height="162" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="344" y="310" font-size="13" font-weight="700" fill="#60a5fa">계층형 사이트 구조 및 정보 아키텍처(IA) 표준화</text>
+
+  <rect x="344" y="324" width="178" height="44" rx="6" fill="#13294d" stroke="#38bdf8"/>
+  <text x="433" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0f2fe">전사 허브 사이트</text>
+  <line x1="522" y1="346" x2="548" y2="346" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="552" y="324" width="180" height="44" rx="6" fill="#132240" stroke="#60a5fa"/>
+  <text x="642" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0">본부 · 부서 사이트</text>
+  <line x1="732" y1="346" x2="758" y2="346" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="762" y="324" width="178" height="44" rx="6" fill="#171e3f" stroke="#818cf8"/>
+  <text x="851" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c7d2fe">팀 · 사건/프로젝트 공간</text>
+
+  <rect x="344" y="382" width="142" height="52" rx="6" fill="#0e1b33" stroke="#254975"/>
+  <text x="415" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">IA 구조 표준</text>
+  <text x="415" y="421" text-anchor="middle" font-size="10" fill="#94a3b8">부서별 분류 체계</text>
+  <rect x="495" y="382" width="142" height="52" rx="6" fill="#0e1b33" stroke="#254975"/>
+  <text x="566" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">메타데이터</text>
+  <text x="566" y="421" text-anchor="middle" font-size="10" fill="#94a3b8">검색·필터 최적화</text>
+  <rect x="646" y="382" width="142" height="52" rx="6" fill="#0e1b33" stroke="#254975"/>
+  <text x="717" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">콘텐츠 유형</text>
+  <text x="717" y="421" text-anchor="middle" font-size="10" fill="#94a3b8">사건·행정 문서 분리</text>
+  <rect x="797" y="382" width="143" height="52" rx="6" fill="#0e1b33" stroke="#34d399"/>
+  <text x="868" y="403" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">권한 경계 (ACL)</text>
+  <text x="868" y="421" text-anchor="middle" font-size="10" fill="#a7f3d0">RBAC · 과공유 차단</text>
+
+  <!-- Search & AI Platform Readiness -->
+  <rect x="328" y="464" width="628" height="148" rx="9" fill="url(#greenCardGrad)" stroke="#34d399" stroke-width="1.3"/>
+  <text x="344" y="488" font-size="13" font-weight="700" fill="#6ee7b7">콘텐츠 검색 최적화 및 사내 AI(RAG) 지식 소스 연계 구조</text>
+  <rect x="344" y="504" width="136" height="62" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="412" y="527" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">1. 문서 등록·정비</text>
+  <text x="412" y="546" text-anchor="middle" font-size="10" fill="#94a3b8">부서·매뉴얼 문서함</text>
+  <line x1="480" y1="535" x2="496" y2="535" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <rect x="498" y="504" width="136" height="62" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="566" y="527" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">2. 라벨·메타 태깅</text>
+  <text x="566" y="546" text-anchor="middle" font-size="10" fill="#94a3b8">민감도·부서 구분</text>
+  <line x1="634" y1="535" x2="650" y2="535" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <rect x="652" y="504" width="136" height="62" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="720" y="527" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">3. 검색 색인 반영</text>
+  <text x="720" y="546" text-anchor="middle" font-size="10" fill="#94a3b8">Microsoft Search</text>
+  <line x1="788" y1="535" x2="804" y2="535" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <rect x="806" y="504" width="134" height="62" rx="6" fill="#0a1822" stroke="#38bdf8"/>
+  <text x="873" y="527" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">4. 권한 기반 RAG</text>
+  <text x="873" y="546" text-anchor="middle" font-size="10" fill="#a7f3d0">Copilot·AI 업무지원</text>
+  <text x="344" y="594" font-size="11" fill="#a7f3d0">※ 설계 단계부터 폴더 권한 경계와 민감도 라벨을 결합해 AI 검색 시 비인가 문서 노출 위험 사전 차단</text>
+
+  <line x1="974" y1="350" x2="1004" y2="350" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- RIGHT: M365 통합 & 보안 일체화 -->
+  <rect x="1008" y="96" width="244" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1130" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">M365 연계 · 보안 결합</text>
+  <line x1="1026" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1024" y="152" width="212" height="136" rx="9" fill="#0a1528" stroke="#818cf8"/>
+  <text x="1038" y="176" font-size="13" font-weight="700" fill="#a5b4fc">Microsoft Teams 연동</text>
+  <text x="1038" y="199" font-size="11.5" fill="#cbd5e1">• 팀 채널 ↔ 부서 문서함 연동</text>
+  <text x="1038" y="219" font-size="11.5" fill="#cbd5e1">• 탭을 통한 허브 바로 접근</text>
+  <text x="1038" y="239" font-size="11.5" fill="#cbd5e1">• 실시간 공동 편집·알림</text>
+  <text x="1038" y="266" font-size="10.5" fill="#94a3b8">별도 도구 학습 없는 업무 접점</text>
+
+  <rect x="1024" y="304" width="212" height="142" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="1038" y="328" font-size="13" font-weight="700" fill="#7dd3fc">M365 생태계 연계</text>
+  <text x="1038" y="352" font-size="11.5" fill="#cbd5e1">• Entra ID (SSO · RBAC)</text>
+  <text x="1038" y="372" font-size="11.5" fill="#cbd5e1">• OneDrive / Outlook 연계</text>
+  <text x="1038" y="392" font-size="11.5" fill="#cbd5e1">• Power Automate 승인·이력</text>
+  <text x="1038" y="412" font-size="11.5" fill="#cbd5e1">• Copilot Studio 지식 소스</text>
+  <text x="1038" y="434" font-size="10.5" fill="#94a3b8">보유 M365 기능 최대 활용</text>
+
+  <rect x="1024" y="462" width="212" height="150" rx="9" fill="#211622" stroke="#f87171"/>
+  <text x="1038" y="486" font-size="12.5" font-weight="700" fill="#fca5a5">보안 정책 일체화 (연계)</text>
+  <text x="1038" y="510" font-size="11" fill="#e2e8f0">• Purview 민감도 라벨 적용</text>
+  <text x="1038" y="530" font-size="11" fill="#e2e8f0">• 사건 문서함 외부 공유 차단</text>
+  <text x="1038" y="550" font-size="11" fill="#fbbf24">• Information Barriers</text>
+  <text x="1038" y="568" font-size="11" fill="#fbbf24">  (Ethical Wall) 세그먼트 결합</text>
+  <text x="1038" y="594" font-size="10.5" fill="#94a3b8">→ 우측 DLP/정보장벽 도식 연계</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">핵심 성과</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">협업·지식 통합</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f"/>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">전사 정보 진입점 단일화</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">공지·문서함·조직도 허브 통합</text>
+  <text x="456" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">AI 검색 대비 IA 표준화</text>
+  <text x="456" y="695" font-size="11" fill="#94a3b8">메타데이터·폴더 권한 경계 정비</text>
+  <text x="742" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">추가 비용 없는 확산</text>
+  <text x="742" y="695" font-size="11" fill="#94a3b8">보유 M365 기능 + 팀별 맞춤 안내</text>
+  <text x="1028" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">협업·보안 동시 설계</text>
+  <text x="1028" y="695" font-size="11" fill="#94a3b8">DLP · Ethical Wall과 구조적 결합</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 실제 사내 허브 URL, 부서 사이트명 및 권한 매트릭스 상세는 일반화 표기되었습니다.</text>
+</svg>

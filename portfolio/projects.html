@@ -887,7 +887,7 @@ projectDocuments[2] = [
       '보안 솔루션 접근 통제: 관리자가 솔루션 콘솔에 직접 접속해 사용자 등록(AS-IS) → AD 그룹 멤버십 변경 → PowerShell 스케줄 작업이 그룹 구성원 조회 → 솔루션 관리 환경 반영 → 접근 허용 완료'
     ]},
     { type: 'heading', text: '시스템 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/ADgroup.png' },
+    { type: 'architecture', image: '../etc/Images/AD_Access_Automation.svg' },
     { type: 'flow', steps: ['내부 웹 페이지 (신청자·관리자)', 'MSSQL (신청 이력 · 정책 마스터 · 매핑)', 'PowerShell (자동화 서버 스케줄 작업)', 'AD Group'] },
     { type: 'list', items: [
       'AD Group을 기준으로 각 하위 시스템에 권한 반영이 전파됩니다.',
@@ -926,7 +926,7 @@ JOIN dbo.Policy_Master p ON p.policy_id = m.policy_id
 WHERE m.sync_status = 'APPLIED'
   AND m.end_date <= CAST(GETDATE() AS DATE);`, caption: '정책-사용자 매핑 테이블과 정책 마스터 테이블을 조인해 당일 기준 반영·회수 대상을 각각 조회하는 예시 쿼리 (테이블·컬럼명은 일반화 표기).' },
     { type: 'heading', text: '선행 기반 작업 — AD 계정 관리 및 방화벽 정책 표준화' },
-    { type: 'architecture', image: '../etc/Images/ADaccount.png' },
+    { type: 'architecture', image: '../etc/Images/AD_Account_Lifecycle.svg' },
     { type: 'text', content: '통합 권한 자동화에 앞서, AD 계정 자체의 생성·변경·비활성화 워크플로우와 GPO 보안 정책, 부서별 RBAC 체계를 먼저 정비했습니다. 또한 방화벽 정책 역시 업무 목적별로 재분류하고 명명 규칙(SVC-시스템명-대상그룹-포트)을 표준화하여 AD 그룹과 1:1로 매핑될 수 있는 토대를 마련했습니다.' },
   ]),
   mkDoc(2, '04', [
@@ -1105,7 +1105,7 @@ projectDocuments[5] = [
   ]),
   mkDoc(5, '03', [
     { type: 'heading', text: 'AI Platform — 아키텍처 및 권한 설계' },
-    { type: 'architecture', image: '../etc/Images/AI SUPPORT.png' },
+    { type: 'architecture', image: '../etc/Images/AI_Manual_RAG_Platform.svg' },
     { type: 'list', items: [
       'Azure OpenAI 기반 사내 문서 검색·질의응답 파이프라인 설계',
       'RAG 구조로 사내 문서를 벡터 인덱싱해 환각 최소화',
@@ -1117,7 +1117,7 @@ projectDocuments[5] = [
     { type: 'flow', steps: ['반복 업무 선별', '업무 매뉴얼 작성', '벡터 인덱싱', '질문과 관련된 매뉴얼 검색', '매뉴얼 근거로 답변'] },
     { type: 'text', content: '기존 문서를 그대로 연결하지 않고, **반복해서 들어오는 업무를 기준으로 매뉴얼을 새로 정리**했습니다. 정보가 여러 곳에 흩어져 같은 내용을 매번 다시 확인해야 했던 문제를 줄이고, AI가 근거로 삼는 범위를 **관리할 수 있는 크기로 좁히기** 위해서입니다.' },
     { type: 'heading', text: 'Copilot Studio 챗봇 — 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/Copilotstudio.png' },
+    { type: 'architecture', image: '../etc/Images/Copilot_Studio_Teams.svg' },
     { type: 'list', items: [
       '자주 묻는 사내 IT/총무 문의를 처리하는 챗봇 대화 흐름 및 에이전트 라우팅 설계',
       'Power Automate 연동으로 챗봇이 실제 지원 티켓을 자동 생성하도록 구성',
@@ -1366,7 +1366,7 @@ projectDocuments[6] = [
       '③ IT 자산 신청·반납 및 대장 갱신 자동화: Forms로 접수 창구를 단일화하고, 승인 완료 시 PAD(Power Automate Desktop)가 호출되어 반복적인 자산 대장 갱신 및 로컬 작업을 수행하도록 연결했습니다.',
       '④ Unattended RPA 기반 24/7 무인 실행 환경: Power Automate는 클라우드에서 업무 흐름을 제어하고, 실제 온프레미스 AD나 레거시 화면 조작이 필요한 작업은 담당자 PC 전원 상태와 무관하게 돌아가는 **Unattended RPA 환경**에서 무인 실행되도록 분리 설계했습니다.'
     ]},
-    { type: 'architecture', image: '../etc/Images/ASSET AUTOMATE.png' },
+    { type: 'architecture', image: '../etc/Images/IT_Ops_Automation.svg' },
     { type: 'heading', text: 'Power Automate에서 직접 다룬 핵심 요소' },
     { type: 'table', headers: ['요소', '역할'], rows: [
       ['Trigger', '메일 수신 / Forms 요청 발생 감지'],
@@ -1452,7 +1452,7 @@ projectDocuments[4] = [
       ['보안 (20개)', 'SAM 파일 접근통제, 화면보호기 대기시간·잠금, LAN Manager 인증 수준, 볼륨 암호화, DoS 방어 레지스트리', 'NTLMv2 이상 강제, 화면보호기 10분 이하 및 암호 설정 등'],
     ]},
     { type: 'heading', text: '자동 수집 및 전일 대비 비교 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/ISO.png' },
+    { type: 'architecture', image: '../etc/Images/Windows_ISO_Audit.svg' },
     { type: 'flow', steps: ['Task Scheduler 일일 예약 실행', 'PowerShell 84개 항목 진단', '결과 파일 생성 (JSON/CSV/HTML)', 'Logpresso 자동 수집·정규화', '대시보드 시각화 및 전일 대비 변경 비교 쿼리', '변경 감지 시 자동 메일 발송'] },
     { type: 'text', content: '매일 정해진 시각에 전 서버에서 진단 스크립트가 실행되어 결과를 전송하고, 1시간 뒤 Logpresso 예약 쿼리가 전일 결과와 당일 결과를 대조합니다. 결과값이 달라진 항목은 즉시 **\'변경\'으로 마킹**되어 담당자에게 **알림 메일이 자동 발송**됩니다.' },
     { type: 'heading', text: '진단 깊이 고도화 설계 (시각화보다 탐지 내실화)' },
@@ -1555,7 +1555,7 @@ projectDocuments[10] = [
   ]),
   mkDoc(10, '03', [
     { type: 'heading', text: '시스템 아키텍처 및 정리 기준' },
-    { type: 'architecture', image: '../etc/Images/Data governance.png' },
+    { type: 'architecture', image: '../etc/Images/Data_AI_Governance.svg' },
     { type: 'list', items: [
       '가시성: 클라우드와 온프레미스 자산을 단일 카탈로그로 통합 파악',
       '책임성 및 연속성: 담당자 개인(Owner)과 소속 부서(Steward)를 **이중 지정**하여 인사 이동·퇴사 시에도 책임 공백 방지'
@@ -1642,7 +1642,7 @@ projectDocuments[1] = [
   ]),
   mkDoc(1, '03', [
     { type: 'heading', text: '대표 구축 — 격리 구간 전용 AD Forest 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/Meetingroom.png' },
+    { type: 'architecture', image: '../etc/Images/Meetingroom_AD_Forest.svg' },
     { type: 'flow', steps: ['관리자 PC (지정 관리 대역)', '전용 AD 서버 (격리 구간, Windows Server — AD DS · DNS · GPO · 배포용 공유폴더)', '회의실 공용 PC N대 (전용 도메인 Join)', '지정 공용 계정 로그인'] },
     { type: 'text', content: '사내 업무용 AD는 임직원 개인 계정과 업무 연속성을 다루지만, 공용 PC 전용 AD는 단일 공용 계정, 강한 로컬 로그온 제한, 매일 심야 데이터 삭제 및 강제 종료 등 정반대의 운영 목적을 가지므로 **별도 AD Forest로 완전히 분리**했습니다.' },
     { type: 'list', items: [
@@ -1651,7 +1651,7 @@ projectDocuments[1] = [
       '4중 접근통제: 배포 리소스 공유폴더에 네트워크 방화벽 + OS 방화벽(Windows Defender Firewall) + SMB 공유 권한 + NTFS 권한을 결합 적용했습니다.'
     ]},
     { type: 'heading', text: '별도 운영 개선 — WSUS Upstream–Downstream 패치 배포' },
-    { type: 'architecture', image: '../etc/Images/WSUS.png' },
+    { type: 'architecture', image: '../etc/Images/WSUS_Patch_Ops.svg' },
     { type: 'text', content: 'Microsoft Update로부터 Upstream 서버(WSUS-UP01)가 동기화받고, Upstream이 Downstream 서버(WSUS-DN01)로 업데이트를 전파하며, Downstream이 Pilot 그룹과 운영 PC들에 실제 배포를 담당하는 **이중 구조(Upstream–Downstream)**로 운영합니다.' },
     { type: 'flow', steps: ['Update Synchronization', 'Update Approval', 'Pilot Validation', 'Sequential Deployment', 'Deployment Monitoring'] },
   ]),
@@ -1827,13 +1827,13 @@ projectDocuments[8] = [
   ]),
   mkDoc(8, '03', [
     { type: 'heading', text: 'SharePoint 협업 허브 및 정보 구조(IA) 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/Sharepoint.png' },
+    { type: 'architecture', image: '../etc/Images/SharePoint_Collab_Hub.svg' },
     { type: 'list', items: [
       '공지사항·문서함·조직도를 통합한 허브 사이트를 구성하고, 부서별 사이트와 Teams 채널을 연동해 문서 작업과 커뮤니케이션 진입점을 단일화했습니다.',
       '향후 AI 검색(RAG) 연동을 고려해 문서함의 메타데이터와 폴더 권한 경계를 표준화했습니다.'
     ]},
     { type: 'heading', text: 'Purview DLP 및 Information Barriers(Ethical Wall) 아키텍처' },
-    { type: 'architecture', image: '../etc/Images/DLP.png' },
+    { type: 'architecture', image: '../etc/Images/Purview_DLP_EthicalWall.svg' },
     { type: 'list', items: [
       '민감도 라벨링 및 차등 DLP: 일반 행정 문서와 수임 사건 자료를 라벨 단위로 구분하고, 핵심 사건관리 연동 폴더에는 고객 비밀유지 특성에 맞춰 **가장 엄격한 외부 공유 차단 규칙**을 적용했습니다.',
       'Ethical Wall(정보장벽) 설계: 사건 수임 전 이해충돌 검토 절차에서 확정된 차단 대상자 명단을 기준으로 SharePoint/M365 Information Barriers 세그먼트를 구성해, 과거 상대측 당사자를 대리했던 구성원의 자료 접근을 **시스템 레벨에서 자동 차단**하고 사건 종료 시 세그먼트를 해제하는 절차를 수립했습니다.'

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">AUTOMATION · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">INF-AU-006</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">IT 운영 업무 자동화 · Workflow Orchestration 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">Power Automate를 Workflow Orchestrator로 활용해 요청 접수·결재·Unattended RPA 무인 실행·이력화·알림을 단일 파이프라인으로 통합</text>
+
+  <!-- LEFT: 단일 접수 채널 (Trigger) -->
+  <rect x="28" y="96" width="254" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="155" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">① Trigger (요청·이벤트)</text>
+  <line x1="46" y1="136" x2="264" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="222" height="174" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">Microsoft Forms (표준 창구)</text>
+  <text x="58" y="198" font-size="11" fill="#94a3b8">분산된 메일·문서 양식을 단일화</text>
+  <line x1="58" y1="208" x2="252" y2="208" stroke="#1e3a5f"/>
+  <text x="58" y="230" font-size="11.5" fill="#e2e8f0">• IT 자산 신청 · 반납 요청</text>
+  <text x="58" y="252" font-size="11.5" fill="#e2e8f0">• 단기 인력(인턴) 정책 예외</text>
+  <text x="58" y="274" font-size="11.5" fill="#e2e8f0">• AD 계정 · 보안그룹 요청</text>
+  <text x="58" y="298" font-size="11" fill="#34d399">→ 필수 입력값 강제(Null 오류 방지)</text>
+
+  <rect x="44" y="344" width="222" height="128" rx="9" fill="#0a1528" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="58" y="368" font-size="13" font-weight="700" fill="#a5b4fc">Outlook 메일 트리거</text>
+  <text x="58" y="390" font-size="11.5" fill="#e2e8f0">• 인사 변동(입·퇴사) 안내 메일</text>
+  <text x="58" y="410" font-size="11.5" fill="#cbd5e1">• 메일 본문 자동 파싱·분석</text>
+  <text x="58" y="430" font-size="11.5" fill="#cbd5e1">• 체크리스트 작업 자동 생성</text>
+  <text x="58" y="454" font-size="10.5" fill="#94a3b8">수동 확인·이관 반복 업무 제거</text>
+
+  <rect x="44" y="488" width="222" height="124" rx="9" fill="#0a1426" stroke="#254975"/>
+  <text x="58" y="512" font-size="12.5" font-weight="700" fill="#fbbf24">참여 주체</text>
+  <text x="58" y="536" font-size="11.5" fill="#cbd5e1">• 임직원: Forms 표준 요청 제출</text>
+  <text x="58" y="556" font-size="11.5" fill="#cbd5e1">• 승인권자: Teams/Approval 결재</text>
+  <text x="58" y="576" font-size="11.5" fill="#cbd5e1">• IT 운영팀: 예외·결과 모니터링</text>
+  <text x="58" y="596" font-size="10.5" fill="#94a3b8">구두·개별 메일 임의 처리 근절</text>
+
+  <line x1="282" y1="260" x2="312" y2="260" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: Power Automate Orchestrator + Unattended RPA -->
+  <rect x="316" y="96" width="654" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="643" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">② Process — Power Automate Orchestrator · Unattended RPA 무인 실행</text>
+  <line x1="334" y1="136" x2="952" y2="136" stroke="#1e3a5f"/>
+
+  <!-- 4-Step Flow Pipeline -->
+  <rect x="334" y="150" width="618" height="136" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="350" y="173" font-size="12.5" font-weight="700" fill="#60a5fa">클라우드 Workflow 제어 흐름 (Dynamic Content 매핑 · 조건 분기)</text>
+
+  <rect x="350" y="186" width="136" height="84" rx="7" fill="#101f38" stroke="#254975"/>
+  <text x="418" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">1. 요청 분기</text>
+  <text x="418" y="228" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Condition 판단</text>
+  <text x="418" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">유형별 승인자 라우팅</text>
+  <line x1="486" y1="228" x2="500" y2="228" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="502" y="186" width="136" height="84" rx="7" fill="#142244" stroke="#818cf8"/>
+  <text x="570" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c7d2fe">2. Approval 결재</text>
+  <text x="570" y="228" text-anchor="middle" font-size="10.5" fill="#e2e8f0">승인 / 반려 분기</text>
+  <text x="570" y="246" text-anchor="middle" font-size="10" fill="#fca5a5">반려 시 즉시 종료·안내</text>
+  <line x1="638" y1="228" x2="652" y2="228" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="654" y="186" width="136" height="84" rx="7" fill="#0d2630" stroke="#34d399"/>
+  <text x="722" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6ee7b7">3. 무인 실행 호출</text>
+  <text x="722" y="228" text-anchor="middle" font-size="10.5" fill="#e2e8f0">Unattended PAD</text>
+  <text x="722" y="246" text-anchor="middle" font-size="10" fill="#a7f3d0">AD · 자산 대장 갱신</text>
+  <line x1="790" y1="228" x2="804" y2="228" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <rect x="806" y="186" width="132" height="84" rx="7" fill="#101f38" stroke="#38bdf8"/>
+  <text x="872" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7dd3fc">4. 이력·알림</text>
+  <text x="872" y="228" text-anchor="middle" font-size="10.5" fill="#cbd5e1">SharePoint 적재</text>
+  <text x="872" y="246" text-anchor="middle" font-size="10" fill="#cbd5e1">Teams 실시간 공유</text>
+
+  <!-- Unattended RPA Separation Architecture -->
+  <rect x="334" y="302" width="618" height="148" rx="9" fill="url(#greenCardGrad)" stroke="#34d399" stroke-width="1.4"/>
+  <text x="350" y="326" font-size="13.5" font-weight="700" fill="#6ee7b7">Unattended RPA (24/7 무인 실행 런타임 분리 설계)</text>
+  <text x="350" y="347" font-size="11.5" fill="#cbd5e1">초기 Attended 방식의 한계(담당자 퇴근·PC 잠금 시 Flow 실패)를 전용 무인 실행 환경으로 해소</text>
+
+  <rect x="350" y="362" width="186" height="72" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="443" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">단기 인력 정책 예외</text>
+  <text x="443" y="404" text-anchor="middle" font-size="10.5" fill="#a7f3d0">승인 후 대상 PC·계정</text>
+  <text x="443" y="420" text-anchor="middle" font-size="10.5" fill="#94a3b8">상태 자동 변경·기록</text>
+
+  <rect x="548" y="362" width="186" height="72" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="641" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">IT 자산 대장 자동 갱신</text>
+  <text x="641" y="404" text-anchor="middle" font-size="10.5" fill="#a7f3d0">승인 건 PAD 자동 반영</text>
+  <text x="641" y="420" text-anchor="middle" font-size="10.5" fill="#94a3b8">레거시 대장·로컬 작업</text>
+
+  <rect x="746" y="362" width="190" height="72" rx="6" fill="#0a1822" stroke="#10b981"/>
+  <text x="841" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">입·퇴사 작업 자동 생성</text>
+  <text x="841" y="404" text-anchor="middle" font-size="10.5" fill="#a7f3d0">인사 메일 본문 파싱 →</text>
+  <text x="841" y="420" text-anchor="middle" font-size="10.5" fill="#94a3b8">SharePoint 리스트 등록</text>
+
+  <!-- Runtime Troubleshooting Matrix -->
+  <rect x="334" y="466" width="618" height="146" rx="9" fill="#0a1426" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="350" y="490" font-size="13" font-weight="700" fill="#fbbf24">Flow Run History 기반 Connector·런타임 트러블슈팅 체계</text>
+
+  <rect x="350" y="504" width="188" height="92" rx="6" fill="#181926" stroke="#d97706"/>
+  <text x="362" y="525" font-size="11.5" font-weight="700" fill="#fca5a5">Invalid Connection</text>
+  <text x="362" y="545" font-size="10.5" fill="#cbd5e1">토큰 만료·암호 변경 감지</text>
+  <text x="362" y="563" font-size="10.5" fill="#34d399">→ 재인증 및 전용 서비스</text>
+  <text x="362" y="579" font-size="10.5" fill="#34d399">  계정 분리 적용</text>
+
+  <rect x="548" y="504" width="188" height="92" rx="6" fill="#181926" stroke="#d97706"/>
+  <text x="560" y="525" font-size="11.5" font-weight="700" fill="#fbbf24">Unauthorized</text>
+  <text x="560" y="545" font-size="10.5" fill="#cbd5e1">SharePoint·커넥터 권한 부족</text>
+  <text x="560" y="563" font-size="10.5" fill="#34d399">→ Contribute 등 최소 필요</text>
+  <text x="560" y="579" font-size="10.5" fill="#34d399">  권한 사전 매핑 표준화</text>
+
+  <rect x="746" y="504" width="190" height="92" rx="6" fill="#181926" stroke="#d97706"/>
+  <text x="758" y="525" font-size="11.5" font-weight="700" fill="#7dd3fc">Dynamic Inputs Error</text>
+  <text x="758" y="545" font-size="10.5" fill="#cbd5e1">미입력(Null)·포맷 변화</text>
+  <text x="758" y="563" font-size="10.5" fill="#34d399">→ Condition 및 기본값</text>
+  <text x="758" y="579" font-size="10.5" fill="#34d399">  방어 로직 보완</text>
+
+  <line x1="970" y1="260" x2="1000" y2="260" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- RIGHT: ③ Result (이력화 · 알림 · 감사) -->
+  <rect x="1004" y="96" width="248" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1128" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">③ Result (이력·알림)</text>
+  <line x1="1022" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1020" y="152" width="216" height="134" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="1034" y="176" font-size="13" font-weight="700" fill="#7dd3fc">SharePoint 중앙 이력화</text>
+  <text x="1034" y="199" font-size="11.5" fill="#cbd5e1">• 요청 내역·승인자·처리 결과</text>
+  <text x="1034" y="219" font-size="11.5" fill="#cbd5e1">  실시간 리스트 자동 적재</text>
+  <text x="1034" y="242" font-size="11" fill="#34d399">• 담당자 개별 엑셀·메모 제거</text>
+  <text x="1034" y="262" font-size="10.5" fill="#94a3b8">• 감사 추적 근거 상시 보존</text>
+
+  <rect x="1020" y="302" width="216" height="134" rx="9" fill="#0a1528" stroke="#818cf8"/>
+  <text x="1034" y="326" font-size="13" font-weight="700" fill="#a5b4fc">Microsoft Teams 알림</text>
+  <text x="1034" y="349" font-size="11.5" fill="#cbd5e1">• 처리 완료 결과 자동 회신</text>
+  <text x="1034" y="369" font-size="11.5" fill="#fca5a5">• Flow 실패·예외 상황 실시간</text>
+  <text x="1034" y="388" font-size="11.5" fill="#fca5a5">  담당팀 채널 경보 공유</text>
+  <text x="1034" y="414" font-size="10.5" fill="#94a3b8">누락·지연 없는 투명한 공유</text>
+
+  <rect x="1020" y="452" width="216" height="160" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="1034" y="476" font-size="12.5" font-weight="700" fill="#6ee7b7">Before → After 전환</text>
+  <line x1="1034" y1="486" x2="1220" y2="486" stroke="#1e4b52"/>
+  <text x="1034" y="508" font-size="11" fill="#94a3b8">개별 메일·수작업 확인</text>
+  <text x="1034" y="526" font-size="11.5" font-weight="700" fill="#e2e8f0">→ Forms·메일 자동 Trigger</text>
+  <text x="1034" y="550" font-size="11" fill="#94a3b8">PC 꺼지면 중단되는 수동 처리</text>
+  <text x="1034" y="568" font-size="11.5" font-weight="700" fill="#6ee7b7">→ 24/7 Unattended 무인 실행</text>
+  <text x="1034" y="592" font-size="11" fill="#a7f3d0">→ 결재 근거 · 이력 자동 누적</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">핵심 설계 원칙</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">지속 가능한 자동화</text>
+  <line x1="168" y1="658" x2="168" y2="706" stroke="#1e3a5f"/>
+  <text x="190" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Workflow Orchestrator</text>
+  <text x="190" y="695" font-size="11" fill="#94a3b8">단순 알림이 아닌 E2E 프로세스 제어</text>
+  <text x="466" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">실행 환경 독립성 확보</text>
+  <text x="466" y="695" font-size="11" fill="#94a3b8">Unattended RPA로 야간·휴일 무중단 처리</text>
+  <text x="752" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">단일 표준 접수 창구</text>
+  <text x="752" y="695" font-size="11" fill="#94a3b8">Forms 표준 입력 + SharePoint 이력화</text>
+  <text x="1028" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">지속적 예외 운영</text>
+  <text x="1028" y="695" font-size="11" fill="#94a3b8">Run History 기반 커넥터·입력값 개선</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 사내 양식명, 서비스 계정, SharePoint 리스트명 및 Teams 채널 등 민감 정보는 일반화 표기되었습니다.</text>
+</svg>

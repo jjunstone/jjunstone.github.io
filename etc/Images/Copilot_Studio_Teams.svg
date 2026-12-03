@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"/>
+      <stop offset="50%" stop-color="#0b1529"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"/>
+      <stop offset="100%" stop-color="#0c172c"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"/>
+      <stop offset="100%" stop-color="#0e1e38"/>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"/>
+      <stop offset="100%" stop-color="#0b1f26"/>
+    </linearGradient>
+    <linearGradient id="amberCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2217"/>
+      <stop offset="100%" stop-color="#191926"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"/>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#34d399">COPILOT STUDIO · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"/>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">INF-AI-005 (챗봇)</text>
+  <text x="640" y="46" text-anchor="middle" font-size="22.5" font-weight="700" fill="#f8fafc">Copilot Studio 사내 지원 챗봇 · Teams 사이드바 연계 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">Teams 사이드바 단일 접점 · 의도 기반 토픽 라우팅 · SharePoint 승인 매뉴얼 검색 · Power Automate 티켓 자동 생성 파이프라인</text>
+
+  <!-- LEFT: 접점 채널 -->
+  <rect x="28" y="96" width="244" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="150" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">사용자 · 업무 접점</text>
+  <line x1="46" y1="136" x2="254" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="44" y="152" width="212" height="148" rx="9" fill="#0a1528" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#a5b4fc">Microsoft Teams 사이드바</text>
+  <text x="58" y="198" font-size="11.5" fill="#e2e8f0">• 전 직원 상시 실행 메신저 내</text>
+  <text x="58" y="216" font-size="11.5" fill="#e2e8f0">  사이드바 앱으로 직접 배포</text>
+  <text x="58" y="238" font-size="11.5" fill="#34d399">• 별도 사이트 접속 장벽 제거</text>
+  <text x="58" y="258" font-size="11" fill="#cbd5e1">• 데스크톱 · 모바일 동시 지원</text>
+  <text x="58" y="282" font-size="10.5" fill="#94a3b8">기존 웹 헬프데스크 저활용 해소</text>
+
+  <rect x="44" y="316" width="212" height="148" rx="9" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="58" y="340" font-size="13" font-weight="700" fill="#7dd3fc">주요 문의 도메인</text>
+  <text x="58" y="364" font-size="11.5" fill="#cbd5e1">• IT 지원 (VPN · 프린터 · 계정)</text>
+  <text x="58" y="385" font-size="11.5" fill="#cbd5e1">• 총무 · 행정 (복리후생 · 시설)</text>
+  <text x="58" y="406" font-size="11.5" fill="#cbd5e1">• 개인 일정 · 메일 조회</text>
+  <text x="58" y="427" font-size="11.5" fill="#fbbf24">• 비업무시간(야간·주말) 1차 대응</text>
+  <text x="58" y="449" font-size="10.5" fill="#94a3b8">자연어 입력 즉시 토픽 분기</text>
+
+  <rect x="44" y="480" width="212" height="132" rx="9" fill="#0d2630" stroke="#34d399"/>
+  <text x="58" y="504" font-size="12.5" font-weight="700" fill="#6ee7b7">인증 · 보안 경계</text>
+  <text x="58" y="527" font-size="11" fill="#e2e8f0">• Entra ID SSO 자동 인증</text>
+  <text x="58" y="547" font-size="11" fill="#cbd5e1">• 로그인 세션 위임 토큰 전달</text>
+  <text x="58" y="567" font-size="11" fill="#cbd5e1">• 조건부 액세스 · MFA 연동</text>
+  <text x="58" y="592" font-size="10.5" fill="#a7f3d0">권한 범위 외 데이터 원천 차단</text>
+
+  <line x1="272" y1="226" x2="304" y2="226" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER: Copilot Studio 6-Step Pipeline + Integration Matrix -->
+  <rect x="308" y="96" width="676" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="646" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">Copilot Studio 대화 처리 파이프라인 &amp; Power Automate 액션 연계</text>
+  <line x1="326" y1="136" x2="966" y2="136" stroke="#1e3a5f"/>
+
+  <!-- 6-Step Horizontal Pipeline -->
+  <rect x="326" y="150" width="640" height="146" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="342" y="173" font-size="12.5" font-weight="700" fill="#60a5fa">AdaptiveDialog 기반 6단계 처리 흐름 (피드백 기반 지속 개선)</text>
+
+  <rect x="340" y="188" width="94" height="94" rx="6" fill="#101f38" stroke="#254975"/>
+  <text x="387" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">1. 질문 입력</text>
+  <text x="387" y="230" text-anchor="middle" font-size="10" fill="#cbd5e1">자연어 질의</text>
+  <text x="387" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">세션 컨텍스트</text>
+  <line x1="434" y1="235" x2="444" y2="235" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+  <rect x="446" y="188" width="94" height="94" rx="6" fill="#101f38" stroke="#38bdf8"/>
+  <text x="493" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">2. 의도 분기</text>
+  <text x="493" y="230" text-anchor="middle" font-size="10" fill="#e2e8f0">토픽·카테고리</text>
+  <text x="493" y="246" text-anchor="middle" font-size="10" fill="#cbd5e1">하위 에이전트</text>
+  <line x1="540" y1="235" x2="550" y2="235" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+  <rect x="552" y="188" width="96" height="94" rx="6" fill="#141e42" stroke="#818cf8"/>
+  <text x="600" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#c7d2fe">3. 지식 검색</text>
+  <text x="600" y="230" text-anchor="middle" font-size="10" fill="#e2e8f0">SharePoint</text>
+  <text x="600" y="246" text-anchor="middle" font-size="10" fill="#a5b4fc">승인 매뉴얼만</text>
+  <line x1="648" y1="235" x2="658" y2="235" stroke="#818cf8" stroke-width="1.4" marker-end="url(#arrowPurple)"/>
+
+  <rect x="660" y="188" width="94" height="94" rx="6" fill="#141e42" stroke="#818cf8"/>
+  <text x="707" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#c7d2fe">4. 응답 생성</text>
+  <text x="707" y="230" text-anchor="middle" font-size="10" fill="#e2e8f0">근거 문서 요약</text>
+  <text x="707" y="246" text-anchor="middle" font-size="10" fill="#fca5a5">추론·환각 차단</text>
+  <line x1="754" y1="235" x2="764" y2="235" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowGreen)"/>
+
+  <rect x="766" y="188" width="96" height="94" rx="6" fill="#0d2630" stroke="#34d399"/>
+  <text x="814" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">5. 액션 실행</text>
+  <text x="814" y="230" text-anchor="middle" font-size="10" fill="#e2e8f0">Power Automate</text>
+  <text x="814" y="246" text-anchor="middle" font-size="10" fill="#a7f3d0">티켓 자동 생성</text>
+  <line x1="862" y1="235" x2="872" y2="235" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowGreen)"/>
+
+  <rect x="874" y="188" width="82" height="94" rx="6" fill="#101f38" stroke="#38bdf8"/>
+  <text x="915" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">6. 회신</text>
+  <text x="915" y="230" text-anchor="middle" font-size="10" fill="#cbd5e1">근거 링크</text>
+  <text x="915" y="246" text-anchor="middle" font-size="10" fill="#cbd5e1">접수 안내</text>
+
+  <!-- Middle: Knowledge & Connectors -->
+  <rect x="326" y="312" width="640" height="162" rx="9" fill="#0a1426" stroke="#254975"/>
+  <text x="342" y="336" font-size="13" font-weight="700" fill="#93c5fd">지식 소스 · 워크플로우 · M365 연동 구성</text>
+
+  <rect x="342" y="352" width="194" height="106" rx="7" fill="#101f38" stroke="#38bdf8"/>
+  <text x="356" y="375" font-size="12" font-weight="700" fill="#7dd3fc">지식 소스 (SharePoint)</text>
+  <text x="356" y="397" font-size="11" fill="#cbd5e1">• 승인된 IT·총무 매뉴얼</text>
+  <text x="356" y="416" font-size="11" fill="#cbd5e1">• 사내 규정 · FAQ 가이드</text>
+  <text x="356" y="438" font-size="10.5" fill="#34d399">moderationLevel: High</text>
+
+  <rect x="548" y="352" width="196" height="106" rx="7" fill="#0d2630" stroke="#34d399"/>
+  <text x="562" y="375" font-size="12" font-weight="700" fill="#6ee7b7">Power Automate 액션</text>
+  <text x="562" y="397" font-size="11" fill="#e2e8f0">• 미해결 문의 지원 티켓</text>
+  <text x="562" y="416" font-size="11" fill="#e2e8f0">  자동 생성·담당팀 배정</text>
+  <text x="562" y="438" font-size="10.5" fill="#a7f3d0">• 위임 토큰 Graph API 호출</text>
+
+  <rect x="756" y="352" width="196" height="106" rx="7" fill="#171e3f" stroke="#818cf8"/>
+  <text x="770" y="375" font-size="12" font-weight="700" fill="#c7d2fe">M365 서비스 연동</text>
+  <text x="770" y="397" font-size="11" fill="#cbd5e1">• Entra ID 사용자 세션</text>
+  <text x="770" y="416" font-size="11" fill="#cbd5e1">• Outlook · Calendar 조회</text>
+  <text x="770" y="438" font-size="10.5" fill="#a5b4fc">• Teams 알림 카드 회신</text>
+
+  <!-- Bottom: Deployment & Improvement Cycle -->
+  <rect x="326" y="490" width="640" height="122" rx="9" fill="#0d1b33" stroke="#254975"/>
+  <text x="342" y="514" font-size="12.5" font-weight="700" fill="#fbbf24">배포 및 품질 고도화 운영 루프</text>
+  <rect x="342" y="530" width="114" height="64" rx="6" fill="#0a1528" stroke="#254975"/>
+  <text x="399" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">01 설계</text>
+  <text x="399" y="573" text-anchor="middle" font-size="10" fill="#94a3b8">토픽·분기 정의</text>
+  <rect x="466" y="530" width="114" height="64" rx="6" fill="#0a1528" stroke="#254975"/>
+  <text x="523" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">02 사전 검증</text>
+  <text x="523" y="573" text-anchor="middle" font-size="10" fill="#94a3b8">대표 질의 테스트</text>
+  <rect x="590" y="530" width="114" height="64" rx="6" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="647" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">03 Teams 배포</text>
+  <text x="647" y="573" text-anchor="middle" font-size="10" fill="#cbd5e1">사이드바 단일화</text>
+  <rect x="714" y="530" width="114" height="64" rx="6" fill="#0a1528" stroke="#254975"/>
+  <text x="771" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#f1f5f9">04 모니터링</text>
+  <text x="771" y="573" text-anchor="middle" font-size="10" fill="#94a3b8">사용량·오류 추적</text>
+  <rect x="838" y="530" width="114" height="64" rx="6" fill="#0d2630" stroke="#34d399"/>
+  <text x="895" y="553" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">05 지속 보강</text>
+  <text x="895" y="573" text-anchor="middle" font-size="10" fill="#a7f3d0">매뉴얼·시나리오</text>
+
+  <line x1="984" y1="280" x2="1014" y2="280" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- RIGHT: 운영·감사·거버넌스 -->
+  <rect x="1018" y="96" width="234" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"/>
+  <text x="1135" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">운영 · 거버넌스</text>
+  <line x1="1036" y1="136" x2="1234" y2="136" stroke="#1e3a5f"/>
+
+  <rect x="1034" y="152" width="202" height="106" rx="8" fill="#0a1528" stroke="#38bdf8"/>
+  <text x="1048" y="176" font-size="12.5" font-weight="700" fill="#7dd3fc">시나리오 버전 관리</text>
+  <text x="1048" y="198" font-size="11" fill="#cbd5e1">• 토픽 변경 이력 관리</text>
+  <text x="1048" y="218" font-size="11" fill="#cbd5e1">• 부서별 요청 반영 배포</text>
+  <text x="1048" y="238" font-size="11" fill="#94a3b8">• 응답 품질 회귀 점검</text>
+
+  <rect x="1034" y="274" width="202" height="106" rx="8" fill="#0a1528" stroke="#818cf8"/>
+  <text x="1048" y="298" font-size="12.5" font-weight="700" fill="#a5b4fc">사용 통계 · 모니터링</text>
+  <text x="1048" y="320" font-size="11" fill="#cbd5e1">• 도메인별 질의 빈도 분석</text>
+  <text x="1048" y="340" font-size="11" fill="#cbd5e1">• 미응답·이관 패턴 파악</text>
+  <text x="1048" y="360" font-size="11" fill="#94a3b8">• 신규 매뉴얼 보완 근거</text>
+
+  <rect x="1034" y="396" width="202" height="106" rx="8" fill="#0a1528" stroke="#f59e0b"/>
+  <text x="1048" y="420" font-size="12.5" font-weight="700" fill="#fbbf24">티켓 자동화 연계</text>
+  <text x="1048" y="442" font-size="11" fill="#cbd5e1">• 1차 답변 후 미해결 시</text>
+  <text x="1048" y="462" font-size="11" fill="#cbd5e1">  즉시 지원 티켓 자동 등록</text>
+  <text x="1048" y="482" font-size="11" fill="#94a3b8">• 반복 응대 부담 완화</text>
+
+  <rect x="1034" y="518" width="202" height="94" rx="8" fill="#0d2630" stroke="#34d399"/>
+  <text x="1048" y="542" font-size="12" font-weight="700" fill="#6ee7b7">Purview 감사 · DLP</text>
+  <text x="1048" y="564" font-size="11" fill="#e2e8f0">• Bot 관리 활동 감사 추적</text>
+  <text x="1048" y="584" font-size="11" fill="#a7f3d0">• 외부 AI 반출 경로 제한</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#34d399">도입 효과</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">접근성·자동화</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f"/>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">24/7 상시 1차 응대</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">야간·공휴일·주말에도 즉시 매뉴얼 응답</text>
+  <text x="456" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Teams 사이드바 단일화</text>
+  <text x="456" y="695" font-size="11" fill="#94a3b8">접근 경로 단순화로 실질 사용률 개선</text>
+  <text x="744" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">티켓 생성 자동 연계</text>
+  <text x="744" y="695" font-size="11" fill="#94a3b8">IT/총무 단순 반복 응대 부담 경감</text>
+  <text x="1032" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">안전한 권한·지식 경계</text>
+  <text x="1032" y="695" font-size="11" fill="#94a3b8">위임 권한 + 승인 문서 근거 전용 응답</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 사내 봇 ID, 토픽 트리거 상세 및 SharePoint 지식 소스 경로 등 민감 정보는 일반화 표기되었습니다.</text>
+</svg>
