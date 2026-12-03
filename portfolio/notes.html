@@ -1139,6 +1139,7 @@
 
           <div class="controls-right">
             <select class="ctrl-select" id="sortSelect" aria-label="정렬 기준">
+              <option value="mixed">Mixed sectors</option>
               <option value="recent">Most recent</option>
               <option value="oldest">Oldest</option>
               <option value="title">Alphabetical</option>
@@ -1334,7 +1335,7 @@
     var filteredNotes = [];
     var activeGroup = "ALL";     // ALL | TECH | INSIGHT
     var activeLabel = "ALL";     // ALL | label name
-    var sortMode = "recent";     // recent | oldest | title
+    var sortMode = "mixed";      // mixed | recent | oldest | title
     var visibleLimit = PAGE_STEP;
     var expandedIssueNum = null;
     var currentModalList = [];
@@ -1815,6 +1816,39 @@
       return wrap;
     }
 
+    function getSectorMixedNotes(notes){
+      var sorted = notes.slice().sort(function(a, b){
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+      var groups = [];
+
+      for (var i = 0; i < sorted.length; i++) {
+        var category = primaryCategory(sorted[i]);
+        var group = null;
+        for (var j = 0; j < groups.length; j++) {
+          if (groups[j].category === category) { group = groups[j]; break; }
+        }
+        if (!group) {
+          group = { category: category, notes: [] };
+          groups.push(group);
+        }
+        group.notes.push(sorted[i]);
+      }
+
+      var mixed = [];
+      var hasMore = true;
+      while (hasMore) {
+        hasMore = false;
+        for (var k = 0; k < groups.length; k++) {
+          if (groups[k].notes.length) {
+            mixed.push(groups[k].notes.shift());
+            hasMore = true;
+          }
+        }
+      }
+      return mixed;
+    }
+
     function renderFeatured(){
       featuredGrid.innerHTML = "";
       if (!allNotes.length) {
@@ -1823,15 +1857,16 @@
       }
       featuredGrid.hidden = false;
 
-      // Pick the newest article with thumbnail for center hero (or newest overall)
+      // Pick a sector-balanced sequence, keeping the original GitHub dates on each note.
+      var displayNotes = getSectorMixedNotes(allNotes);
       var heroIdx = 0;
-      for (var i = 0; i < Math.min(allNotes.length, 10); i++) {
-        if (allNotes[i].thumbnail) { heroIdx = i; break; }
+      for (var i = 0; i < Math.min(displayNotes.length, 10); i++) {
+        if (displayNotes[i].thumbnail) { heroIdx = i; break; }
       }
-      var heroNote = allNotes[heroIdx];
+      var heroNote = displayNotes[heroIdx];
       var rest = [];
-      for (var j = 0; j < allNotes.length && rest.length < 5; j++) {
-        if (j !== heroIdx) rest.push(allNotes[j]);
+      for (var j = 0; j < displayNotes.length && rest.length < 5; j++) {
+        if (j !== heroIdx) rest.push(displayNotes[j]);
       }
 
       var colLeft = document.createElement("div");
@@ -1964,7 +1999,9 @@
         filteredNotes.push(n);
       }
 
-      if (sortMode === "oldest") {
+      if (sortMode === "mixed") {
+        filteredNotes = getSectorMixedNotes(filteredNotes);
+      } else if (sortMode === "oldest") {
         filteredNotes.sort(function(a, b){ return new Date(a.createdAt) - new Date(b.createdAt); });
       } else if (sortMode === "title") {
         filteredNotes.sort(function(a, b){ return cleanTitleText(a.title).localeCompare(cleanTitleText(b.title), "ko"); });
