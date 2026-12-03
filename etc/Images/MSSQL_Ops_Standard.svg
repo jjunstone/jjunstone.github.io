@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"></stop>
+      <stop offset="50%" stop-color="#0b1529"></stop>
+      <stop offset="100%" stop-color="#091324"></stop>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"></stop>
+      <stop offset="100%" stop-color="#0c172c"></stop>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"></stop>
+      <stop offset="100%" stop-color="#0e1e38"></stop>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"></stop>
+      <stop offset="100%" stop-color="#0b1f26"></stop>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"></path>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"></path>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"></rect>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">DATABASE · COMPLETED</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"></rect>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">DB-OPS-013</text>
+  <text x="640" y="46" text-anchor="middle" font-size="23" font-weight="700" fill="#f8fafc">MSSQL 운영 표준화 · 이중 감사 · 성능·권한 개선 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">원천 DB 동기화 시차 기반 배치 설계, 이중 감사(Audit) 표준, 실행 계획 인덱스 튜닝 및 Linked Server 최소 권한 정비</text>
+
+  <rect x="28" y="96" width="276" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="166" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">원천 DB 연동 · 아키텍처 차용</text>
+  <line x1="46" y1="136" x2="286" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="44" y="152" width="244" height="136" rx="9" fill="#0a1528" stroke="#6366f1" stroke-width="1.3"></rect>
+  <text x="60" y="176" font-size="13" font-weight="700" fill="#a5b4fc">인접 원천 기간계 DB</text>
+  <text x="60" y="198" font-size="11.5" fill="#cbd5e1">• 인사 · 조직 마스터 DB</text>
+  <text x="60" y="218" font-size="11.5" fill="#cbd5e1">• 핵심 업무 · 회계 시스템 DB</text>
+  <line x1="60" y1="234" x2="272" y2="234" stroke="#312e81"></line>
+  <text x="60" y="255" font-size="11" font-weight="600" fill="#c7d2fe">정기 데이터 동기화 배치 (Sync)</text>
+  <text x="60" y="273" font-size="10.5" fill="#94a3b8">원천 → 관리 DB 간 시차(Latency) 존재</text>
+
+  <rect x="44" y="304" width="244" height="148" rx="9" fill="#0a1a26" stroke="#38bdf8" stroke-width="1.2"></rect>
+  <text x="60" y="328" font-size="12.5" font-weight="700" fill="#7dd3fc">동기화 시차 반영 스케줄 설계</text>
+  <line x1="60" y1="338" x2="272" y2="338" stroke="#1e3a5f"></line>
+  <rect x="60" y="350" width="212" height="28" rx="5" fill="#122746"></rect>
+  <text x="166" y="368" text-anchor="middle" font-size="11" fill="#e2e8f0">T0: 원천 기간계 DB 동기화 배치</text>
+  <line x1="166" y1="378" x2="166" y2="394" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"></line>
+  <rect x="60" y="396" width="212" height="28" rx="5" fill="#0d3138" stroke="#34d399"></rect>
+  <text x="166" y="414" text-anchor="middle" font-size="11" font-weight="600" fill="#6ee7b7">T1 (완료 후): 후속 프로시저·자동화</text>
+  <text x="166" y="442" text-anchor="middle" font-size="10.5" fill="#94a3b8">이전 데이터(Stale Data) 참조 원천 차단</text>
+
+  <rect x="44" y="468" width="244" height="142" rx="9" fill="#0a1426" stroke="#254975" stroke-width="1.2"></rect>
+  <text x="60" y="492" font-size="12.5" font-weight="700" fill="#34d399">기존 구조 차용 (Reuse · 최소 설계)</text>
+  <line x1="60" y1="502" x2="272" y2="502" stroke="#1e3a5f"></line>
+  <text x="60" y="524" font-size="11.5" fill="#cbd5e1">• 사내 기존 인증 세션 구조 그대로 차용</text>
+  <text x="60" y="544" font-size="11.5" fill="#cbd5e1">• 사용자·부서 공통 View 재사용</text>
+  <text x="60" y="564" font-size="11.5" fill="#cbd5e1">• 중복 마스터 테이블 생성 배제</text>
+  <text x="60" y="586" font-size="11" fill="#94a3b8">→ 전사 정합성 유지 · 유지보수 최소화</text>
+
+  <line x1="304" y1="240" x2="338" y2="240" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"></line>
+  <line x1="304" y1="538" x2="338" y2="538" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowGreen)"></line>
+
+  <rect x="342" y="96" width="540" height="532" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.4"></rect>
+  <text x="612" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">신규 관리 DB — 이중 감사(Audit) 표준 &amp; 네이티브 알림</text>
+  <line x1="362" y1="136" x2="862" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="362" y="152" width="500" height="304" rx="10" fill="url(#accentCardGrad)" stroke="#60a5fa" stroke-width="1.4"></rect>
+  <text x="380" y="177" font-size="13.5" font-weight="700" fill="#7dd3fc">이중 감사(Dual Audit) 데이터 아키텍처</text>
+
+  <rect x="380" y="192" width="464" height="108" rx="8" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"></rect>
+  <text x="396" y="214" font-size="12.5" font-weight="700" fill="#f1f5f9">① 행(Row) 단위 감사 메타 컬럼 — 전 운영 테이블 표준 필수</text>
+  <text x="396" y="234" font-size="11" fill="#94a3b8">예: dbo.Policy_Master / Minimal Normalized Schema</text>
+  <rect x="396" y="246" width="102" height="38" rx="5" fill="#13294d" stroke="#38bdf8"></rect>
+  <text x="447" y="269" text-anchor="middle" font-size="11" font-weight="600" fill="#e0f2fe">created_by</text>
+  <rect x="506" y="246" width="102" height="38" rx="5" fill="#13294d" stroke="#38bdf8"></rect>
+  <text x="557" y="269" text-anchor="middle" font-size="11" font-weight="600" fill="#e0f2fe">created_at</text>
+  <rect x="616" y="246" width="102" height="38" rx="5" fill="#13294d" stroke="#38bdf8"></rect>
+  <text x="667" y="269" text-anchor="middle" font-size="11" font-weight="600" fill="#e0f2fe">updated_by</text>
+  <rect x="726" y="246" width="102" height="38" rx="5" fill="#13294d" stroke="#38bdf8"></rect>
+  <text x="777" y="269" text-anchor="middle" font-size="11" font-weight="600" fill="#e0f2fe">updated_at</text>
+
+  <line x1="612" y1="300" x2="612" y2="322" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"></line>
+  <text x="626" y="315" font-size="10.5" fill="#93c5fd">모든 INSERT / UPDATE / DELETE 이력 적재</text>
+
+  <rect x="380" y="326" width="464" height="114" rx="8" fill="#0c172e" stroke="#818cf8" stroke-width="1.3"></rect>
+  <text x="396" y="348" font-size="12.5" font-weight="700" fill="#c7d2fe">② 독립 통합 감사 로그 테이블 (Audit_Change_Log)</text>
+  <text x="396" y="368" font-size="11" fill="#cbd5e1">최종 상태뿐 아니라 변경 이력 전체와 실제 실행 SQL을 추적</text>
+  <rect x="396" y="380" width="140" height="44" rx="5" fill="#171e3f" stroke="#6366f1"></rect>
+  <text x="466" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">대상·작업 유형</text>
+  <text x="466" y="415" text-anchor="middle" font-size="10" fill="#a5b4fc">target_ref · action_type</text>
+  <rect x="544" y="380" width="140" height="44" rx="5" fill="#171e3f" stroke="#6366f1"></rect>
+  <text x="614" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">실행 쿼리 원문</text>
+  <text x="614" y="415" text-anchor="middle" font-size="10" fill="#a5b4fc">executed_sql</text>
+  <rect x="692" y="380" width="136" height="44" rx="5" fill="#171e3f" stroke="#6366f1"></rect>
+  <text x="760" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">수행자 · 출처</text>
+  <text x="760" y="415" text-anchor="middle" font-size="10" fill="#a5b4fc">actor · client_ip · time</text>
+
+  <line x1="612" y1="456" x2="612" y2="480" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowGreen)"></line>
+
+  <rect x="362" y="484" width="500" height="126" rx="10" fill="url(#greenCardGrad)" stroke="#34d399" stroke-width="1.3"></rect>
+  <text x="380" y="509" font-size="13.5" font-weight="700" fill="#6ee7b7">DB 엔진 레벨 알림 자동화 (sp_send_dbmail)</text>
+  <text x="380" y="531" font-size="11.5" fill="#e2e8f0">• 별도 외부 메일 발송 앱·스크립트 없이 MSSQL 내장 Database Mail 직접 호출</text>
+  <text x="380" y="551" font-size="11.5" fill="#cbd5e1">• 트랜잭션 / 동기화 / 일일 배치 완료 직후 담당자에게 HTML 알림 자동 발송</text>
+  <rect x="380" y="566" width="464" height="28" rx="5" fill="#091d22" stroke="#10b981"></rect>
+  <text x="612" y="584" text-anchor="middle" font-size="9.8" font-family="monospace" fill="#a7f3d0">EXEC msdb.dbo.sp_send_dbmail @profile_name, @recipients, @body_format='HTML'</text>
+
+  <rect x="908" y="96" width="344" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="1080" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">운영 성능 튜닝 · 보안 정비</text>
+  <line x1="926" y1="136" x2="1234" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="926" y="152" width="308" height="218" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.3"></rect>
+  <text x="942" y="176" font-size="13.5" font-weight="700" fill="#38bdf8">실행 계획 기반 복합 인덱스 튜닝</text>
+  <line x1="942" y1="186" x2="1218" y2="186" stroke="#1e3a5f"></line>
+  <rect x="942" y="198" width="276" height="44" rx="6" fill="#231521" stroke="#f87171"></rect>
+  <text x="954" y="216" font-size="11" font-weight="700" fill="#fca5a5">AS-IS: 대용량 다중 조건 조회 지연</text>
+  <text x="954" y="233" font-size="10.5" fill="#cbd5e1">SSMS Execution Plan → Full Table Scan 식별</text>
+  <line x1="1080" y1="242" x2="1080" y2="262" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"></line>
+  <rect x="942" y="264" width="276" height="44" rx="6" fill="#102542" stroke="#38bdf8"></rect>
+  <text x="954" y="282" font-size="11" font-weight="700" fill="#7dd3fc">설계: 카디널리티 기반 복합 인덱스</text>
+  <text x="954" y="299" font-size="10.5" fill="#cbd5e1">Missing Index 대조 · (담당자 + 기간) 복합 인덱스</text>
+  <line x1="1080" y1="308" x2="1080" y2="324" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"></line>
+  <rect x="942" y="326" width="276" height="30" rx="6" fill="#0d2f2b" stroke="#34d399"></rect>
+  <text x="1080" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">TO-BE: Logical Reads · 응답 시간 단축 검증</text>
+
+  <rect x="926" y="388" width="308" height="222" rx="9" fill="#0a1528" stroke="#f59e0b" stroke-width="1.3"></rect>
+  <text x="942" y="412" font-size="13.5" font-weight="700" fill="#fbbf24">Linked Server 최소 권한 정비</text>
+  <line x1="942" y1="422" x2="1218" y2="422" stroke="#451a03"></line>
+  <text x="942" y="444" font-size="11.5" fill="#e2e8f0">1. 기간계 DB 간 연결 현황 전수 조사</text>
+  <text x="942" y="466" font-size="11.5" fill="#e2e8f0">2. 미사용 레거시 Linked Server 제거</text>
+  <text x="942" y="488" font-size="11.5" fill="#e2e8f0">3. 유입 쿼리 일정 기간 사전 추적</text>
+  <text x="942" y="505" font-size="11" fill="#94a3b8">   → 단순 조회(SELECT) 용도 검증 (장애 방지)</text>
+  <rect x="942" y="520" width="276" height="44" rx="6" fill="#211c19" stroke="#d97706"></rect>
+  <text x="1080" y="539" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">sysadmin급 과다 권한  ──▶  db_datareader</text>
+  <text x="1080" y="555" text-anchor="middle" font-size="10.5" fill="#fde68a">조회 대상 테이블 최소 읽기 권한으로 축소</text>
+  <text x="942" y="586" font-size="11" fill="#34d399">4. 권한 변경 시 사용 목적 기록 절차 표준화</text>
+
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"></rect>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">DB 운영 원칙</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">표준·정합·보안</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f" stroke-width="1"></line>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">이중 감사 추적성</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">행 메타 컬럼 + DML 감사 로그 테이블</text>
+  <text x="456" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">기존 아키텍처 조화</text>
+  <text x="456" y="695" font-size="11" fill="#94a3b8">인증·공통 View 차용 및 최소 스키마</text>
+  <text x="736" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">동기화·알림 내재화</text>
+  <text x="736" y="695" font-size="11" fill="#94a3b8">Sync 시차 배치 + sp_send_dbmail</text>
+  <text x="996" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">무장애 성능·권한 개선</text>
+  <text x="996" y="695" font-size="11" fill="#94a3b8">실행 계획 검증 + 쿼리 추적 후 권한 축소</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 실제 사내 DB명, 테이블·컬럼명, 계정 및 메일 프로필 등 민감 정보는 표준 엔지니어링 명칭으로 일반화되었습니다.</text>
+</svg>

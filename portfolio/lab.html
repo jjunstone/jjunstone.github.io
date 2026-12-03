@@ -388,14 +388,14 @@
   }
 
   @media (max-width:760px){
-    .lab-grid{ grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; }
-    .lab-card{ aspect-ratio:3/6.5; }
-    .lab-card-title{ font-size:.64rem; }
-    .lab-card-titlebar{ padding:8px 6px; }
-    .lab-card-num{ font-size:.6rem; padding:1px 5px; top:6px; left:6px; }
-    .lab-card-domain-tag{ display:none; }
-    .lab-card-summary{ display:none; }
-    /* 모바일은 호버가 없으므로 오버레이 숨기고 제목만 */
+    .lab-grid{ grid-template-columns:1fr; gap:14px; }
+    .lab-card{ aspect-ratio:auto; min-height:200px; }
+    .lab-card-title{ font-size:1rem; }
+    .lab-card-titlebar{ padding:16px 16px 18px; }
+    .lab-card-num{ font-size:.7rem; padding:2px 8px; top:12px; left:12px; }
+    .lab-card-domain-tag{ display:inline-block; font-size:.7rem; }
+    .lab-card-summary{ display:block; font-size:.82rem; -webkit-line-clamp:3; }
+    /* 모바일은 호버가 없으므로 오버레이 대신 제목·도메인·요약을 선명하게 노출 */
     .lab-card-overlay{ display:none; }
   }
   @media (max-width:640px){
@@ -420,40 +420,14 @@
     <p class="page-eyebrow">Lab</p>
     <h1 class="page-title">직접 만들고 검증하는 것들</h1>
     <p class="page-lead">운영 현장에서 출발해 클라우드 아키텍처, 자동화 배포, AI 에이전트, 금융 플랫폼 신뢰성까지 직접 설계하고 검증한 과정을 정리했습니다. 카드에 마우스를 올리면 상세 설명이 보입니다.</p>
-    <p class="page-note">대표작 5개는 클라우드 배포(IaC·K8s) → AI 에이전트 오케스트레이션 → 클라우드 아키텍처 지도 → 금융 신뢰성 설계 → 전산실 조직 운영 순으로 배치했습니다. 실무 경험과 개인 학습·프로토타입의 범위는 각 페이지에 구분해 표시했습니다.</p>
+    <p class="page-note">실행 가능한 코드·테스트·CI까지 검증된 <strong>Personal Lab(01)</strong>을 최상단에 두고, 클라우드·시스템 학습 프로토타입(02, 04, 05)과 아키텍처 리서치 지도(03)로 구분해 배치했습니다. 실무 경험과 개인 구현·학습 범위는 각 페이지에 명시했습니다.</p>
 
   <div class="lab-grid">
-
-      <a class="lab-card" href="./k8s-cicd-sim.html">
-        <span class="lab-card-thumb illus-data lab-illus">
-          <img class="lab-card-thumb-img" src="./thumbnails/k8s-cicd-sim.png" alt="" loading="lazy">
-          <span class="lab-card-num">01</span>
-        </span>
-        <span class="lab-card-titlebar">
-          <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
-          <span class="lab-card-title">Terraform · K8s 배포 파이프라인</span>
-          <p class="lab-card-summary">Git push부터 AKS 롤링 업데이트·복구까지 재생합니다.</p>
-        </span>
-        <span class="lab-card-overlay">
-          <span class="lab-card-overlay-domain">K8s · CI/CD · IaC</span>
-          <span class="lab-card-overlay-title">Terraform · K8s 배포 파이프라인</span>
-          <p class="lab-card-desc">Terraform Plan과 정책 검사부터 OIDC 인증, AKS 롤링 업데이트와 Probe 실패·Drift·트래픽 급증 대응까지 재생하고, 각 단계의 Terraform·K8s·conftest·workflow 코드를 직접 볼 수 있습니다.</p>
-          <span class="lab-card-tags">
-            <span class="lab-tag">Terraform</span>
-            <span class="lab-tag">GitHub OIDC</span>
-            <span class="lab-tag">AKS Rollout</span>
-          </span>
-          <span class="lab-card-footer">
-            <span class="lab-card-type">개인 학습 · 인터랙티브 프로토타입</span>
-            <span class="lab-card-arrow">→</span>
-          </span>
-        </span>
-      </a>
 
       <a class="lab-card" href="./agent-task-retrospective.html">
         <span class="lab-card-thumb illus-agent lab-illus">
           <img class="lab-card-thumb-img" src="./thumbnails/agent-task-retrospective.jpg" alt="" loading="lazy">
-          <span class="lab-card-num">02</span>
+          <span class="lab-card-num">01</span>
         </span>
         <span class="lab-card-titlebar">
           <span class="lab-card-domain-tag">AI Agent Orchestration</span>
@@ -470,7 +444,33 @@
             <span class="lab-tag">판정 가드레일</span>
           </span>
           <span class="lab-card-footer">
-            <span class="lab-card-type">직접 설계 · 오케스트레이션 사례</span>
+            <span class="lab-card-type">직접 구현 · Python/SQL/MCP · CI 검증</span>
+            <span class="lab-card-arrow">→</span>
+          </span>
+        </span>
+      </a>
+
+      <a class="lab-card" href="./k8s-cicd-sim.html">
+        <span class="lab-card-thumb illus-data lab-illus">
+          <img class="lab-card-thumb-img" src="./thumbnails/k8s-cicd-sim.png" alt="" loading="lazy">
+          <span class="lab-card-num">02</span>
+        </span>
+        <span class="lab-card-titlebar">
+          <span class="lab-card-domain-tag">K8s · CI/CD · IaC</span>
+          <span class="lab-card-title">Terraform · K8s 배포 파이프라인</span>
+          <p class="lab-card-summary">Git push부터 AKS 롤링 업데이트·복구까지 재생합니다.</p>
+        </span>
+        <span class="lab-card-overlay">
+          <span class="lab-card-overlay-domain">K8s · CI/CD · IaC</span>
+          <span class="lab-card-overlay-title">Terraform · K8s 배포 파이프라인</span>
+          <p class="lab-card-desc">Terraform Plan과 정책 검사부터 OIDC 인증, AKS 롤링 업데이트와 Probe 실패·정책 게이트(Conftest)·트래픽 급증 대응까지 재생하고, 각 단계의 Terraform·K8s·conftest·workflow 코드를 직접 볼 수 있습니다.</p>
+          <span class="lab-card-tags">
+            <span class="lab-tag">Terraform</span>
+            <span class="lab-tag">GitHub OIDC</span>
+            <span class="lab-tag">AKS Rollout</span>
+          </span>
+          <span class="lab-card-footer">
+            <span class="lab-card-type">개인 학습 · 인터랙티브 시뮬레이터</span>
             <span class="lab-card-arrow">→</span>
           </span>
         </span>
@@ -484,7 +484,7 @@
         <span class="lab-card-titlebar">
           <span class="lab-card-domain-tag">Cloud Architecture</span>
           <span class="lab-card-title">엔터프라이즈 클라우드 기술 지도</span>
-          <p class="lab-card-summary">8개 영역 · 68개 서비스를 프로젝트 경험과 연결해 정리한 지도.</p>
+          <p class="lab-card-summary">8개 영역 · 68개 클라우드·M365 서비스의 역할과 설계 기준을 정리한 리서치 지도.</p>
         </span>
         <span class="lab-card-overlay">
           <span class="lab-card-overlay-domain">Cloud Architecture</span>
@@ -496,7 +496,7 @@
             <span class="lab-tag">Architecture Map</span>
           </span>
           <span class="lab-card-footer">
-            <span class="lab-card-type">인터랙티브 기술 지도</span>
+            <span class="lab-card-type">아키텍처 리서치 · 학습 정리</span>
             <span class="lab-card-arrow">→</span>
           </span>
         </span>
@@ -554,7 +554,6 @@
           </span>
         </span>
       </a>
-
     </div>
   </main>
 

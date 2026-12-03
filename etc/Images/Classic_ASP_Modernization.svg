@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"></stop>
+      <stop offset="50%" stop-color="#0b1529"></stop>
+      <stop offset="100%" stop-color="#091324"></stop>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"></stop>
+      <stop offset="100%" stop-color="#0c172c"></stop>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"></stop>
+      <stop offset="100%" stop-color="#0e1e38"></stop>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"></stop>
+      <stop offset="100%" stop-color="#0b1f26"></stop>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"></path>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#818cf8"></path>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"></path>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"></rect>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#fbbf24">APP SECURITY · STAGE 0</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#2a2217" stroke="#d97706" stroke-width="1"></rect>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#fde68a">APP-SEC-009 (v2.1)</text>
+  <text x="640" y="46" text-anchor="middle" font-size="21.5" font-weight="700" fill="#f8fafc">Classic ASP → .NET 10 LTS 보안 현대화 · Strangler Fig 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">Classic ASP 125파일 · web.config 33개 전수 분석 기반 단일 통합 앱(Modular Monolith) 및 7대 보안 강화 설계 (파일럿 착수 준비)</text>
+
+  <rect x="28" y="96" width="248" height="500" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="152" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">접속 · IIS 병행 라우팅</text>
+  <line x1="46" y1="136" x2="258" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="44" y="152" width="216" height="92" rx="9" fill="#0a1528" stroke="#38bdf8" stroke-width="1.2"></rect>
+  <text x="58" y="176" font-size="13" font-weight="700" fill="#7dd3fc">사내 Browser (Client)</text>
+  <text x="58" y="197" font-size="11.5" fill="#cbd5e1">• 기존 HTML/CSS/JS UI 유지</text>
+  <text x="58" y="215" font-size="11.5" fill="#cbd5e1">• UTF-8 전면 통일 (EUC-KR 제거)</text>
+  <text x="58" y="233" font-size="11.5" fill="#34d399">• Anti-Forgery (CSRF) 토큰 적용</text>
+
+  <line x1="152" y1="244" x2="152" y2="270" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"></line>
+
+  <rect x="44" y="274" width="216" height="162" rx="9" fill="url(#accentCardGrad)" stroke="#60a5fa" stroke-width="1.4"></rect>
+  <text x="58" y="298" font-size="13.5" font-weight="700" fill="#f8fafc">IIS (Windows Server)</text>
+  <text x="58" y="317" font-size="11.5" fill="#93c5fd">Windows 통합 인증 · URL Rewrite</text>
+  <line x1="58" y1="328" x2="244" y2="328" stroke="#254975"></line>
+  <text x="58" y="350" font-size="11.5" font-weight="700" fill="#34d399">Strangler Fig 점진 전환</text>
+  <text x="58" y="370" font-size="11" fill="#cbd5e1">• 전환 완료 모듈 → .NET 10 앱</text>
+  <text x="58" y="388" font-size="11" fill="#cbd5e1">• 기존 .asp URL 호환 리다이렉트</text>
+  <text x="58" y="406" font-size="11" fill="#fbbf24">• 별도 경로/포트 병행 검증</text>
+  <text x="58" y="424" font-size="11" fill="#94a3b8">• 장애 시 구버전 즉시 원복(목표 1분)</text>
+
+  <line x1="152" y1="436" x2="152" y2="462" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"></line>
+
+  <rect x="44" y="466" width="216" height="114" rx="9" fill="#131624" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 3"></rect>
+  <text x="58" y="490" font-size="13" font-weight="700" fill="#cbd5e1">기존 Classic ASP (AS-IS)</text>
+  <text x="58" y="510" font-size="11" fill="#94a3b8">• 125개 파일 · 33개 web.config</text>
+  <text x="58" y="528" font-size="11" fill="#94a3b8">• 미전환 모듈 무중단 병행 유지</text>
+  <text x="58" y="546" font-size="11" fill="#fbbf24">• 롤백 안전망 &amp; 1:1 결과 대조</text>
+  <text x="58" y="564" font-size="10.5" fill="#64748b">• 미사용 추정 파일 검증 후 [SKIP]</text>
+
+  <line x1="260" y1="355" x2="306" y2="355" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"></line>
+
+  <rect x="310" y="96" width="654" height="500" rx="12" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.5"></rect>
+  <rect x="328" y="110" width="136" height="22" rx="5" fill="#12315c"></rect>
+  <text x="396" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#7dd3fc">TO-BE · .NET 10 LTS</text>
+  <text x="478" y="126" font-size="14.5" font-weight="700" fill="#f8fafc">IntranetApp 단일 통합 앱 (Modular Monolith · ADR 10건)</text>
+
+  <rect x="328" y="146" width="618" height="82" rx="9" fill="#132345" stroke="#60a5fa" stroke-width="1.2"></rect>
+  <text x="346" y="169" font-size="12.5" font-weight="700" fill="#93c5fd">Program.cs — 전역 보안 미들웨어 &amp; Default Deny 인가 계층</text>
+  <rect x="346" y="180" width="184" height="36" rx="6" fill="#0b172d" stroke="#254975"></rect>
+  <text x="438" y="202" text-anchor="middle" font-size="11" fill="#e2e8f0">보안 헤더(CSP) · 전역 예외 은닉</text>
+  <rect x="542" y="180" width="194" height="36" rx="6" fill="#0b172d" stroke="#38bdf8"></rect>
+  <text x="639" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#7dd3fc">FallbackPolicy (Default Deny)</text>
+  <rect x="748" y="180" width="182" height="36" rx="6" fill="#0b172d" stroke="#254975"></rect>
+  <text x="839" y="202" text-anchor="middle" font-size="11" fill="#e2e8f0">경로별 AD 그룹 [Authorize]</text>
+
+  <line x1="637" y1="228" x2="637" y2="250" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"></line>
+
+  <rect x="328" y="254" width="302" height="106" rx="9" fill="#0a1528" stroke="#2563eb" stroke-width="1.2"></rect>
+  <text x="344" y="278" font-size="13" font-weight="700" fill="#60a5fa">Pages/ (Razor Pages)</text>
+  <text x="344" y="298" font-size="11.5" fill="#cbd5e1">• 기존 .asp 화면 → .cshtml + .cs 1:1 매핑</text>
+  <text x="344" y="317" font-size="11.5" fill="#cbd5e1">• Admin/ (파일럿 자산 관리 · 내부 도구)</text>
+  <text x="344" y="336" font-size="11.5" fill="#cbd5e1">• SelfService/ (타 부서 셀프서비스)</text>
+  <text x="344" y="352" font-size="10.5" fill="#34d399">• Razor 자동 HTML 인코딩 (XSS 방어)</text>
+
+  <rect x="644" y="254" width="302" height="106" rx="9" fill="#0a1528" stroke="#818cf8" stroke-width="1.2"></rect>
+  <text x="660" y="278" font-size="13" font-weight="700" fill="#a5b4fc">Endpoints/ (Minimal APIs)</text>
+  <text x="660" y="298" font-size="11.5" fill="#cbd5e1">• 기존 AJAX 운영 API 41개 대체</text>
+  <text x="660" y="317" font-size="11.5" fill="#cbd5e1">• 기존 AJAX JSON 응답 포맷 100% 호환</text>
+  <text x="660" y="336" font-size="11.5" fill="#cbd5e1">• 엔드포인트별 AD 권한 정책 강제</text>
+  <text x="660" y="352" font-size="10.5" fill="#94a3b8">• wwwroot/ 정적 리소스(CSS·JS) 그대로 이식</text>
+
+  <line x1="479" y1="360" x2="479" y2="382" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"></line>
+  <line x1="795" y1="360" x2="795" y2="382" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrowPurple)"></line>
+
+  <rect x="328" y="386" width="618" height="104" rx="9" fill="url(#greenCardGrad)" stroke="#34d399" stroke-width="1.3"></rect>
+  <text x="346" y="410" font-size="12.5" font-weight="700" fill="#6ee7b7">Common/ — 1회 구축 후 전 모듈이 공유하는 중앙 보안·운영 기반 5종</text>
+  <rect x="344" y="422" width="112" height="54" rx="6" fill="#0a1822" stroke="#10b981"></rect>
+  <text x="400" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">DbHelper</text>
+  <text x="400" y="460" text-anchor="middle" font-size="10" fill="#a7f3d0">연결 팩토리·시크릿분리</text>
+  <rect x="463" y="422" width="112" height="54" rx="6" fill="#0a1822" stroke="#10b981"></rect>
+  <text x="519" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">UserHelper</text>
+  <text x="519" y="460" text-anchor="middle" font-size="10" fill="#a7f3d0">서버측 인증ID·IP 추출</text>
+  <rect x="582" y="422" width="112" height="54" rx="6" fill="#0a1822" stroke="#10b981"></rect>
+  <text x="638" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">AuditLogHelper</text>
+  <text x="638" y="460" text-anchor="middle" font-size="10" fill="#a7f3d0">모든 쓰기 작업 감사</text>
+  <rect x="701" y="422" width="112" height="54" rx="6" fill="#0a1822" stroke="#10b981"></rect>
+  <text x="757" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">MailHelper</text>
+  <text x="757" y="460" text-anchor="middle" font-size="10" fill="#a7f3d0">DBMail·수신처 외부화</text>
+  <rect x="820" y="422" width="112" height="54" rx="6" fill="#0a1822" stroke="#10b981"></rect>
+  <text x="876" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">ConfigCode</text>
+  <text x="876" y="460" text-anchor="middle" font-size="10" fill="#a7f3d0">공통 코드 조회 공용화</text>
+
+  <rect x="328" y="504" width="618" height="76" rx="9" fill="#0a1324" stroke="#254975" stroke-width="1.2"></rect>
+  <text x="346" y="528" font-size="12.5" font-weight="700" fill="#38bdf8">Data Access &amp; Secret Isolation</text>
+  <text x="346" y="549" font-size="11.5" fill="#e2e8f0">• Dapper + Microsoft.Data.SqlClient — @param 파라미터 바인딩 100% 강제 (동적 정렬 화이트리스트 switch만 허용)</text>
+  <text x="346" y="568" font-size="11.5" fill="#cbd5e1">• appsettings.Production.json / IIS 환경변수 분리(.gitignore 차단) · 로컬 시뮬레이션 #if DEBUG + IsDevelopment() 이중 잠금</text>
+
+  <line x1="964" y1="450" x2="994" y2="450" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"></line>
+
+  <rect x="998" y="96" width="254" height="500" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="1125" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">DB 격리 · 단계 전환 계획</text>
+  <line x1="1016" y1="136" x2="1234" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="1014" y="152" width="222" height="148" rx="9" fill="#0a1528" stroke="#6366f1" stroke-width="1.2"></rect>
+  <text x="1028" y="175" font-size="13" font-weight="700" fill="#a5b4fc">SQL Server 환경 분리</text>
+  <rect x="1028" y="188" width="194" height="46" rx="6" fill="#132240" stroke="#38bdf8"></rect>
+  <text x="1040" y="207" font-size="11.5" font-weight="700" fill="#7dd3fc">테스트 DB (사전 합의)</text>
+  <text x="1040" y="224" font-size="10.5" fill="#cbd5e1">핵심 9테이블+더미 · 회귀 검증</text>
+  <rect x="1028" y="242" width="194" height="46" rx="6" fill="#1b182c" stroke="#818cf8"></rect>
+  <text x="1040" y="261" font-size="11.5" font-weight="700" fill="#c7d2fe">운영 SQL Server (격리)</text>
+  <text x="1040" y="278" font-size="10.5" fill="#94a3b8">팀장 검수 후 모듈별 컷오버</text>
+
+  <rect x="1014" y="316" width="222" height="264" rx="9" fill="#0a1426" stroke="#254975" stroke-width="1.2"></rect>
+  <text x="1028" y="340" font-size="12.5" font-weight="700" fill="#fbbf24">전환 로드맵 (현재: Stage 0)</text>
+  <line x1="1028" y1="350" x2="1222" y2="350" stroke="#1e3a5f"></line>
+  <rect x="1028" y="360" width="194" height="36" rx="5" fill="#2a2217" stroke="#d97706"></rect>
+  <text x="1038" y="376" font-size="11" font-weight="700" fill="#fde68a">Stage 0 · 설계 완료 (0/125)</text>
+  <text x="1038" y="390" font-size="10" fill="#cbd5e1">ADR 10건 · 테스트DB/SDK 준비</text>
+  <rect x="1028" y="404" width="194" height="34" rx="5" fill="#0f1d36" stroke="#254975"></rect>
+  <text x="1038" y="420" font-size="11" font-weight="600" fill="#e2e8f0">Stage 1 · 공통 기반 5종</text>
+  <text x="1038" y="433" font-size="10" fill="#94a3b8">Windows Auth · Default Deny</text>
+  <rect x="1028" y="446" width="194" height="34" rx="5" fill="#0f1d36" stroke="#254975"></rect>
+  <text x="1038" y="462" font-size="11" font-weight="600" fill="#e2e8f0">Stage 2 · 스모크 파일럿 1종</text>
+  <text x="1038" y="475" font-size="10" fill="#94a3b8">자산 조회형 E2E 관통</text>
+  <rect x="1028" y="488" width="194" height="34" rx="5" fill="#0f1d36" stroke="#254975"></rect>
+  <text x="1038" y="504" font-size="11" font-weight="600" fill="#e2e8f0">Stage 3 · CRUD 파일럿</text>
+  <text x="1038" y="517" font-size="10" fill="#94a3b8">복합 CRUD + API 6종 대조</text>
+  <rect x="1028" y="530" width="194" height="36" rx="5" fill="#0f1d36" stroke="#254975"></rect>
+  <text x="1038" y="546" font-size="11" font-weight="600" fill="#e2e8f0">Stage 4~5 · 확산 및 컷오버</text>
+  <text x="1038" y="560" font-size="10" fill="#94a3b8">내부(75)→셀프(29)→구버전 종료</text>
+
+  <rect x="28" y="614" width="1224" height="106" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"></rect>
+  <text x="48" y="640" font-size="12.5" font-weight="700" fill="#60a5fa">7대 보안 아키텍처 강화 설계 기준 (AI 보조 개발 검증 게이트 적용)</text>
+  <rect x="48" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="129" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">① SQLi 차단</text>
+  <text x="129" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">Dapper @param 100%</text>
+  <rect x="219" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="300" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">② 시크릿 분리</text>
+  <text x="300" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">환경변수 · .gitignore</text>
+  <rect x="390" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="471" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">③ 신뢰 경계</text>
+  <text x="471" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">서버측 ID · IP 추출</text>
+  <rect x="561" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="642" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">④ XSS·CSRF·CSP</text>
+  <text x="642" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">프레임워크 일괄 방어</text>
+  <rect x="732" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="813" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">⑤ Default Deny</text>
+  <text x="813" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">33개 web.config 통합</text>
+  <rect x="903" y="654" width="162" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="984" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">⑥ 알림 외부화</text>
+  <text x="984" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">Notifications 설정 분리</text>
+  <rect x="1074" y="654" width="158" height="50" rx="6" fill="#101f38" stroke="#254975"></rect>
+  <text x="1153" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f1f5f9">⑦ 감사·예외 은닉</text>
+  <text x="1153" y="693" text-anchor="middle" font-size="10" fill="#94a3b8">AuditLog · 오류 은닉</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 본 도식은 Stage 0 사전 설계·합의 완료 기준 아키텍처이며, 도메인·경로·테이블명은 일반화 표기되었습니다.</text>
+</svg>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Pretendard, 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1d"></stop>
+      <stop offset="50%" stop-color="#0b1529"></stop>
+      <stop offset="100%" stop-color="#091324"></stop>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111f38"></stop>
+      <stop offset="100%" stop-color="#0c172c"></stop>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14294a"></stop>
+      <stop offset="100%" stop-color="#0e1e38"></stop>
+    </linearGradient>
+    <linearGradient id="greenCardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b2e"></stop>
+      <stop offset="100%" stop-color="#0b1f26"></stop>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"></path>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"></path>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"></path>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bgGrad)"></rect>
+  <text x="36" y="34" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#60a5fa">SECURITY · IN OPERATION</text>
+  <rect x="1098" y="16" width="146" height="24" rx="5" fill="#0f233f" stroke="#2563eb" stroke-width="1"></rect>
+  <text x="1171" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#93c5fd">SEC-DB-014</text>
+  <text x="640" y="46" text-anchor="middle" font-size="23" font-weight="700" fill="#f8fafc">DB 접근제어(ChakraMax) · 감사로그 이원화 아키텍처</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" fill="#94a3b8">접근 주체별 Gateway(사용자) · Sniffing(시스템 연동) 이원화 통제 및 MS OTP 2FA · LVM 감사로그 티어링 구조</text>
+
+  <rect x="28" y="96" width="248" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="152" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">접근 주체 분리 (Subject)</text>
+  <line x1="46" y1="136" x2="258" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="44" y="154" width="216" height="222" rx="9" fill="#0a1529" stroke="#38bdf8" stroke-width="1.3"></rect>
+  <rect x="58" y="168" width="84" height="20" rx="4" fill="#132e52"></rect>
+  <text x="100" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7dd3fc">직접 접근 (인원)</text>
+
+  <rect x="58" y="198" width="188" height="72" rx="7" fill="#101e36" stroke="#254975"></rect>
+  <text x="72" y="220" font-size="13" font-weight="700" fill="#f1f5f9">내부 운영·개발 담당자</text>
+  <text x="72" y="239" font-size="11.5" fill="#94a3b8">SSMS 등 쿼리 툴 직접 접속</text>
+  <text x="72" y="256" font-size="11" fill="#60a5fa">계정별 권한 · SQL 실행 통제</text>
+
+  <rect x="58" y="280" width="188" height="82" rx="7" fill="#211924" stroke="#ef4444" stroke-width="1.2"></rect>
+  <text x="72" y="302" font-size="13" font-weight="700" fill="#fca5a5">외부 유지보수 협력사</text>
+  <text x="72" y="321" font-size="11.5" fill="#e2e8f0">• 허용 시간대만 ALLOW</text>
+  <text x="72" y="338" font-size="11.5" fill="#fca5a5">• 비업무시간 자동 DENY</text>
+  <text x="72" y="354" font-size="11" fill="#fbbf24">• MS OTP 2FA 필수 강제</text>
+
+  <rect x="44" y="400" width="216" height="210" rx="9" fill="#0a1a24" stroke="#34d399" stroke-width="1.3"></rect>
+  <rect x="58" y="414" width="102" height="20" rx="4" fill="#0d3534"></rect>
+  <text x="109" y="428" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7">시스템 연동 (앱)</text>
+  <text x="58" y="456" font-size="13" font-weight="700" fill="#f1f5f9">기간계 연동 서버군</text>
+  <text x="58" y="478" font-size="11.5" fill="#cbd5e1">• WEB / WAS 서버</text>
+  <text x="58" y="498" font-size="11.5" fill="#cbd5e1">• 정기 배치(Batch) 서버</text>
+  <text x="58" y="518" font-size="11.5" fill="#cbd5e1">• BI / 리포팅 연동 시스템</text>
+  <line x1="58" y1="534" x2="246" y2="534" stroke="#1e4b52"></line>
+  <text x="58" y="556" font-size="11.5" font-weight="600" fill="#34d399">Connection String 무변경</text>
+  <text x="58" y="575" font-size="11" fill="#94a3b8">프록시 경유 시 발생할 수 있는</text>
+  <text x="58" y="592" font-size="11" fill="#94a3b8">서비스 장애 리스크 원천 배제</text>
+
+  <rect x="308" y="96" width="644" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="630" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">접근 주체별 이원화 통제 아키텍처 (Gateway + Sniffing Hybrid)</text>
+  <line x1="328" y1="136" x2="932" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="328" y="154" width="380" height="222" rx="10" fill="url(#accentCardGrad)" stroke="#38bdf8" stroke-width="1.5"></rect>
+  <text x="346" y="180" font-size="14" font-weight="700" fill="#38bdf8">① Gateway 방식 (인라인 프록시 · 사전 통제)</text>
+  <text x="346" y="200" font-size="11.5" fill="#cbd5e1">사용자 직접 DB 접속 시 반드시 Gateway 경유 강제</text>
+
+  <rect x="346" y="216" width="166" height="64" rx="7" fill="#0a162b" stroke="#2563eb"></rect>
+  <text x="429" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24">MS OTP 2차 인증</text>
+  <text x="429" y="256" text-anchor="middle" font-size="10.5" fill="#cbd5e1">DB 계정 + 2FA</text>
+  <text x="429" y="270" text-anchor="middle" font-size="10.5" fill="#94a3b8">본인 식별 강화</text>
+
+  <rect x="524" y="216" width="166" height="64" rx="7" fill="#0a162b" stroke="#2563eb"></rect>
+  <text x="607" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#f87171">시간·권한 사전 차단</text>
+  <text x="607" y="256" text-anchor="middle" font-size="10.5" fill="#cbd5e1">허용 시간 외 DENY</text>
+  <text x="607" y="270" text-anchor="middle" font-size="10.5" fill="#94a3b8">객체·SQL 정책 검증</text>
+
+  <rect x="346" y="294" width="344" height="64" rx="7" fill="#0a1526" stroke="#1e3a5f"></rect>
+  <text x="362" y="316" font-size="12" font-weight="700" fill="#93c5fd">ChakraMax Gateway Engine</text>
+  <text x="362" y="336" font-size="11" fill="#cbd5e1">• 정책 통과 세션만 대상 DB로 프록시 전달</text>
+  <text x="362" y="352" font-size="11" fill="#cbd5e1">• 모든 SQL 실행 이력 실시간 감사로그 적재</text>
+
+  <rect x="328" y="400" width="380" height="210" rx="10" fill="url(#greenCardGrad)" stroke="#34d399" stroke-width="1.5"></rect>
+  <text x="346" y="426" font-size="14" font-weight="700" fill="#34d399">② Sniffing 방식 (무중단 패킷 수집 · 감사)</text>
+  <text x="346" y="446" font-size="11.5" fill="#cbd5e1">기존 WAS↔DB 직접 통신 유지, 장애 영향도 0%</text>
+
+  <rect x="346" y="464" width="344" height="44" rx="7" fill="#091a20" stroke="#10b981" stroke-dasharray="4 3"></rect>
+  <text x="518" y="491" text-anchor="middle" font-size="12" font-weight="700" fill="#a7f3d0">기존 WEB/WAS ──── 직접 SQL 통신 유지 ────▶ 대상 DB</text>
+  <line x1="518" y1="508" x2="518" y2="532" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowGreen)"></line>
+
+  <rect x="346" y="534" width="344" height="60" rx="7" fill="#0a1526" stroke="#1e4b52"></rect>
+  <text x="362" y="556" font-size="12" font-weight="700" fill="#6ee7b7">Sniffing Agent (패킷 미러링 / SQL 수집)</text>
+  <text x="362" y="576" font-size="11" fill="#cbd5e1">• MSSQL 암호화·세션별 식별 필드 사전 비교 검증 후 적용</text>
+
+  <rect x="742" y="154" width="190" height="456" rx="10" fill="#0b162c" stroke="#6366f1" stroke-width="1.5"></rect>
+  <text x="837" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a5b4fc">보호 대상 핵심 DB</text>
+  <text x="837" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cbd5e1">(주요 업무 DB 7종)</text>
+  <line x1="758" y1="212" x2="916" y2="212" stroke="#312e81"></line>
+
+  <rect x="758" y="226" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="251" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">ERP 핵심 DB</text>
+  <rect x="758" y="278" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="303" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">사건·프로젝트 관리 DB</text>
+  <rect x="758" y="330" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="355" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">회계 · 정산 DB</text>
+  <rect x="758" y="382" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="407" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">인사 · 채용 DB</text>
+  <rect x="758" y="434" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="459" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">지식관리 (KMS) DB</text>
+  <rect x="758" y="486" width="158" height="42" rx="6" fill="#131e3d" stroke="#4f46e5"></rect>
+  <text x="837" y="511" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">기타 핵심 업무 DB 2종</text>
+  <rect x="758" y="544" width="158" height="50" rx="6" fill="#161b33" stroke="#6366f1" stroke-dasharray="3 2"></rect>
+  <text x="837" y="565" text-anchor="middle" font-size="11" font-weight="700" fill="#c7d2fe">중앙 통합 통제</text>
+  <text x="837" y="583" text-anchor="middle" font-size="10.5" fill="#94a3b8">접근권한 · SQL 이력 확보</text>
+
+  <line x1="276" y1="265" x2="324" y2="265" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"></line>
+  <line x1="276" y1="486" x2="324" y2="486" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"></line>
+  <line x1="708" y1="265" x2="738" y2="265" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"></line>
+  <line x1="708" y1="486" x2="738" y2="486" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"></line>
+  <line x1="952" y1="340" x2="982" y2="340" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"></line>
+
+  <rect x="986" y="96" width="266" height="532" rx="12" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1.4"></rect>
+  <text x="1119" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">서버 인프라 · 감사로그 보관</text>
+  <line x1="1004" y1="136" x2="1234" y2="136" stroke="#1e3a5f" stroke-width="1"></line>
+
+  <rect x="1002" y="154" width="234" height="222" rx="9" fill="#0a1426" stroke="#254975" stroke-width="1.2"></rect>
+  <text x="1018" y="178" font-size="13" font-weight="700" fill="#60a5fa">DBAC-SRV-01 (Rocky Linux)</text>
+  <text x="1018" y="196" font-size="11" fill="#34d399">Linux OS 취약점 점검 · 보안 하드닝</text>
+  <rect x="1018" y="210" width="202" height="58" rx="6" fill="#101f38" stroke="#334155"></rect>
+  <text x="1030" y="230" font-size="11.5" font-weight="700" fill="#e2e8f0">Disk 1 — OS 볼륨 (VG_OS)</text>
+  <text x="1030" y="249" font-size="11" fill="#94a3b8">/ , swap (시스템 영역 격리)</text>
+  <rect x="1018" y="278" width="202" height="82" rx="6" fill="#112944" stroke="#38bdf8"></rect>
+  <text x="1030" y="298" font-size="11.5" font-weight="700" fill="#7dd3fc">Disk 2 — 데이터 볼륨 (VG_DATA)</text>
+  <text x="1030" y="317" font-size="11" fill="#cbd5e1">/home (감사로그·DBAC 데이터)</text>
+  <text x="1030" y="336" font-size="11" fill="#34d399">• LVM 기반 무중단 온라인 증설</text>
+  <text x="1030" y="351" font-size="10.5" fill="#94a3b8">• OS 디스크 포화 장애 원천 차단</text>
+
+  <rect x="1002" y="394" width="234" height="216" rx="9" fill="#0a1426" stroke="#d97706" stroke-width="1.2"></rect>
+  <text x="1018" y="418" font-size="13" font-weight="700" fill="#fbbf24">감사로그 이원화 (Retention)</text>
+  <line x1="1018" y1="428" x2="1220" y2="428" stroke="#451a03"></line>
+  <rect x="1018" y="442" width="202" height="62" rx="6" fill="#1f1c24" stroke="#f59e0b"></rect>
+  <text x="1030" y="462" font-size="12" font-weight="700" fill="#fde68a">Hot Tier (단기 · 실시간)</text>
+  <text x="1030" y="480" font-size="11" fill="#cbd5e1">ChakraMax Local (VG_DATA)</text>
+  <text x="1030" y="495" font-size="10.5" fill="#94a3b8">최근 SQL 감사로그 즉시 조회</text>
+  <line x1="1119" y1="504" x2="1119" y2="526" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowAmber)"></line>
+  <text x="1128" y="519" font-size="10" fill="#fcd34d">경과 로그 자동 이관</text>
+  <rect x="1018" y="530" width="202" height="64" rx="6" fill="#101c32" stroke="#60a5fa"></rect>
+  <text x="1030" y="550" font-size="12" font-weight="700" fill="#93c5fd">Archive Tier (장기 보관)</text>
+  <text x="1030" y="568" font-size="11" fill="#cbd5e1">\\ARCHIVE-STORAGE\DB_Audit</text>
+  <text x="1030" y="583" font-size="10.5" fill="#94a3b8">컴플라이언스 장기 보관·I/O 분산</text>
+
+  <rect x="28" y="644" width="1224" height="76" rx="10" fill="#0b1528" stroke="#1e3a5f" stroke-width="1.2"></rect>
+  <text x="52" y="674" font-size="12.5" font-weight="700" fill="#60a5fa">핵심 설계 결정</text>
+  <text x="52" y="694" font-size="11" fill="#94a3b8">보안·가용성 균형</text>
+  <line x1="158" y1="658" x2="158" y2="706" stroke="#1e3a5f" stroke-width="1"></line>
+  <text x="180" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Gateway + Sniffing 분리</text>
+  <text x="180" y="695" font-size="11" fill="#94a3b8">사용자 강력 통제 + WAS 무중단 감사</text>
+  <text x="448" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">외부 유지보수 통제</text>
+  <text x="448" y="695" font-size="11" fill="#94a3b8">허용 시간대 외 자동 차단 + MS OTP 2FA</text>
+  <text x="726" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">LVM · 티어링 스토리지</text>
+  <text x="726" y="695" font-size="11" fill="#94a3b8">OS/데이터 볼륨 분리 및 장기 아카이빙</text>
+  <text x="992" y="675" font-size="12.5" font-weight="700" fill="#f1f5f9">Linux 서버 보안 하드닝</text>
+  <text x="992" y="695" font-size="11" fill="#94a3b8">신규 VM 취약점 사전 점검·조치 완료</text>
+  <text x="640" y="744" text-anchor="middle" font-size="11" fill="#64748b">※ 서버 호스트명, DB 인스턴스명, 스토리지 경로 및 유지보수 허용 시간대 등 민감 정보는 마스킹 처리되었습니다.</text>
+</svg>
