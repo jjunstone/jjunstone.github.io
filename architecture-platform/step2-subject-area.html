@@ -242,9 +242,49 @@
     .sab-bar.filled.sb-high{width:70%;}
     .sab-val{font-size:.72rem;font-weight:700;width:32px;color:var(--ink-soft);text-align:right;flex-shrink:0;}
     .sab-note{font-size:.72rem;color:var(--ink-soft);flex:1;}
+  
+  .site-topbar {
+    position: sticky; top: 0; z-index: 900;
+    display: flex; align-items: center; justify-content: center;
+    height: 60px; padding: 0 28px;
+    background: #ffffff; border-bottom: 1px solid #e5e7eb;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  }
+  .site-topbar-brand {
+    position: absolute; left: 28px;
+    font-weight: 800; font-size: 1rem; letter-spacing: .02em;
+    color: #141414; text-decoration: none;
+  }
+  .site-topbar-links { display: flex; align-items: center; gap: 22px; }
+  .site-topbar-links a {
+    color: #141414; text-decoration: none; font-size: .92rem; font-weight: 600;
+  }
+  .site-topbar-links a:hover { color: #173c78; }
+  .site-topbar-back {
+    position: absolute; right: 28px;
+    font-size: .82rem; font-weight: 600; color: #173c78; text-decoration: none;
+  }
+  .site-topbar-back:hover { text-decoration: underline; }
+  @media (max-width: 720px) {
+    .site-topbar { justify-content: space-between; padding: 0 16px; }
+    .site-topbar-brand, .site-topbar-back { position: static; }
+    .site-topbar-links { gap: 12px; }
+  }
+
   </style>
 </head>
 <body>
+  <div class="site-topbar">
+    <a class="site-topbar-brand" href="../index.html">이준석</a>
+    <nav class="site-topbar-links" aria-label="주요 메뉴">
+      <a href="../career.html">Career</a>
+      <a href="../portfolio/projects.html">Projects</a>
+      <a href="../portfolio/lab.html">Lab</a>
+      <a href="../portfolio/notes.html">Archive</a>
+    </nav>
+    <a class="site-topbar-back" href="../portfolio/journey.html">← 금융 시뮬레이터</a>
+  </div>
+
 <nav class="side-nav">
   <div class="snav-dot" onclick="navigateToStep(1)">1<span class="snav-tip">전략 메타모델</span></div>
   <div class="snav-dot s-active" onclick="navigateToStep(2)">2<span class="snav-tip">주제 영역 분할</span></div>

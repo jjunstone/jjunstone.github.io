@@ -165,6 +165,14 @@
     color: #141414;
     font-weight: 600;
   }
+  .doc-ref {
+    color: #173c78;
+    text-decoration: none;
+    font-size: 10.2px;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .doc-ref:hover { text-decoration: underline; }
   .entry-list li::before {
     content: "–";
     position: absolute;
@@ -268,18 +276,18 @@
     <div class="header">
       <div>
         <div class="name">이준석</div>
-        <div class="title">Infrastructure &amp; Security Engineer</div>
+        <div class="title">Infrastructure &amp; Automation Engineer</div>
       </div>
       <div class="contact">
         happyday7190@gmail.com<span>·</span>서울<br>
-        <a href="https://jjunstone.github.io" target="_blank" rel="noopener">https://jjunstone.github.io</a>
+        <a href="https://jjunstone.github.io" target="_blank" rel="noopener">jjunstone.github.io</a><span>·</span><a href="https://github.com/jjunstone/jjunstone.github.io" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
 
     <p class="intro">
-      법무법인(유) 율촌 전산보안실에서 엔터프라이즈 IT 인프라와 보안 환경을 운영하고 있습니다.
-      서버·AD·DB·SIEM 운영 현장에서 출발해 권한 자동화, 레거시 보안 현대화, 엔터프라이즈 AI 플랫폼까지
-      시스템 전체 구조를 이해하고 개선하며 클라우드·아키텍처 영역으로 역량을 확장하고 있습니다.
+      법무법인(유) 율촌 전산보안실에서 사내 IT 인프라와 보안 환경을 운영하고 있습니다.
+      Windows/AD·SIEM·DB·M365 운영 현장의 반복 작업을 스크립트와 표준 구조로 정리해 왔으며,
+      실무에서 확인한 통제 기준을 실행 가능한 자동화 코드와 클라우드 IaC 영역으로 확장하고 있습니다.
     </p>
 
     <div class="section">
@@ -291,10 +299,10 @@
           <div class="entry-period">2024.04 – 현재</div>
         </div>
         <ul class="entry-list">
-          <li><strong>인프라 · ID &amp; 장애 해결</strong> — Windows Server·AD·GPO·Entra ID 하이브리드 운영, 회의실 공용 PC 격리용 전용 AD Forest 신규 구축(4중 접근통제), WSUS Upstream–Downstream 배포 정비 및 0x80244007 IIS 서버사이드 장애 원인 분석·해결</li>
-          <li><strong>SIEM 전환 · 보안 자동화</strong> — 약 90대 서버 SIEM 로그 수집 환경(Logpresso Sonar Lite) 무중단 전환 및 Azure AI Foundry 기반 일일 보안·운영 리포트 자동화, ISO 27001 Windows 보안 점검 84개 항목 PowerShell 자동화 및 전일 대비 설정 변경(Drift) 탐지 구축</li>
-          <li><strong>권한 자동화 · DB 접근제어</strong> — AD 그룹 단일 축(SSOT) 기반 3-Table 상태머신·멱등성 PowerShell로 USB DLP·방화벽·보안 솔루션 권한 자동 전파, 핵심 업무 DB 7종 접근제어(ChakraMax Gateway/MFA · Sniffing 이원화) 및 감사로그·LVM 스토리지 구축</li>
-          <li><strong>레거시 현대화 · 엔터프라이즈 AI</strong> — 사내 Classic ASP(125개 파일·33개 web.config)의 .NET 10 LTS 보안 현대화 마스터 아키텍처 설계(ADR 10건·7대 보안 영역 강화·사전 설계 합의, 파일럿 착수 준비), ERP 변경관리 플랫폼(Dataverse·Power Automate·Copilot Studio) 단독 구축 및 사내 RAG 챗봇 운영</li>
+          <li><strong>인프라 · ID &amp; 장애 해결</strong> — Windows Server·AD·GPO·Entra ID 하이브리드 운영, 회의실 공용 PC 격리용 전용 AD Forest 신규 구축(4중 접근통제), WSUS Upstream–Downstream 배포 정비 및 0x80244007 IIS 서버사이드 장애 원인 분석·해결 <a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-1" target="_blank" rel="noopener">[문서]</a></li>
+          <li><strong>SIEM 전환 · 보안 자동화</strong> — 약 90대 서버 SIEM 로그 수집 환경(Logpresso Sonar Lite) 무중단 전환(로그 유실 0건) 및 Azure AI Foundry 일일 보안·운영 리포트 파이프라인 구현, ISO 27001 Windows 보안 점검 84개 항목 PowerShell 자동화 및 전일 대비 설정 변경(Drift) 탐지 구축 <a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-12" target="_blank" rel="noopener">[SIEM]</a><a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-4" target="_blank" rel="noopener">[ISO]</a></li>
+          <li><strong>권한 자동화 · DB 접근제어</strong> — AD 그룹 단일 축(SSOT) 기반 3-Table 상태머신·멱등성 PowerShell로 월 약 50건 규모(건당 3분 수작업 → 승인 원클릭)의 USB DLP·방화벽·보안 솔루션 권한 자동 전파 및 IT 운영 자동화(월 30건+), 핵심 업무 DB 7종 접근제어(ChakraMax Gateway/MFA · Sniffing 이원화) 및 감사로그·LVM 스토리지 구축 <a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-2" target="_blank" rel="noopener">[권한]</a><a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-14" target="_blank" rel="noopener">[DBAC]</a></li>
+          <li><strong>레거시 현대화(설계) · 엔터프라이즈 AI</strong> — 사내 Classic ASP(125개 파일·33개 web.config)의 .NET 10 LTS 보안 현대화 마스터 아키텍처 설계(ADR 10건·7대 보안 영역 강화·Stage 0 합의 완료, 파일럿 착수 준비), ERP 변경관리 플랫폼(Dataverse·Power Automate·Copilot Studio) 단독 구축 및 사내 RAG 챗봇 운영 <a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-9" target="_blank" rel="noopener">[현대화]</a><a class="doc-ref" href="https://jjunstone.github.io/portfolio/projects.html#project-15" target="_blank" rel="noopener">[ERP]</a></li>
         </ul>
       </div>
 
@@ -320,21 +328,21 @@
     </div>
 
     <div class="section">
-      <div class="section-label">핵심 기술 스택</div>
+      <div class="section-label">핵심 기술 스택 (실무 / 설계 / 개인 구현 구분)</div>
       <div class="skills-grid">
-        <div class="skills-cat">인프라 · ID</div>
+        <div class="skills-cat">인프라 · ID (실무)</div>
         <div class="skills-val">Windows Server · Active Directory · GPO · Entra ID · VMware vSphere · IIS · WSUS · Rocky Linux (LVM)</div>
-        <div class="skills-cat">보안 · DB</div>
+        <div class="skills-cat">보안 · DB (실무)</div>
         <div class="skills-val">Logpresso (SIEM) · ChakraMax (DB 접근제어) · Palo Alto · NAC · Microsoft Purview (DLP) · MSSQL</div>
-        <div class="skills-cat">개발 · 자동화</div>
-        <div class="skills-val">PowerShell · C# / .NET 10 LTS · Dapper · Classic ASP · Power Automate · Python · JavaScript</div>
-        <div class="skills-cat">클라우드 · AI · Lab</div>
-        <div class="skills-val">Azure AI Foundry · Azure OpenAI · Copilot Studio · Dataverse · Multi-Agent Orchestration · Terraform · Kubernetes · GitHub OIDC</div>
+        <div class="skills-cat">자동화 · 개발</div>
+        <div class="skills-val">PowerShell · Classic ASP · Power Automate · Dataverse · C# / .NET 10 LTS (설계) · Dapper (설계) · Python (개인)</div>
+        <div class="skills-cat">클라우드 · AI</div>
+        <div class="skills-val">Azure AI Foundry · Azure OpenAI · Copilot Studio · SharePoint/M365 · Terraform · OPA · MCP · GitHub Actions (개인 Lab)</div>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">개인사업</div>
+      <div class="section-label">개인사업 · 오픈소스 검증 코드</div>
 
       <div class="entry">
         <div class="entry-head">
@@ -355,40 +363,30 @@
           <li>임대차 계약 일정·정산 관리 프로그램을 직접 구현해 실운영 중</li>
         </ul>
       </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div><span class="entry-org">인프라 자동화 · IaC · AI 가드레일 공개 저장소</span><span class="entry-role">GitHub Actions CI 검증</span></div>
+          <div class="entry-period">개인 구현</div>
+        </div>
+        <ul class="entry-list">
+          <li><strong>infra-automation-kit · cloud-iac-baseline · agent-guardrail-mcp</strong> — PowerShell 멱등성 AD/ISO Drift 자동화(11 테스트), Azure Terraform + OPA 정책 게이트, Python/SQLite 4단계 가드레일 MCP 서버(20 테스트) <a class="doc-ref" href="https://github.com/jjunstone/jjunstone.github.io/tree/master/infra-automation-kit" target="_blank" rel="noopener">[PS/SQL]</a><a class="doc-ref" href="https://github.com/jjunstone/jjunstone.github.io/tree/master/cloud-iac-baseline" target="_blank" rel="noopener">[IaC/OPA]</a><a class="doc-ref" href="https://github.com/jjunstone/jjunstone.github.io/tree/master/agent-guardrail-mcp" target="_blank" rel="noopener">[MCP]</a></li>
+        </ul>
+      </div>
     </div>
 
-    <div class="two-col">
-      <div class="section">
-        <div class="section-label">학력</div>
-        <ul class="compact-list">
-          <li class="compact-item">
-            <span><strong>연세대학교 미래캠퍼스</strong> · 컴퓨터정보통신공학 학사</span>
-            <span class="compact-sub">2018.03 – 2024.08</span>
-          </li>
-          <li class="compact-item">
-            <span><strong>육군 정보통신반 전산병</strong> · 전산실 인프라 운영</span>
-            <span class="compact-sub">2019.01 – 2020.08</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="section">
-        <div class="section-label">자격증</div>
-        <ul class="compact-list">
-          <li class="compact-item">
-            <span><strong>SQL 개발자 (SQLD)</strong> · 한국데이터산업진흥원</span>
-            <span class="compact-sub">2026.03</span>
-          </li>
-          <li class="compact-item">
-            <span><strong>데이터분석 준전문가 (ADsP)</strong> · 한국데이터산업진흥원</span>
-            <span class="compact-sub">2023.03</span>
-          </li>
-          <li class="compact-item">
-            <span><strong>컴퓨터활용능력 1급</strong> · 대한상공회의소</span>
-            <span class="compact-sub">2024.03</span>
-          </li>
-        </ul>
-      </div>
+    <div class="section">
+      <div class="section-label">학력 · 병역</div>
+      <ul class="compact-list">
+        <li class="compact-item">
+          <span><strong>연세대학교 미래캠퍼스</strong> · 컴퓨터정보통신공학 학사</span>
+          <span class="compact-sub">2018.03 – 2024.08</span>
+        </li>
+        <li class="compact-item">
+          <span><strong>육군 정보통신반 전산병</strong> · 전산실 인프라 운영</span>
+          <span class="compact-sub">2019.01 – 2020.08</span>
+        </li>
+      </ul>
     </div>
 
     <div class="footer">

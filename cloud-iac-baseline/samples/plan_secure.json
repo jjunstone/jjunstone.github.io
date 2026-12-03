@@ -1,0 +1,73 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "azurerm_resource_group.baseline",
+      "type": "azurerm_resource_group",
+      "change": {
+        "after": {
+          "name": "rg-corp-ops-prod-krc",
+          "location": "koreacentral",
+          "tags": {
+            "environment": "prod",
+            "owner": "infra-security",
+            "cost_center": "IT-SEC-01"
+          }
+        }
+      }
+    },
+    {
+      "address": "module.network.azurerm_network_security_group.app",
+      "type": "azurerm_network_security_group",
+      "change": {
+        "after": {
+          "tags": {
+            "environment": "prod",
+            "owner": "infra-security",
+            "cost_center": "IT-SEC-01"
+          },
+          "security_rule": [
+            {
+              "name": "AllowHttpsFromVnet",
+              "direction": "Inbound",
+              "access": "Allow",
+              "source_address_prefix": "VirtualNetwork",
+              "destination_port_range": "443"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "module.security.azurerm_storage_account.audit",
+      "type": "azurerm_storage_account",
+      "change": {
+        "after": {
+          "https_traffic_only_enabled": true,
+          "min_tls_version": "TLS1_2",
+          "allow_nested_items_to_be_public": false,
+          "tags": {
+            "environment": "prod",
+            "owner": "infra-security",
+            "cost_center": "IT-SEC-01"
+          }
+        }
+      }
+    },
+    {
+      "address": "module.security.azurerm_key_vault.main",
+      "type": "azurerm_key_vault",
+      "change": {
+        "after": {
+          "purge_protection_enabled": true,
+          "enable_rbac_authorization": true,
+          "tags": {
+            "environment": "prod",
+            "owner": "infra-security",
+            "cost_center": "IT-SEC-01"
+          }
+        }
+      }
+    }
+  ]
+}

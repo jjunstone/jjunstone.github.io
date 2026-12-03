@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://jjunstone.github.io/">
 <meta property="og:title" content="이준석 | Infrastructure &amp; Security Engineer">
 <meta property="og:description" content="엔터프라이즈 인프라·보안 운영(AD·SIEM·DBAC), 운영 자동화, 클라우드·AI 아키텍처 포트폴리오">
+<meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,10 +77,19 @@
     font-size:1.05rem;
     line-height:1.7;
     color:var(--ink-soft);
-    margin:0 0 40px;
+    margin:0 0 14px;
     opacity:0;
     word-break:keep-all;
     overflow-wrap:break-word;
+  }
+
+  .profile-line{
+    font-size:.82rem;
+    line-height:1.6;
+    color:#737373;
+    letter-spacing:.01em;
+    margin:0 0 36px;
+    opacity:0;
   }
 
   .actions{
@@ -171,18 +181,20 @@
   .no-js .eyebrow,
   .no-js .name,
   .no-js .desc,
+  .no-js .profile-line,
   .no-js .action,
   .no-js .home-util,
   html:not(.motion-ready) .eyebrow,
   html:not(.motion-ready) .name,
   html:not(.motion-ready) .desc,
+  html:not(.motion-ready) .profile-line,
   html:not(.motion-ready) .action,
   html:not(.motion-ready) .home-util{
     opacity:1;
   }
 
   @media (prefers-reduced-motion: reduce){
-    .eyebrow, .name, .desc, .action, .home-util{ opacity:1 !important; transform:none !important; }
+    .eyebrow, .name, .desc, .profile-line, .action, .home-util{ opacity:1 !important; transform:none !important; }
   }
 
   @media (max-width:560px){
@@ -193,9 +205,10 @@
 </head>
 <body>
   <div class="home">
-    <p class="eyebrow">Infrastructure &amp; Security Engineer</p>
+    <p class="eyebrow">Infrastructure &amp; Automation Engineer</p>
     <h1 class="name">이준석</h1>
-    <p class="desc">기업 인프라·보안 운영 현장의 문제를 구조와 자동화로 해결하고,<br>그 경험을 바탕으로 클라우드·플랫폼 영역으로 확장하는 엔지니어입니다.</p>
+    <p class="desc">기업 인프라·보안 운영 현장의 반복 문제를 구조와 자동화로 정리하고,<br>실무에서 검증한 운영 기준을 코드와 클라우드 영역으로 확장하고 있습니다.</p>
+    <p class="profile-line">법무법인(유) 율촌 인프라보안팀 (2024.04 – 현재) · Windows/AD · SIEM · PowerShell · M365/Azure</p>
 
     <div class="actions">
       <a class="action" href="./career.html">
@@ -203,28 +216,28 @@
           <span class="action-title">경력과 경험</span>
           <span class="action-arrow">→</span>
         </span>
-        <span class="action-sub">이력서 · 경력 타임라인 · 기술 스택</span>
+        <span class="action-sub">경력 타임라인 · 기술 스택(실무/Lab 구분) · 이력서</span>
       </a>
       <a class="action" href="./portfolio/projects.html">
         <span class="action-title-row">
           <span class="action-title">Production Projects</span>
           <span class="action-arrow">→</span>
         </span>
-        <span class="action-sub">실무 운영 · 보안 · 자동화 12건 (핵심 4대 대표작 포함)</span>
+        <span class="action-sub">90대 서버 SIEM 전환 · AD 권한 자동화 · WSUS/IIS 등 실무 12건</span>
       </a>
       <a class="action" href="./portfolio/lab.html">
         <span class="action-title-row">
           <span class="action-title">Personal Lab</span>
           <span class="action-arrow">→</span>
         </span>
-        <span class="action-sub">직접 구현(MCP·Python) · 클라우드/시스템 학습 프로토타입 5건</span>
+        <span class="action-sub">실행 코드·CI 3종(PowerShell·Terraform·MCP) 및 학습 프로토타입</span>
       </a>
       <a class="action" href="./portfolio/notes.html">
         <span class="action-title-row">
           <span class="action-title">SSD Archive</span>
           <span class="action-arrow">→</span>
         </span>
-        <span class="action-sub">기술 블로그 리딩 아카이브 · 외부 아키텍처 사례 정리</span>
+        <span class="action-sub">기술 문서 리딩 아카이브 · 외부 아키텍처 사례 기록</span>
       </a>
     </div>
 
@@ -246,7 +259,7 @@
 
       if (!reduced) {
         animate(
-          '.eyebrow, .name, .desc',
+          '.eyebrow, .name, .desc, .profile-line',
           { opacity: [0, 1], y: [10, 0] },
           { duration: 0.5, delay: stagger(0.08), easing: [0.22, 1, 0.36, 1] }
         );

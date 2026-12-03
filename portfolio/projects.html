@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://jjunstone.github.io/portfolio/projects.html" />
   <meta property="og:title" content="Production Projects | 이준석" />
   <meta property="og:description" content="SIEM 전환·AD 권한 자동화·Classic ASP .NET 10 보안 현대화·DB 접근제어 등 실무 프로젝트 12건 관리문서" />
+<meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -485,6 +486,15 @@
       font-size: 16px; cursor: pointer; display: grid; place-items: center; transition: .15s;
     }
     .lightbox-close:hover { background: rgba(255,255,255,.18); }
+    .doc-repo-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border: 1px solid #d1d5db; border-left: 3px solid #173c78;
+      border-radius: 6px; background: #f8fafc; text-decoration: none;
+      color: #141414; font-size: .85rem; transition: border-color .16s ease, background .16s ease;
+    }
+    .doc-repo-link:hover { border-color: #173c78; background: #f1f5f9; }
+    .doc-repo-link strong { color: #173c78; font-weight: 700; }
+    .doc-repo-link span.arrow { color: #173c78; font-weight: 700; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -502,7 +512,7 @@
 
 <div class="body-wrap">
 
-  <!-- ── Explore bar: 검색(상단 중앙) + 대분류 5개(그 아래 한 줄) ── -->
+  <!-- ── Explore bar: 대분류 5개 ── -->
   <div class="explore-bar">
     <div class="explore-categories" id="exploreCategories"></div>
   </div>
@@ -852,8 +862,10 @@ projectDocuments[2] = [
       ['프로젝트명', 'AD 기반 접근권한 자동화'],
       ['문서번호', 'INF-SEC-002'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
+      ['담당 역할', '아키텍처·3-Table DB 설계, 멱등성 PowerShell 배치 개발·운영 주도 (방화벽/DLP 정책 검토는 팀 내 협의)'],
       ['관련 기술', 'Active Directory · DLP · Firewall · PowerShell · Web (ASP) · MSSQL'],
     ]},
+    { type: 'repoLink', label: '익명화 실행 코드 (infra-automation-kit)', desc: '5-State 상태머신 · 멱등성 PowerShell 동기화 및 MSSQL 3-Table DDL + 자동화 테스트 11건', url: 'https://github.com/jjunstone/jjunstone.github.io/tree/master/infra-automation-kit' },
     { type: 'text', content: 'AD 그룹 멤버십을 단일 신뢰 소스로 삼아, USB DLP 예외·방화벽 애플리케이션 접근·보안 솔루션 접근 통제 등 이기종 시스템의 접근 권한을 신청→승인→반영→회수까지 자동 전파하는 이벤트 기반 체계입니다.' },
     { type: 'heading', text: '추진 배경' },
     { type: 'text', content: 'USB 파일 이동 예외 처리는 기존에 제출용 USB 개별 Device ID를 추출해 DLP 예외 목록에 등록하는 **방식(Device ID 수동 등록)**으로 운영되었습니다. USB가 늘어날 때마다 Device ID 추출 → DLP 예외 등록 → 식별번호 라벨링 → 사용 종료 후 권한 회수까지 네 단계를 반복해야 했고, 제출용 USB 수량이 늘수록 **관리 부담이 선형적으로 누적되는 구조**였습니다.' },
@@ -962,10 +974,10 @@ WHERE m.sync_status = 'APPLIED'
     ]},
     { type: 'heading', text: '결과 및 성과' },
     { type: 'metric', items: [
-      { value: '3개 시스템', label: 'USB DLP · 방화벽 애플리케이션 접근 · 보안 솔루션 접근 통제를 동일 아키텍처로 통합 관리' },
-      { value: 'AD 그룹 단일 축', label: '권한 유형이 늘어도 관리 포인트는 AD 그룹으로 수렴' },
-      { value: 'Device → User 전환', label: '물리 USB Device ID 개별 등록 업무를 사용자 계정 기반 예외 관리로 전환' },
-      { value: '수동 → 자동 반영', label: '관리자 콘솔의 개별 수동 등록 작업을 AD 그룹 멤버십 기반 자동 반영으로 전환' }
+      { value: '월 약 50건', label: 'USB DLP · 방화벽 · 보안 솔루션 예외 신청을 AD 그룹(SSOT) 단일 파이프라인으로 처리' },
+      { value: '건당 3분 → 원클릭', label: '수동 Device ID 등록·콘솔 처리·회수 업무를 관리자 승인 버튼 1회 후 자동 반영·만료 회수로 전환' },
+      { value: '3개 시스템 통합', label: '권한 유형이 늘어도 관리 포인트는 AD 그룹 단일 축으로 수렴' },
+      { value: 'Device → User 전환', label: '물리 USB Device ID 개별 등록 방식을 사용자 계정 기반 예외 관리로 전환' }
     ]},
     { type: 'heading', text: '회고' },
     { type: 'retro', content: 'USB DLP라는 좁은 범위에서 먼저 검증한 상태 머신·자동화 패턴을 방화벽, 이어서 보안 솔루션 접근 통제까지 확장하면서, 시스템이 하나씩 늘어날수록 설계 리스크가 눈에 띄게 줄어드는 것을 확인했습니다. 고정 그룹 조회를 동적 매핑 조회로 일반화하고 1-Table을 3-Table로 정규화하는 과정은 필요했지만, AD 그룹을 축으로 신청→승인→반영→회수를 잇는 큰 골격은 그대로 재사용할 수 있었습니다.' },
@@ -979,8 +991,10 @@ projectDocuments[13] = [
       ['프로젝트명', 'MSSQL 운영 표준·성능 개선'],
       ['문서번호', 'DB-OPS-013'],
       ['프로젝트 상태', 'Completed'],
+      ['담당 역할', '신규 관리 DB 모델링·Audit 로깅·복합 인덱스 튜닝·Linked Server 최소 권한 정비 직접 수행'],
       ['관련 기술', 'MSSQL · SSMS · Data Modeling · Execution Plan · Database Mail · Linked Server'],
     ]},
+    { type: 'repoLink', label: '익명화 DDL 패턴 (infra-automation-kit)', desc: 'DML Audit 로그 테이블 · 필터링 복합 인덱스 · 최소 권한 로그인 템플릿', url: 'https://github.com/jjunstone/jjunstone.github.io/blob/master/infra-automation-kit/sql/mssql_audit_and_index.sql' },
     { type: 'text', content: '사내 데이터베이스의 전체 연결 구조(Topology)와 운영 기조를 파악하고, 이를 바탕으로 ① 신규 관리용 DB 스키마 설계 및 감사(Audit) 로깅 표준 적용, ② 인접 DB 간 동기화 시차(Latency)를 고려한 운영 설계, ③ 실행 계획 기반 쿼리 튜닝 및 Linked Server 최소 권한 정비를 수행한 프로젝트입니다. (외부 솔루션을 통한 DB 접근제어·게이트웨이 구축은 별도 DB 접근제어 프로젝트에서 다룹니다.)' },
     { type: 'heading', text: '추진 배경' },
     { type: 'text', content: '인프라 자동화 및 사내 관리 웹 페이지를 새로 구축하면서 직접 백엔드 MSSQL 테이블과 프로시저를 설계해야 했고, 동시에 기존에 운영 중인 여러 기간계 DB들을 안정적으로 관리해야 했습니다. 단순히 쿼리 몇 줄을 짜는 것이 아니라, 기존 사내 DB들이 어떤 규칙으로 설계되어 있고 서로 어떻게 데이터를 주고받는지 **아키텍처와 운영 기조를 먼저 깊이 이해하는 것**이 핵심이었습니다.' },
@@ -1187,12 +1201,12 @@ beginDialog:
   mkDoc(5, '06', [
     { type: 'heading', text: '결과 및 성과' },
     { type: 'metric', items: [
-      { value: '24/7', label: '비업무시간(공휴일·주말)에도 사내 문의 즉시 대응' },
-      { value: '반복 문의 감소', label: 'IT/총무 담당자의 단순 반복 응대 부담 완화 및 티켓 자동화' },
-      { value: 'Teams 사이드바', label: '챗봇 접근 경로 단순화 및 실제 사용량 증가' }
+      { value: '24/7', label: '야간·휴일 등 비업무시간에도 사내 절차·매뉴얼 즉시 조회 지원' },
+      { value: 'Strict Grounding', label: '승인된 사내 매뉴얼 외 일반 지식 생성을 차단해 환각 리스크 통제' },
+      { value: 'Delegated 권한', label: '호출자 본인 세션 권한 범위 내에서만 Graph API 조회 허용' }
     ]},
-    { type: 'heading', text: '회고' },
-    { type: 'retro', content: '사내에 AI를 들이는 일은 **기술 통합 문제이기 이전에 신뢰와 채택의 문제**라는 걸 확인했습니다. AI가 참조할 자료의 범위와 사용자 권한을 먼저 검토하고, 전사 M365 보호 정책과 이 프로젝트의 적용 범위를 구분하는 것이 중요했습니다. 챗봇도 응답 품질뿐 아니라 Teams 사이드바로 접근 경로를 줄여 실제 사용 장벽을 낮추는 일이 필요했습니다. 결국 **기술적으로 정교한 것과 사람들이 안전하게 실제로 쓰게 만드는 것**을 함께 설계해야 한다는 점을 배웠습니다.' },
+    { type: 'heading', text: '회고 (도입 한계 및 운영 교훈)' },
+    { type: 'retro', content: 'Teams 사이드바 고정과 사내 메일 서명 안내 캠페인으로 접근 장벽을 낮췄지만, 기존에 담당자에게 직접 묻던 습관과 정형화되지 않은 예외 질문 비중 때문에 **일상적인 사용량은 초기 기대보다 제한적이었고 주로 비업무시간 절차 조회 중심으로 활용**되었습니다. 이 경험을 통해 사내 AI는 단순 Q&A 챗봇만 띄우기보다, **실제 신청·승인·처리 워크플로우 안에 직접 결합하는 방식(IT 운영 자동화 · ERP 변경관리 플랫폼)**이 현장 채택률과 효용이 훨씬 높다는 운영 교훈을 얻었습니다.' },
   ]),
 ];
 
@@ -1400,9 +1414,9 @@ projectDocuments[6] = [
   mkDoc(6, '06', [
     { type: 'heading', text: '성과 지표 및 Before / After' },
     { type: 'metric', items: [
-      { value: '승인 기반 자동 처리', label: '수작업 직접 수정 방식을 Approval 결재 후 자동 실행 방식으로 전환' },
-      { value: '24/7 무인 실행', label: 'Unattended RPA 도입으로 야간·휴일에도 중단 없는 배치 처리' },
-      { value: '단일 폼 통합', label: '파편화된 요청 채널을 표준 Forms + SharePoint 자동 이력화로 일원화' }
+      { value: '월 30건 이상', label: '인사 변동 · 자산 관리 · 단기 인력 정책 예외 등 반복 IT 운영 요청을 실운영에서 자동 처리' },
+      { value: '24/7 무인 실행', label: 'Unattended RPA 도입으로 담당자 PC 상태·근무시간과 무관하게 중단 없는 처리' },
+      { value: '승인·이력 일원화', label: '파편화된 메일 요청을 Forms + Approval 결재 + SharePoint 자동 이력화로 통합' }
     ]},
     { type: 'table', headers: ['구분', 'Before (도입 전)', 'After (도입 후)'], rows: [
       ['요청 접수 및 확인', '개별 메일·메신저 수작업 확인', 'Forms 제출 및 메일 수신 시 자동 Trigger'],
@@ -1422,8 +1436,10 @@ projectDocuments[4] = [
       ['프로젝트명', 'Windows 보안점검 자동화'],
       ['문서번호', 'INF-SEC-004'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
+      ['담당 역할', '84개 항목 판정 기준 재정의(시니어 협의), PowerShell 진단 스크립트·Logpresso 전일 대비 Drift 파이프라인 직접 구현'],
       ['관련 기술', 'PowerShell · Windows Server · Task Scheduler · Logpresso · JSON'],
     ]},
+    { type: 'repoLink', label: '익명화 Drift 엔진 (infra-automation-kit)', desc: '5대 보안 영역 정규화 스냅샷 비교 및 Regression/Recovery 자동 분류 PowerShell 스크립트', url: 'https://github.com/jjunstone/jjunstone.github.io/blob/master/infra-automation-kit/scripts/Invoke-IsoBaselineAudit.ps1' },
     { type: 'text', content: 'ISO 27001 인증 유지를 위한 Windows Server 보안 점검 체계를 자동화하고, PowerShell과 Logpresso를 활용해 취약점 진단부터 결과 수집·시각화까지 운영 프로세스를 구축한 프로젝트입니다.' },
     { type: 'heading', text: '추진 배경' },
     { type: 'text', content: '기존에는 연 1회 외부 진단업체를 통해 표준 가이드라인 기준으로 인프라 진단과 위험평가를 진행해왔지만, 관리 대상 서버 수가 많고 매번 수동으로 확인·취합하는 방식이라 **점검 시간 소모와 설정 편차 확인에 어려움**이 있었습니다. 또한 정형화된 외부 매뉴얼만으로는 사내에서 실제 구동 중인 애플리케이션 특성이나 일상적인 **설정 변경(Drift)을 상시 탐지**하기 어려워, 사내 Windows 서버 보안 가이드라인을 기반으로 **자체 자동 진단 및 SIEM(Logpresso) 연동 체계**를 구축했습니다.' },
@@ -1509,10 +1525,10 @@ Test-AccountLockoutThreshold | ConvertTo-Json | Out-File "\\\\siem-collector\\au
   mkDoc(4, '06', [
     { type: 'heading', text: '결과 및 성과' },
     { type: 'metric', items: [
-      { value: '84개 항목 자동화', label: '계정·서비스·패치·로그·보안 5대 영역 일일 자동 점검 구현' },
-      { value: 'PowerShell → Logpresso', label: '진단 결과 자동 수집·정규화·대시보드 시각화 파이프라인 완성' },
-      { value: '전일 대비 변경 탐지', label: '일일 자동 비교 쿼리 및 메일 알림으로 설정 변경(Configuration Drift) 조기 식별' },
-      { value: '외주 의존도 절감', label: '연 1회 일회성 수동 진단을 상시 자체 진단·모니터링 체계로 전환' }
+      { value: '84개 항목 일일 점검', label: '계정·서비스·패치·로그·보안 5대 영역을 전사 Windows 서버군에 매일 자동 진단' },
+      { value: '기준치 미달 일괄 정비', label: '초기 자동 전수 점검으로 식별된 기준치 미달 항목을 사내 표준값으로 일괄 조정(Remediation)' },
+      { value: '전일 대비 Drift 검증', label: 'PowerShell → Logpresso 일일 비교 파이프라인으로 비인가 설정 변경 없음을 상시 확인' },
+      { value: '상시 자체 진단 전환', label: '연 1회 일회성 외부 수동 진단을 일상적인 자체 모니터링·정비 체계로 전환' }
     ]},
     { type: 'heading', text: '회고' },
     { type: 'retro', content: '처음에는 대시보드를 화려하게 만드는 데 집중했지만, 시니어 엔지니어들과의 리뷰를 통해 "**보안 자동화의 핵심은 화면이 아니라 우리 환경에서 놓치기 쉬운 취약점을 실제로 잡아내는 체크리스트의 정교함**"이라는 걸 배웠습니다. 어떤 기준을 Pass/Non-pass로 볼지 표준을 먼저 명확히 정의하고 나니 스크립트와 SIEM 연동은 그 기준을 코드로 옮기는 명확한 작업이 되었습니다.' },
@@ -1619,6 +1635,7 @@ projectDocuments[1] = [
       ['프로젝트명', '공용 PC 격리용 AD Forest 구축'],
       ['문서번호', 'INF-OPS-001'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
+      ['담당 역할', '공용 PC 전용 AD Forest·OU/GPO·4중 통제 직접 구축 / 전사 WSUS Upstream–Downstream 점검 및 0x80244007 IIS 장애 분석·조치 직접 수행'],
       ['관련 기술', 'Windows Server · Active Directory · DNS · GPO · WSUS · IIS · VMware vSphere · Firewall'],
     ]},
     { type: 'text', content: '대표 구축은 회의실 공용 PC를 위해 사내 업무용 AD와 분리된 전용 AD Forest를 새로 구성한 작업입니다. 전사 Windows PC용 WSUS 운영과 서버 오류 대응은 별도로 수행한 관련 운영 개선이며, 아래에서 구분해 설명합니다.' },
@@ -1725,6 +1742,7 @@ projectDocuments[14] = [
       ['프로젝트명', 'DB 접근제어·감사로그 구축'],
       ['문서번호', 'SEC-DB-014'],
       ['프로젝트 상태', 'In Operation (운영 중)'],
+      ['담당 역할', '인프라·보안 담당: Gateway/Sniffing 이원화 구조 설계, Rocky Linux OS 하드닝·LVM 스토리지 분리, 정책/MFA/시간 통제 기준 수립·검증 (솔루션 엔진 설치는 벤더 SE 협업)'],
       ['관련 기술', 'WAREVALLEY ChakraMax · Gateway · Sniffing · MS OTP (2FA) · Rocky Linux · LVM'],
     ]},
     { type: 'text', content: '사내 주요 데이터베이스에 대한 사용자 접근을 통제하고 SQL 실행 이력을 중앙에서 관리하기 위해 DB 접근제어 환경을 구축한 프로젝트입니다. 단순히 솔루션을 설치하는 데 그치지 않고, 내부 사용자 접근·기간계 시스템 연동·외부 유지보수 인력 통제·MFA·장기 감사로그 아카이빙·서버 하드닝을 하나의 보안 아키텍처로 통합 설계했습니다.' },
@@ -2250,6 +2268,9 @@ function renderSection(sec, secIndex) {
 
     case 'code':
       return `<div class="doc-sec"><pre class="doc-code-block">${escapeHtml(sec.code)}</pre>${sec.caption ? `<div class="doc-code-caption">${escapeHtml(sec.caption)}</div>` : ''}</div>`;
+
+    case 'repoLink':
+      return `<div class="doc-sec"><a class="doc-repo-link" href="${escapeHtml(sec.url)}" target="_blank" rel="noopener"><span><strong>${escapeHtml(sec.label)}</strong> — ${escapeHtml(sec.desc)}</span><span class="arrow">GitHub ↗</span></a></div>`;
 
     case 'tags':
       return `<div class="doc-sec"><div class="doc-tag-wrap">${sec.items.map(k => `<span class="doc-tag-chip">${escapeHtml(k)}</span>`).join('')}</div></div>`;

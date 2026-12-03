@@ -1,0 +1,10 @@
+{
+  "snapshot_date": "2026-12-03",
+  "checks": [
+    { "host": "APP-SRV-01", "control_id": "ACC-01", "domain": "Account",  "title": "Guest account disabled",       "status": "PASS", "observed_value": "Disabled" },
+    { "host": "APP-SRV-01", "control_id": "SVC-04", "domain": "Service",  "title": "RemoteRegistry stopped",       "status": "FAIL", "observed_value": "Running" },
+    { "host": "APP-SRV-01", "control_id": "LOG-02", "domain": "Log",      "title": "Security log >= 256MB",        "status": "PASS", "observed_value": "512MB" },
+    { "host": "APP-SRV-01", "control_id": "SEC-11", "domain": "Security", "title": "SMBv1 protocol disabled",      "status": "PASS", "observed_value": "Disabled" },
+    { "host": "APP-SRV-01", "control_id": "PAT-01", "domain": "Patch",    "title": "WSUS last sync <= 7d",         "status": "PASS", "observed_value": "3d" }
+  ]
+}

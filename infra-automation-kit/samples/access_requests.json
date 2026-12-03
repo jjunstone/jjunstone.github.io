@@ -1,0 +1,50 @@
+{
+  "initial_ad_groups": {
+    "GRP-USB-DLP-EXEMPT": ["user.already", "user.expired"],
+    "GRP-FW-ERP-443": ["user.active.fw"]
+  },
+  "requests": [
+    {
+      "request_id": "REQ-1001",
+      "user_id": "user.new",
+      "target_ad_group": "GRP-USB-DLP-EXEMPT",
+      "state": "APPROVED",
+      "expires_at_utc": "2026-12-10T00:00:00Z"
+    },
+    {
+      "request_id": "REQ-1002",
+      "user_id": "user.already",
+      "target_ad_group": "GRP-USB-DLP-EXEMPT",
+      "state": "APPROVED",
+      "expires_at_utc": "2026-12-10T00:00:00Z"
+    },
+    {
+      "request_id": "REQ-1003",
+      "user_id": "user.expired",
+      "target_ad_group": "GRP-USB-DLP-EXEMPT",
+      "state": "APPLIED",
+      "expires_at_utc": "2026-12-01T00:00:00Z"
+    },
+    {
+      "request_id": "REQ-1004",
+      "user_id": "user.active.fw",
+      "target_ad_group": "GRP-FW-ERP-443",
+      "state": "APPLIED",
+      "expires_at_utc": "2026-12-20T00:00:00Z"
+    },
+    {
+      "request_id": "REQ-1005",
+      "user_id": "user.pending",
+      "target_ad_group": "GRP-FW-ERP-443",
+      "state": "REQUESTED",
+      "expires_at_utc": "2026-12-20T00:00:00Z"
+    },
+    {
+      "request_id": "REQ-1006",
+      "user_id": "user.rejected",
+      "target_ad_group": "GRP-FW-ERP-443",
+      "state": "REJECTED",
+      "expires_at_utc": "2026-12-20T00:00:00Z"
+    }
+  ]
+}

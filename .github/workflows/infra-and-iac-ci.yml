@@ -1,0 +1,67 @@
+name: infra-and-iac CI
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - 'infra-automation-kit/**'
+      - 'cloud-iac-baseline/**'
+      - '.github/workflows/infra-and-iac-ci.yml'
+  pull_request:
+    paths:
+      - 'infra-automation-kit/**'
+      - 'cloud-iac-baseline/**'
+
+jobs:
+  infra-powershell-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run PowerShell AD SSOT & ISO Drift verification suite
+        shell: pwsh
+        run: ./infra-automation-kit/tests/Run-InfraTests.ps1
+
+  terraform-and-opa-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+          terraform_wrapper: false
+
+      - name: Terraform Format Check
+        working-directory: cloud-iac-baseline
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init & Validate (No Cloud Credentials)
+        working-directory: cloud-iac-baseline/envs/baseline
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Install OPA & Conftest
+        run: |
+          curl -sSL -o /usr/local/bin/opa https://openpolicyagent.org/downloads/v0.70.0/opa_linux_amd64_static
+          chmod +x /usr/local/bin/opa
+          curl -sSL https://github.com/open-policy-agent/conftest/releases/download/v0.56.0/conftest_0.56.0_Linux_x86_64.tar.gz | tar xz -C /usr/local/bin conftest
+
+      - name: Run OPA Rego Unit Tests
+        working-directory: cloud-iac-baseline
+        run: opa test policy/ -v
+
+      - name: Verify Conftest Passes Secure Plan & Blocks Insecure Plan
+        working-directory: cloud-iac-baseline
+        run: |
+          conftest test samples/plan_secure.json -p policy/
+          if conftest test samples/plan_insecure.json -p policy/; then
+            echo "ERROR: insecure plan was unexpectedly allowed"
+            exit 1
+          fi
+
+      - name: Run Python Baseline Integrity Tests
+        working-directory: cloud-iac-baseline
+        run: python3 -m unittest discover -s tests -v

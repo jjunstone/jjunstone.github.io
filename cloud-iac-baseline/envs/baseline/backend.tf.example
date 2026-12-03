@@ -1,0 +1,10 @@
+# Example remote state configuration using Azure Storage + GitHub OIDC (no static secrets)
+# terraform {
+#   backend "azurerm" {
+#     resource_group_name  = "rg-tfstate-prod-krc"
+#     storage_account_name = "sttfstateprodkrc01"
+#     container_name       = "tfstate"
+#     key                  = "baseline/prod.terraform.tfstate"
+#     use_oidc             = true
+#   }
+# }
