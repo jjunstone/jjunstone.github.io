@@ -1,26 +1,26 @@
-# CI/CD ¹èÆ÷ ÆÄÀÌÇÁ¶óÀÎ
+# CI/CD ë°°í¬ íŒŒì´í”„ë¼ì¸
 
 `mermaid
 graph LR
-    DEV[°³¹ßÀÚ ÄÚµå Ä¿¹Ô]
+    DEV[ê°œë°œìž ì½”ë“œ ì»¤ë°‹]
 
-    subgraph CI[CI ´Ü°è]
-        BUILD[ÀÚµ¿ ºôµå]
-        TEST[ÀÚµ¿ Å×½ºÆ®]
-        SCAN[º¸¾È ½ºÄµ SAST]
-        IMAGE[ÄÁÅ×ÀÌ³Ê ÀÌ¹ÌÁö ºôµå]
+    subgraph CI[CI ë‹¨ê³„]
+        BUILD[ìžë™ ë¹Œë“œ]
+        TEST[ìžë™ í…ŒìŠ¤íŠ¸]
+        SCAN[ë³´ì•ˆ ìŠ¤ìº” SAST]
+        IMAGE[ì»¨í…Œì´ë„ˆ ì´ë¯¸ì§€ ë¹Œë“œ]
     end
 
-    subgraph CD[CD ´Ü°è]
-        STAGING[½ºÅ×ÀÌÂ¡ ¹èÆ÷]
-        APPROVE[º¸¾ÈÆÀÀå ½ÂÀÎ]
-        PROD[ÇÁ·Î´ö¼Ç ¹èÆ÷ AKS]
-        VERIFY[Çï½ºÃ¼Å© °ËÁõ]
+    subgraph CD[CD ë‹¨ê³„]
+        STAGING[ìŠ¤í…Œì´ì§• ë°°í¬]
+        APPROVE[ë³´ì•ˆíŒ€ìž¥ ìŠ¹ì¸]
+        PROD[í”„ë¡œë•ì…˜ ë°°í¬ AKS]
+        VERIFY[í—¬ìŠ¤ì²´í¬ ê²€ì¦]
     end
 
-    subgraph ROLLBACK[½ÇÆÐ ½Ã]
-        ALERT[¾Ë¸² ¹ß¼Û]
-        AUTO_ROLLBACK[ÀÚµ¿ ·Ñ¹é]
+    subgraph ROLLBACK[ì‹¤íŒ¨ ì‹œ]
+        ALERT[ì•Œë¦¼ ë°œì†¡]
+        AUTO_ROLLBACK[ìžë™ ë¡¤ë°±]
     end
 
     DEV --> BUILD
@@ -31,19 +31,19 @@ graph LR
     STAGING --> APPROVE
     APPROVE --> PROD
     PROD --> VERIFY
-    VERIFY -- ½ÇÆÐ --> ALERT
+    VERIFY -- ì‹¤íŒ¨ --> ALERT
     ALERT --> AUTO_ROLLBACK
 `
 
-## ´Ü°èº° ´ã´ç
+## ë‹¨ê³„ë³„ ë‹´ë‹¹
 
-| ´Ü°è | ´ã´ç | ÀÚµ¿È­ |
+| ë‹¨ê³„ | ë‹´ë‹¹ | ìžë™í™” |
 |------|------|--------|
-| ºôµå/Å×½ºÆ® | CI/CD ÀÚµ¿ | Azure DevOps |
-| º¸¾È ½ºÄµ | ÀÚµ¿ + º¸¾ÈÆÀÀå °ËÅä | SAST µµ±¸ |
-| ÀÌ¹ÌÁö ºôµå | DevOps»ç¿ø | Docker |
-| ½ºÅ×ÀÌÂ¡ ¹èÆ÷ | DevOps»ç¿ø | Helm |
-| ÇÁ·Î´ö¼Ç ½ÂÀÎ | ÀÎÇÁ¶ó/DevOps°úÀå | ¼öµ¿ ½ÂÀÎ |
-| ÇÁ·Î´ö¼Ç ¹èÆ÷ | ÀÚµ¿ (½ÂÀÎ ÈÄ) | AKS Rolling Update |
-| ·Ñ¹é | ÀÚµ¿ | AKS Rollback |
+| ë¹Œë“œ/í…ŒìŠ¤íŠ¸ | CI/CD ìžë™ | Azure DevOps |
+| ë³´ì•ˆ ìŠ¤ìº” | ìžë™ + ë³´ì•ˆíŒ€ìž¥ ê²€í†  | SAST ë„êµ¬ |
+| ì´ë¯¸ì§€ ë¹Œë“œ | DevOpsì‚¬ì› | Docker |
+| ìŠ¤í…Œì´ì§• ë°°í¬ | DevOpsì‚¬ì› | Helm |
+| í”„ë¡œë•ì…˜ ìŠ¹ì¸ | ì¸í”„ë¼/DevOpsê³¼ìž¥ | ìˆ˜ë™ ìŠ¹ì¸ |
+| í”„ë¡œë•ì…˜ ë°°í¬ | ìžë™ (ìŠ¹ì¸ í›„) | AKS Rolling Update |
+| ë¡¤ë°± | ìžë™ | AKS Rollback |
 

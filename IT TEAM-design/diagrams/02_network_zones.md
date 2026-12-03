@@ -1,31 +1,31 @@
-# ¸ÁºÐ¸® ±¸Á¶µµ (ÀüÀÚ±ÝÀ¶°¨µ¶±ÔÁ¤ ¸ÁºÐ¸® ¿ä°Ç)
+# ë§ë¶„ë¦¬ êµ¬ì¡°ë„ (ì „ìžê¸ˆìœµê°ë…ê·œì • ë§ë¶„ë¦¬ ìš”ê±´)
 
 `mermaid
 graph LR
-    INTERNET[ÀÎÅÍ³Ý]
+    INTERNET[ì¸í„°ë„·]
 
-    subgraph DMZ[¿ÜºÎ DMZ]
+    subgraph DMZ[ì™¸ë¶€ DMZ]
         WAF[WAF]
-        WEB[À¥¼­¹ö]
-        VPN_GW[VPN °ÔÀÌÆ®¿þÀÌ]
+        WEB[ì›¹ì„œë²„]
+        VPN_GW[VPN ê²Œì´íŠ¸ì›¨ì´]
     end
 
-    subgraph INTERNAL[³»ºÎ ¾÷¹«¸Á]
-        APP[¾÷¹« ¾ÖÇÃ¸®ÄÉÀÌ¼Ç]
+    subgraph INTERNAL[ë‚´ë¶€ ì—…ë¬´ë§]
+        APP[ì—…ë¬´ ì• í”Œë¦¬ì¼€ì´ì…˜]
         AKS[Kubernetes AKS]
-        IAM[IAM ¼­¹ö]
+        IAM[IAM ì„œë²„]
     end
 
-    subgraph RESTRICTED[Á¦ÇÑ¸Á - DB/°áÁ¦]
-        DB_SRV[µ¥ÀÌÅÍº£ÀÌ½º]
-        PAY[°áÁ¦ Ã³¸®]
-        BACKUP[¹é¾÷ ½ºÅä¸®Áö]
+    subgraph RESTRICTED[ì œí•œë§ - DB/ê²°ì œ]
+        DB_SRV[ë°ì´í„°ë² ì´ìŠ¤]
+        PAY[ê²°ì œ ì²˜ë¦¬]
+        BACKUP[ë°±ì—… ìŠ¤í† ë¦¬ì§€]
     end
 
-    subgraph MGMT[°ü¸®¸Á]
+    subgraph MGMT[ê´€ë¦¬ë§]
         BASTION[Bastion Host]
-        SIEM[SIEM/·Î±×]
-        MON[¸ð´ÏÅÍ¸µ]
+        SIEM[SIEM/ë¡œê·¸]
+        MON[ëª¨ë‹ˆí„°ë§]
     end
 
     INTERNET --> WAF
@@ -41,17 +41,17 @@ graph LR
     BASTION --> RESTRICTED
     SIEM --> MON
 
-    FW1[¹æÈ­º® 1] --> DMZ
-    FW2[¹æÈ­º® 2] --> INTERNAL
-    FW3[¹æÈ­º® 3] --> RESTRICTED
+    FW1[ë°©í™”ë²½ 1] --> DMZ
+    FW2[ë°©í™”ë²½ 2] --> INTERNAL
+    FW3[ë°©í™”ë²½ 3] --> RESTRICTED
 `
 
-## ¸ÁºÐ¸® ¿øÄ¢
+## ë§ë¶„ë¦¬ ì›ì¹™
 
-| ±¸°£ | Çã¿ë | Â÷´Ü |
+| êµ¬ê°„ | í—ˆìš© | ì°¨ë‹¨ |
 |------|------|------|
-| ÀÎÅÍ³Ý ¡æ DMZ | HTTP/HTTPS, VPN | Á÷Á¢ ³»ºÎ Á¢±Ù |
-| DMZ ¡æ ³»ºÎ | ¾Û Æ÷Æ®¸¸ | SSH, RDP, DBÆ÷Æ® |
-| ³»ºÎ ¡æ Á¦ÇÑ¸Á | ¾Û DB ¿¬°á | Á÷Á¢ Á¢±Ù |
-| °ü¸®¸Á | Bastion °æÀ¯¸¸ | Á÷Á¢ Á¢±Ù |
+| ì¸í„°ë„· â†’ DMZ | HTTP/HTTPS, VPN | ì§ì ‘ ë‚´ë¶€ ì ‘ê·¼ |
+| DMZ â†’ ë‚´ë¶€ | ì•± í¬íŠ¸ë§Œ | SSH, RDP, DBí¬íŠ¸ |
+| ë‚´ë¶€ â†’ ì œí•œë§ | ì•± DB ì—°ê²° | ì§ì ‘ ì ‘ê·¼ |
+| ê´€ë¦¬ë§ | Bastion ê²½ìœ ë§Œ | ì§ì ‘ ì ‘ê·¼ |
 

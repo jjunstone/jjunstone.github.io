@@ -194,6 +194,13 @@
     .docnb-doc-card-cta .arrow { display: inline-block; transition: transform .2s ease; }
     .docnb-doc-card:hover .docnb-doc-card-cta { color: var(--doc-accent); }
     .docnb-doc-card:hover .docnb-doc-card-cta .arrow { transform: translateX(3px); }
+    .docnb-doc-card-status { display:inline-block; font-size:9px; font-weight:700; padding:2px 6px; border-radius:999px; letter-spacing:.02em; }
+    .docnb-doc-card-status.op { background:#e8f5ee; color:#15693e; }
+    .docnb-doc-card-status.prog { background:#fef3c7; color:#92400e; }
+    .docnb-doc-card-status.done { background:#eef1f7; color:#173c78; }
+    .docnb-doc-card-summary { font-size:11px; line-height:1.5; color:var(--doc-text-muted); margin-top:8px; text-align:left; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
+    .docnb-doc-card-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; justify-content:flex-start; }
+    .docnb-doc-card-tag { font-size:9.5px; font-weight:600; color:#475569; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:4px; padding:1px 5px; }
     .docnb-doc-card-reason {
       margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--doc-border);
       font-size: 11px; color: var(--doc-text-muted); line-height: 1.55; text-align: center;
@@ -547,7 +554,7 @@
 const projects = [
   {
     id: 12,
-    priority: 1,
+    priority: 2,
     domain: 'Infrastructure',
     status: 'In Operation',
     title: 'SIEM 전환·AI 보안 리포트',
@@ -557,7 +564,7 @@ const projects = [
   },
   {
     id: 2,
-    priority: 2,
+    priority: 1,
     domain: 'Identity',
     status: 'In Operation',
     title: 'AD 권한 자동화',
@@ -567,7 +574,7 @@ const projects = [
   },
   {
     id: 9,
-    priority: 3,
+    priority: 11,
     domain: 'Application Security',
     status: 'In Progress',
     title: 'Classic ASP 보안 현대화',
@@ -577,7 +584,7 @@ const projects = [
   },
   {
     id: 1,
-    priority: 4,
+    priority: 3,
     domain: 'Infrastructure',
     status: 'In Operation',
     title: '공용 PC 전용 AD Forest',
@@ -587,7 +594,7 @@ const projects = [
   },
   {
     id: 14,
-    priority: 5,
+    priority: 4,
     domain: 'Security',
     status: 'In Operation',
     title: 'DB 접근제어·감사로그',
@@ -607,7 +614,7 @@ const projects = [
   },
   {
     id: 4,
-    priority: 7,
+    priority: 5,
     domain: 'Security',
     status: 'In Operation',
     title: 'Windows 보안점검 자동화',
@@ -617,7 +624,7 @@ const projects = [
   },
   {
     id: 13,
-    priority: 8,
+    priority: 7,
     domain: 'Database',
     status: 'Completed',
     title: 'MSSQL 운영·성능 개선',
@@ -647,7 +654,7 @@ const projects = [
   },
   {
     id: 8,
-    priority: 11,
+    priority: 8,
     domain: 'Security',
     status: 'In Operation',
     title: 'M365 협업·정보보호',
@@ -995,6 +1002,7 @@ projectDocuments[13] = [
     ]},
   ]),
   mkDoc(13, '03', [
+    { type: 'architecture', image: '../etc/Images/MSSQL_Ops_Standard.svg' },
     { type: 'heading', text: '행 단위 이력 메타 컬럼 + 독립 감사 로그 테이블 이중 설계' },
     { type: 'text', content: '팀의 DB 설계 기조를 반영해 모든 운영 테이블에는 기본적으로 **최초 생성자·생성일시, 최종 수정자·수정일시 4개의 감사 메타 컬럼**을 필수 포함하도록 표준화했습니다. 나아가 데이터의 최종 상태뿐만 아니라 변경 이력 전체를 추적할 수 있도록, 별도의 통합 감사 로그 테이블을 두고 대상 레코드 식별자, 작업 유형, 실제 실행된 SQL 구문, 클라이언트 IP, 실행 시각, 수행 계정을 적재하는 **이중 감사 아키텍처**를 적용했습니다.' },
     { type: 'heading', text: '기존 아키텍처 차용(Reuse) 및 최소 스키마(Minimal Schema) 설계' },
@@ -1236,6 +1244,7 @@ projectDocuments[9] = [
   ]),
   mkDoc(9, '03', [
     { type: 'heading', text: 'End-to-End 요청 및 보안 통제 흐름 (TO-BE)' },
+    { type: 'architecture', image: '../etc/Images/Classic_ASP_Modernization.svg' },
     { type: 'flow', steps: ['Browser (UTF-8 · CSRF 토큰)', 'IIS (Windows Auth · URL Rewrite)', 'Middleware (보안 헤더 · 전역 예외)', 'Authorization Policy (Default Deny · AD 그룹)', 'Razor Pages / Minimal APIs', 'Common 5종 (Dapper @param · AuditLog)', 'SQL Server (테스트/운영 분리)'] },
     { type: 'heading', text: '단일 통합 앱 4폴더 구조 (Modular Monolith)' },
     { type: 'code', code: `IntranetApp/
@@ -1500,7 +1509,7 @@ Test-AccountLockoutThreshold | ConvertTo-Json | Out-File "\\\\siem-collector\\au
   mkDoc(4, '06', [
     { type: 'heading', text: '결과 및 성과' },
     { type: 'metric', items: [
-      { value: '**84개 항목 자동화**', label: '계정·서비스·패치·로그·보안 5대 영역 일일 자동 점검 구현' },
+      { value: '84개 항목 자동화', label: '계정·서비스·패치·로그·보안 5대 영역 일일 자동 점검 구현' },
       { value: 'PowerShell → Logpresso', label: '진단 결과 자동 수집·정규화·대시보드 시각화 파이프라인 완성' },
       { value: '전일 대비 변경 탐지', label: '일일 자동 비교 쿼리 및 메일 알림으로 설정 변경(Configuration Drift) 조기 식별' },
       { value: '외주 의존도 절감', label: '연 1회 일회성 수동 진단을 상시 자체 진단·모니터링 체계로 전환' }
@@ -1737,6 +1746,7 @@ projectDocuments[14] = [
   ]),
   mkDoc(14, '03', [
     { type: 'heading', text: '접근 주체별 이원화 아키텍처 (Gateway vs Sniffing)' },
+    { type: 'architecture', image: '../etc/Images/DB_Access_Control.svg' },
     { type: 'list', items: [
       '① 사용자 직접 DB 접근 (Gateway 방식): 내부/외부 사용자(SSMS 등) → ChakraMax Gateway(MFA 인증 · 권한 · 시간대 정책 검증) → 대상 DB → 실시간 감사로그 적재 — 사람이 직접 쿼리 툴로 접속하는 경로는 **Gateway를 경유하도록 강제**해 사전 차단과 MFA 인증을 적용했습니다.',
       '② 시스템 간 DB 연동 (Sniffing 방식): WEB / WAS / 배치 서버 / BI → 기존 DB 직접 통신 유지 → Sniffing Agent(패킷 미러링/스니핑) → 감사로그 수집 — 기간계 애플리케이션의 Connection String을 변경하면 장애 리스크가 발생하므로, 기존 연결은 그대로 유지하면서 네트워크/에이전트 레벨에서 SQL 패킷만 수집하는 **Sniffing 방식**을 결합했습니다.'
@@ -1892,6 +1902,7 @@ projectDocuments[12] = [
     ]},
   ]),
   mkDoc(12, '03', [
+    { type: 'architecture', image: '../etc/Images/SIEM_AI_Report.svg' },
     { type: 'heading', text: '1단계 전환 전략 플로우' },
     { type: 'flow', steps: ['점프 서버 3대 사전 배치 테스트', 'SIEM 서버 OS 업그레이드 및 Sonar Lite 구축', '구버전 STD 별도 포트 병행 운영 유지', '약 90여 대 서버 에이전트 무중단 자동 재설치', '신규 스키마·문법 기반 대시보드 쿼리 전면 재작성'] },
     { type: 'list', items: [
@@ -2269,7 +2280,7 @@ function renderProjectGallery() {
       <div class="docnb-doc-grid">        ${list.map((p, i) => `
           <div class="docnb-doc-card" data-project-id="${p.id}" onclick="openDocModal(${p.id})">
             <div class="docnb-doc-card-top">
-              <span class="docnb-doc-card-eyebrow2">PROJECT REPORT</span>
+              <span class="docnb-doc-card-status ${p.status === 'In Operation' ? 'op' : (p.status === 'In Progress' ? 'prog' : 'done')}">${escapeHtml(p.status)}</span>
               <span class="docnb-doc-card-no">No. ${String(i + 1).padStart(2, '0')}</span>
             </div>
             <div class="docnb-doc-card-rule"></div>
@@ -2278,7 +2289,8 @@ function renderProjectGallery() {
               <div class="docnb-doc-card-title-line"></div>
               <div class="docnb-doc-card-title2">${escapeHtml(p.title)}</div>
               <div class="docnb-doc-card-title-line"></div>
-              <div class="docnb-doc-card-subtitle2">(${escapeHtml(p.domain)})</div>
+              <p class="docnb-doc-card-summary">${escapeHtml(p.desc)}</p>
+              <div class="docnb-doc-card-tags">${(p.tags || []).slice(0, 3).map(t => `<span class="docnb-doc-card-tag">${escapeHtml(t)}</span>`).join('')}</div>
             </div>
             <div class="docnb-doc-card-spacer-bottom"></div>
             <div class="docnb-doc-card-footer2"><span>${escapeHtml(p.domain.toUpperCase())}</span><span class="docnb-doc-card-cta">열람 <span class="arrow">→</span></span></div>
@@ -2331,8 +2343,9 @@ const CATEGORY_PROJECT_LINKS = {
     { id: 10, reason: '전사 데이터 자산을 분류하고 거버넌스 기준을 설계한 경험입니다.' },
   ],
   cloud: [
-    { id: 12, reason: 'Azure AI Foundry 연동을 포함한 클라우드 서비스 운영 경험입니다.' },
-    { id: 1, reason: '온프레미스 인프라를 다뤘던 경험으로 하이브리드 전환의 기준점이 됩니다.' },
+    { id: 12, reason: 'Azure AI Foundry API 연동을 포함한 SIEM 자동화 파이프라인 운영 경험입니다.' },
+    { id: 15, reason: 'Entra ID · Dataverse · Azure AI Language · Purview 기반 사내 플랫폼 구축 경험입니다.' },
+    { id: 10, reason: 'Azure SQL · 온프레미스 MSSQL 하이브리드 데이터 자산 및 Purview 거버넌스 검토 경험입니다.' },
   ],
 };
 
@@ -2445,6 +2458,7 @@ const DOC_ICON = {
 function openDocModal(projectId) {
   docModalProjectId = projectId;
   docModalIndex = 0; // 항상 표지(목차·요약)부터 시작
+  if (history.replaceState) history.replaceState(null, '', '#project-' + projectId);
   document.getElementById('docModalOverlay').classList.add('show');
   renderDocModalChrome();
   renderDocModalPage(null);
@@ -2452,6 +2466,7 @@ function openDocModal(projectId) {
 }
 
 function closeDocModal() {
+  if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
   document.getElementById('docModalOverlay').classList.remove('show');
   document.getElementById('docModalToc').classList.remove('show');
   document.removeEventListener('keydown', docModalKeyHandler);
@@ -2607,6 +2622,13 @@ function closeDiagramLightbox() {
 /* ══ Init ══ */
 renderExploreCategories();
 renderProjectGallery();
+(function openFromHash() {
+  const m = location.hash.match(/^#project-(\d+)$/);
+  if (m) {
+    const pid = Number(m[1]);
+    if (projects.some(p => p.id === pid)) openDocModal(pid);
+  }
+})();
 // Motion(바닐라 CDN) 기반 인터랙션 — 문서 카드/추천 결과 카드 진입 애니메이션과
 // 카드 호버 스프링. 메인 영역은 검색/대분류 선택이나 초기화 시 다시 그려지므로
 // 이벤트 리스너를 매번 새로 붙이지 않도록 위임(delegation) 방식으로 처리한다.

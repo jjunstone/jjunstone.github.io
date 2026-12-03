@@ -1,43 +1,43 @@
 Datacenter Design Project - Phase 4 Progress
 
-## Current Status: Phase 4 - ½Ã¹Ä·¹ÀÌÅÍ ±¸Çö ¿Ï·á, ¹®¼­ Á¤ÇÕ¼º Á¤¸® Áß
+## Current Status: Phase 4 - ì‹œë®¬ë ˆì´í„° êµ¬í˜„ ì™„ë£Œ, ë¬¸ì„œ ì •í•©ì„± ì •ë¦¬ ì¤‘
 
-### Áß¿ä Á¤Á¤ (2026-11-07)
-ÀÌ ¹®¼­´Â ÇÑµ¿¾È "11¸í" Á¶Á÷ ±âÁØÀ¸·Î ¸ØÃç ÀÖ¾úÀ¸³ª, DECISIONS.md D-010°ú ½ÇÁ¦ ½Ã¹Ä·¹ÀÌÅÍ ±¸Çö(it-team-sim/data/sim-data.js roster)Àº ¸ğµÎ
-**12¸í**(ÀÎÇÁ¶ó/DevOps°úÀå »êÇÏ¿¡ ÀÎÇÁ¶ó°ü¸®»ç¿ø 2¸í + DevOps»ç¿ø 1¸í ½Å±Ô ¹İ¿µ)À¸·Î È®Á¤µÇ¾î ÀÖ¾ú½À´Ï´Ù.
-¾Æ·¡ ³»¿ëÀ» 12¸í ±âÁØÀ¸·Î Á¤Á¤ÇÕ´Ï´Ù. ops-calendar.mdÀÇ ¾÷¹«·® °è»êµµ 11¸í ±âÁØÀ¸·Î ÀÛ¼ºµÇ¾î ÀÖ¾î Àç°ËÁõÀÌ ÇÊ¿äÇÕ´Ï´Ù(review/gap-analysis.md Âü°í).
+### ì¤‘ìš” ì •ì • (2026-11-07)
+ì´ ë¬¸ì„œëŠ” í•œë™ì•ˆ "11ëª…" ì¡°ì§ ê¸°ì¤€ìœ¼ë¡œ ë©ˆì¶° ìˆì—ˆìœ¼ë‚˜, DECISIONS.md D-010ê³¼ ì‹¤ì œ ì‹œë®¬ë ˆì´í„° êµ¬í˜„(it-team-sim/data/sim-data.js roster)ì€ ëª¨ë‘
+**12ëª…**(ì¸í”„ë¼/DevOpsê³¼ì¥ ì‚°í•˜ì— ì¸í”„ë¼ê´€ë¦¬ì‚¬ì› 2ëª… + DevOpsì‚¬ì› 1ëª… ì‹ ê·œ ë°˜ì˜)ìœ¼ë¡œ í™•ì •ë˜ì–´ ìˆì—ˆìŠµë‹ˆë‹¤.
+ì•„ë˜ ë‚´ìš©ì„ 12ëª… ê¸°ì¤€ìœ¼ë¡œ ì •ì •í•©ë‹ˆë‹¤. ops-calendar.mdì˜ ì—…ë¬´ëŸ‰ ê³„ì‚°ë„ 11ëª… ê¸°ì¤€ìœ¼ë¡œ ì‘ì„±ë˜ì–´ ìˆì–´ ì¬ê²€ì¦ì´ í•„ìš”í•©ë‹ˆë‹¤(review/gap-analysis.md ì°¸ê³ ).
 
 ### Completed (Phase 1-3)
-- Organization: 12¸í (DBAÆÀÀå 1 + ÆÀÀå±Ş 4 + »ç¿ø±Ş 6 + Áö¿øÀÎ·Â 1) - D-010 È®Á¤
-- Basic Services: 9°³ confirmed
-- Basic Flows: 13°³ confirmed
+- Organization: 12ëª… (DBAíŒ€ì¥ 1 + íŒ€ì¥ê¸‰ 4 + ì‚¬ì›ê¸‰ 6 + ì§€ì›ì¸ë ¥ 1) - D-010 í™•ì •
+- Basic Services: 9ê°œ confirmed
+- Basic Flows: 13ê°œ confirmed
 - Operating Philosophy: RACI model defined
 - Decisions: D-010 through D-015 finalized
 
 ### In Progress (Phase 4)
-- Services: 9 ¡æ 20 (11°³ ½Å±Ô Ãß°¡) ¿Ï·á
-- Flows: 13 ¡æ 24 (11°³ Ãß°¡, 24_monthly_operations_report.md Æ÷ÇÔ) ¿Ï·á
-- ops-calendar.md (¾÷¹«·® °ËÁõ) - 11¸í ±âÁØÀ¸·Î ÀÛ¼ºµÊ, 12¸í ±âÁØ Àç°ËÁõ ÇÊ¿ä
+- Services: 9 â†’ 20 (11ê°œ ì‹ ê·œ ì¶”ê°€) ì™„ë£Œ
+- Flows: 13 â†’ 24 (11ê°œ ì¶”ê°€, 24_monthly_operations_report.md í¬í•¨) ì™„ë£Œ
+- ops-calendar.md (ì—…ë¬´ëŸ‰ ê²€ì¦) - 11ëª… ê¸°ì¤€ìœ¼ë¡œ ì‘ì„±ë¨, 12ëª… ê¸°ì¤€ ì¬ê²€ì¦ í•„ìš”
 - Org Chart & Diagrams - PENDING
-- ½Ã¹Ä·¹ÀÌÅÍ ±¸Çö (it-team-sim.html): 12¸í Á¶Á÷ Àü¿ø ¹İ¿µ, 24°³ Èå¸§ Áß 5°³¸¦ ÇÃ·¹ÀÌ °¡´ÉÇÑ Àå¾Ö/¿äÃ» ½Ã³ª¸®¿À·Î ±¸Çö ¿Ï·á
-  (VPN Àå¾Ö, Åğ»çÀÚ °èÁ¤ ¹ÌÈ¸¼ö, DB Á¢±Ù±ÇÇÑ ¿äÃ», ÄÚµå ¹èÆ÷ ½ÇÆĞ, ¿ÜºÎ SOC º¸¾È °æº¸)
+- ì‹œë®¬ë ˆì´í„° êµ¬í˜„ (it-team-sim.html): 12ëª… ì¡°ì§ ì „ì› ë°˜ì˜, 24ê°œ íë¦„ ì¤‘ 5ê°œë¥¼ í”Œë ˆì´ ê°€ëŠ¥í•œ ì¥ì• /ìš”ì²­ ì‹œë‚˜ë¦¬ì˜¤ë¡œ êµ¬í˜„ ì™„ë£Œ
+  (VPN ì¥ì• , í‡´ì‚¬ì ê³„ì • ë¯¸íšŒìˆ˜, DB ì ‘ê·¼ê¶Œí•œ ìš”ì²­, ì½”ë“œ ë°°í¬ ì‹¤íŒ¨, ì™¸ë¶€ SOC ë³´ì•ˆ ê²½ë³´)
 
-### Final Organization (12¸í + Outsourcing)
+### Final Organization (12ëª… + Outsourcing)
 
-Internal Team (12¸í):
-- DBAÆÀÀå (1) - Àü»ê½Ç ÃÖ°í ±ÇÇÑ
-- DB»ç¿ø (1)
-- º¸¾ÈÆÀ (3): º¸¾ÈÆÀÀå + º¸¾È»ç¿ø + º¸¾ÈÆÀ Áö¿øÀÎ·Â
-- ³×Æ®¿öÅ©ÆÀ (2): ³×Æ®¿öÅ©°úÀå + ³×Æ®¿öÅ©»ç¿ø
-- ¼­¹öÆÀ (1): ¼­¹ö°úÀå
-- ÀÎÇÁ¶ó/DevOpsÆÀ (4): ÀÎÇÁ¶ó/DevOps°úÀå + ÀÎÇÁ¶ó°ü¸®»ç¿ø 2¸í + DevOps»ç¿ø
+Internal Team (12ëª…):
+- DBAíŒ€ì¥ (1) - ì „ì‚°ì‹¤ ìµœê³  ê¶Œí•œ
+- DBì‚¬ì› (1)
+- ë³´ì•ˆíŒ€ (3): ë³´ì•ˆíŒ€ì¥ + ë³´ì•ˆì‚¬ì› + ë³´ì•ˆíŒ€ ì§€ì›ì¸ë ¥
+- ë„¤íŠ¸ì›Œí¬íŒ€ (2): ë„¤íŠ¸ì›Œí¬ê³¼ì¥ + ë„¤íŠ¸ì›Œí¬ì‚¬ì›
+- ì„œë²„íŒ€ (1): ì„œë²„ê³¼ì¥
+- ì¸í”„ë¼/DevOpsíŒ€ (4): ì¸í”„ë¼/DevOpsê³¼ì¥ + ì¸í”„ë¼ê´€ë¦¬ì‚¬ì› 2ëª… + DevOpsì‚¬ì›
 
 Outsourcing:
 - Solution Vendors: EDR, PAM, SIEM Technical Support
 - Service Desk: IT Requests (PC Setup, Account Reset)
 - Infrastructure Operations: Cloud Monitoring, Partial Backup
 
-### Services (20°³ Total)
+### Services (20ê°œ Total)
 
 Basic 9: IAM, Database, Firewall, Servers, Monitoring, Cloud, Backup, Encryption, Assets
 
@@ -59,25 +59,25 @@ New 11 (Phase 4):
 ?? HIGH: Security Team Lead (8 Services)
 - Mitigation: Support Personnel + Outsourcing Distribution
 
-?? MEDIUM: Infrastructure Staff ¡¿2 (4 Services)
+?? MEDIUM: Infrastructure Staff Ã—2 (4 Services)
 - Cloud + Backup + Costs + Assets Concurrent
 - Mitigation: Priority Adjustment or Outsourcing Expansion
 
 ### Next Immediate Tasks
 
-1. Add Flows F14-F23 (10°³ Èå¸§)
-2. Create ops-calendar.md (verify 12¸í workload) - Àç°ËÁõ ÇÊ¿ä (ÇöÀç 11¸í ±âÁØ)
+1. Add Flows F14-F23 (10ê°œ íë¦„)
+2. Create ops-calendar.md (verify 12ëª… workload) - ì¬ê²€ì¦ í•„ìš” (í˜„ì¬ 11ëª… ê¸°ì¤€)
 3. Redefine mapping/raci.md
 4. Create organizational diagrams
 
 ### Decisions Made
 
-D-010: Organization ¡æ 12¸í (confirmed)
-D-011: SOC Model ¡æ Monitoring-only Outsourcing (confirmed)
-D-012: Scope ¡æ Full Services (confirmed)
-D-013: Service Range ¡æ All 20 Services (confirmed)
-D-014: Flow Range ¡æ All 23 Flows (confirmed)
-D-015: Resource Response ¡æ Outsourcing + Priority Mix (confirmed)
+D-010: Organization â†’ 12ëª… (confirmed)
+D-011: SOC Model â†’ Monitoring-only Outsourcing (confirmed)
+D-012: Scope â†’ Full Services (confirmed)
+D-013: Service Range â†’ All 20 Services (confirmed)
+D-014: Flow Range â†’ All 23 Flows (confirmed)
+D-015: Resource Response â†’ Outsourcing + Priority Mix (confirmed)
 
 ### Timeline
 
@@ -87,7 +87,7 @@ Week 3-4: Diagrams Creation + Final Review
 
 ### Files Updated
 
-? services.md (20°³ ¼­ºñ½º)
+? services.md (20ê°œ ì„œë¹„ìŠ¤)
 ? PROGRESS.md (this file)
 - flows/ (pending)
 - ops-calendar.md (pending)

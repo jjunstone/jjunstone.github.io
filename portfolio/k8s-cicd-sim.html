@@ -779,7 +779,7 @@
     ],
     drift: [
       ...commonStart,
-      {stage:2,title:'Drift 탐지',desc:'운영 포털에서 수동 변경된 NSG 규칙이 선언 코드와 다릅니다.',cmd:'~ nsg_rule.management\nsource: 10.20.0.0/16 -> 0.0.0.0/0 · port: 22',checks:[['fail','관리 포트가 인터넷에 공개됨'],['warn','코드 밖 수동 변경 발견']],state:'bad',pod:'old',outcome:'policy-blocked',log:'Configuration Drift 발견: management-ssh source가 변경되었습니다.',logClass:'bad'},
+      {stage:2,title:'Drift 탐지',desc:'PR에 포함된 NSG 규칙 변경(0.0.0.0/0 SSH 공개)이 terraform plan JSON에서 감지되었습니다.',cmd:'~ nsg_rule.management\nsource: 10.20.0.0/16 -> 0.0.0.0/0 · port: 22',checks:[['fail','관리 포트가 인터넷에 공개됨'],['warn','코드 밖 수동 변경 발견']],state:'bad',pod:'old',outcome:'policy-blocked',log:'Configuration Drift 발견: management-ssh source가 변경되었습니다.',logClass:'bad'},
       {stage:2,title:'배포 차단',desc:'애플리케이션 배포로 넘어가지 않고 뒤 단계(auth·build·deploy)를 모두 skipped로 중단합니다.',cmd:'policy result: DENY\nowner review required',checks:[['fail','Policy Gate 거부'],['pass','AKS 변경 없음'],['pass','현재 서비스 정상']],state:'bad',pod:'old',outcome:'policy-blocked',log:'파이프라인을 중단했습니다. 승인된 코드로 상태를 복원해야 합니다.',logClass:'bad'}
     ],
     traffic: [
@@ -873,10 +873,10 @@
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
   const jobCodeTarget = {
-    plan:   { file:'tf',   from:66, to:78 },
-    policy: { file:'rego', from:6,  to:16 },
-    auth:   { file:'wf',   from:37, to:46 },
-    build:  { file:'wf',   from:48, to:56 },
+    plan:   { file:'tf',   from:69, to:84 },
+    policy: { file:'rego', from:11, to:20 },
+    auth:   { file:'wf',   from:54, to:61 },
+    build:  { file:'wf',   from:62, to:72 },
     deploy: { file:'k8s',  from:8,  to:28 }
   };
 
@@ -884,7 +884,7 @@
   const codeFiles = {
     tf: { label: 'main.tf', lang: 'HCL', body: `terraform {
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 3.100" }
+    azurerm = { source = "hashicorp/azurerm", version = "~> 4.0" }
   }
   backend "azurerm" {
     resource_group_name  = "rg-tfstate"
@@ -898,18 +898,28 @@ provider "azurerm" {
   features {}
 }
 
+resource "azurerm_resource_group" "platform" {
+  name     = "rg-platform-prod"
+  location = "koreacentral"
+}
+
+resource "azurerm_network_security_group" "platform" {
+  name                = "nsg-platform-prod"
+  location            = azurerm_resource_group.platform.location
+  resource_group_name = azurerm_resource_group.platform.name
+}
+
 resource "azurerm_kubernetes_cluster" "platform" {
   name                = "aks-platform-prod"
   location            = azurerm_resource_group.platform.location
   resource_group_name = azurerm_resource_group.platform.name
   dns_prefix          = "platform-prod"
-  kubernetes_version  = "1.29.4"
+  kubernetes_version  = "1.30"
 
   default_node_pool {
     name                 = "system"
     vm_size              = "Standard_D4s_v5"
-    node_count           = 2
-    auto_scaling_enabled  = true
+    auto_scaling_enabled = true
     min_count            = 2
     max_count            = 4
   }
@@ -922,7 +932,7 @@ resource "azurerm_kubernetes_cluster" "platform" {
   workload_identity_enabled = true
 }
 
-# GitHub Actions가 장기 Secret 없이 배포하도록 federated credential을 발급
+# GitHub Actions OIDC용 User Assigned Managed Identity (장기 Client Secret 없음)
 resource "azurerm_user_assigned_identity" "deploy" {
   name                = "id-platform-deploy"
   location            = azurerm_resource_group.platform.location
@@ -938,15 +948,9 @@ resource "azurerm_federated_identity_credential" "github_actions" {
   audience            = ["api://AzureADTokenExchange"]
 }
 
-# 15분 뒤 자동 만료되는 OIDC 토큰만 사용 — 저장된 Client Secret 없음
-resource "azurerm_role_assignment" "deploy_aks" {
-  scope                = azurerm_kubernetes_cluster.platform.id
-  role_definition_name = "Azure Kubernetes Service Cluster User Role"
-  principal_id         = azurerm_user_assigned_identity.deploy.principal_id
-}
-
-# management-ssh: 사내 대역(10.20.0.0/16)만 허용 — drift 시나리오에서
-# 포털로 0.0.0.0/0 변경 시 plan에 ~ 로 나타나고 policy가 차단합니다.
+# management-ssh: 사내 대역(10.20.0.0/16)만 허용
+# PR에서 source_address_prefix를 0.0.0.0/0으로 변경 시 plan JSON의 change.after에 반영되어
+# conftest(policy/production.rego)가 terraform apply 이전에 차단합니다.
 resource "azurerm_network_security_rule" "management_ssh" {
   name                        = "management-ssh"
   priority                    = 100
@@ -1025,11 +1029,16 @@ spec:
 ` },
     rego: { label: 'policy/production.rego', lang: 'Rego', body: `package main
 
-# production.rego — conftest가 terraform plan 결과(JSON)에 대해 실행
-# 두 가지만 차단한다: 관리 포트의 전체 공개, 승인 없는 destroy
+import rego.v1
 
-deny[msg] {
-  rc := input.resource_changes[_]
+# production.rego — conftest가 terraform plan JSON(change.after)을 검사
+# 1) PR에서 관리 포트(22)를 0.0.0.0/0으로 여는 위험 변경을 apply 전에 차단
+# 2) 승인 변수 없는 리소스 삭제(delete) 차단
+# ※ 참고: 포털 수동 변경(Out-of-Band Drift)은 change.before != change.after로
+#    탐지되며, 안전한 선언 상태(10.20.0.0/16)로의 복구(apply)는 차단하지 않는다.
+
+deny contains msg if {
+  some rc in input.resource_changes
   rc.type == "azurerm_network_security_rule"
   rc.change.after.destination_port_range == "22"
   rc.change.after.source_address_prefix == "0.0.0.0/0"
@@ -1039,92 +1048,105 @@ deny[msg] {
   )
 }
 
-deny[msg] {
-  rc := input.resource_changes[_]
-  rc.change.actions[_] == "delete"
+deny contains msg if {
+  some rc in input.resource_changes
+  "delete" in rc.change.actions
   not input.variables.approved_destroy.value
   msg := sprintf(
     "destroy of %v requires approved_destroy=true input",
     [rc.address],
   )
 }
-
-# drift 시나리오: 포털에서 수동으로 바꾼 NSG 규칙이 위 두 규칙 중
-# 첫 번째에 걸려 거부된다. plan 자체는 성공해도 policy gate에서 멈춘다.
 ` },
     wf: { label: '.github/workflows/deploy-production.yml', lang: 'YAML', body: `name: deploy-production
 
 on:
   push:
     branches: [main]
-    paths: ["infra/**", "k8s/**", "src/**"]
 
 permissions:
-  id-token: write   # OIDC 토큰 발급에 필요 (장기 Secret 없음)
-  contents: read
+  id-token: write   # Job별 단기 OIDC 토큰 발급 (장기 Client Secret 미사용)
+  contents: write   # GitOps 매니페스트 업데이트 / 실패 시 git revert 용도
 
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    outputs:
-      plan-json: \${{ steps.plan.outputs.json }}
     steps:
       - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: \${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: \${{ vars.AZURE_TENANT_ID }}
+          subscription-id: \${{ vars.AZURE_SUBSCRIPTION_ID }}
       - uses: hashicorp/setup-terraform@v3
-      - run: terraform init
-        working-directory: infra
-      - id: plan
-        run: |
+      - run: |
+          terraform init
           terraform plan -out=tfplan
           terraform show -json tfplan > plan.json
         working-directory: infra
+      # 별도 러너(policy 잡)로 plan.json을 전달하기 위해 artifact 업로드
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-json
+          path: infra/plan.json
+          retention-days: 1
 
   policy:
     needs: plan
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan-json
+          path: infra
       - run: conftest test infra/plan.json --policy policy/production.rego
-        # drift 시나리오: 포털에서 바뀐 NSG 규칙이 여기서 거부되어
-        # auth, build, deploy 잡은 실행되지 않고 skipped로 끝난다
+        # 22번 포트 0.0.0.0/0 공개 등 정책 위반 시 여기서 즉시 실패해
+        # 후속 build·deploy 잡은 실행되지 않고 skipped 상태로 종료된다
 
-  auth:
+  build:
     needs: policy
     runs-on: ubuntu-24.04
+    outputs:
+      image-digest: \${{ steps.push.outputs.digest }}
     steps:
+      - uses: actions/checkout@v4
+      # GitHub Actions는 Job마다 격리된 러너이므로 필요한 Job에서 각각 OIDC 인증 수행
       - uses: azure/login@v2
         with:
           client-id: \${{ vars.AZURE_CLIENT_ID }}
           tenant-id: \${{ vars.AZURE_TENANT_ID }}
           subscription-id: \${{ vars.AZURE_SUBSCRIPTION_ID }}
-          # auth-type: OIDC가 기본값 — federated credential로 15분 토큰만 발급
-
-  build:
-    needs: auth
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          docker build -t acr.example/app:\${{ github.sha }} .
-          cosign sign acr.example/app:\${{ github.sha }}
-          docker push acr.example/app:\${{ github.sha }}
+      - uses: sigstore/cosign-installer@v3
+      - id: push
+        run: |
+          az acr login --name acrexample
+          IMAGE="acrexample.azurecr.io/platform-api:\${{ github.sha }}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE")
+          # 원격 레지스트리에 Push 완료 후 불변 다이제스트(@sha256:...) 기준으로 Cosign 서명
+          cosign sign --yes "$DIGEST"
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: build
     runs-on: ubuntu-24.04
     steps:
-      - uses: azure/aks-set-context@v4
-        with:
-          resource-group: rg-platform
-          cluster-name: aks-platform-prod
+      - uses: actions/checkout@v4
+      # GitOps 방식: 클러스터에 직접 kubectl apply 하지 않고 Git 매니페스트의 이미지 다이제스트를 갱신
       - run: |
-          kubectl set image deploy/platform-api \\
-            platform-api=acr.example/app:\${{ github.sha }} -n production
-          kubectl rollout status deploy/platform-api -n production --timeout=120s
-        # probe 시나리오: readinessProbe가 실패하면 이 step이 타임아웃으로
-        # 종료되고, 다음 step이 자동으로 undo를 실행한다
+          yq -i '.spec.template.spec.containers[0].image = "\${{ needs.build.outputs.image-digest }}"' \
+            k8s/deployment.yaml
+          git commit -am "chore(release): deploy platform-api \${{ github.sha }}"
+          git push origin main
+      # Argo CD가 Git 변경을 감지해 AKS에 동기화 → Readiness Probe 및 Rollout 상태 확인
+      - run: |
+          argocd app wait platform-api-prod --sync --health --timeout 120
+      # Probe 실패로 Health 타임아웃 시 Git 커밋을 자동 revert해 Argo CD가 직전 정상 버전으로 복구
       - if: failure()
-        run: kubectl rollout undo deploy/platform-api -n production
+        run: |
+          git revert --no-edit HEAD && git push origin main
 ` }
   };
 
@@ -1135,10 +1157,10 @@ jobs:
     const data = activeSteps();
     if(step < 0 || !data[step]) return null;
     const s = data[step];
-    if(s.stage === 1) return { file:'tf', from:66, to:78 };
-    if(s.stage === 2) return { file:'rego', from:6, to:16 };
-    if(s.stage === 3) return { file:'wf', from:37, to:46 };
-    if(s.stage === 4) return { file:'wf', from:48, to:56 };
+    if(s.stage === 1) return { file:'tf', from:69, to:84 };
+    if(s.stage === 2) return { file:'rego', from:11, to:20 };
+    if(s.stage === 3) return { file:'wf', from:54, to:61 };
+    if(s.stage === 4) return { file:'wf', from:62, to:72 };
     if(s.stage === 5) return { file:'k8s', from:8, to:12 };
     if(s.stage === 6 && (s.pod === 'scale' || s.pod === 'scaled')) return { file:'k8s', from:46, to:50 };
     if(s.stage === 6) return { file:'k8s', from:24, to:28 };
