@@ -13,6 +13,8 @@
 <meta property="og:description" content="로그인·거래 인증부터 주문·체결·T+2 결제까지 앱 화면과 내부 원장·감사 추적이 함께 움직이는 금융 신뢰성 시뮬레이터">
 <meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/header.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -112,7 +114,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ind);outline-of
 .faceid-label{text-align:center;font-size:12.5px;color:var(--mut);margin:0 0 16px}
 .divider-ios{height:1px;background:var(--rule);margin:0 -20px}
 .sheet-btns{display:flex;margin:0 -20px}
-.sheet-btns button{flex:1;background:transparent;border:0;padding:14px 0;font-size:16px;font-family:var(--font);color:var(--sysblue);cursor:pointer}
+.sheet-btns button{flex:1;background:transparent;border:0;padding:14px 0;font-size:16px;font-family:"Pretendard", var(--font);color:var(--sysblue);cursor:pointer}
 .sheet-btns button:first-child{color:var(--sysred);border-right:1px solid var(--rule)}
 .sheet-btns button:last-child{font-weight:600}
 .sheet-note{margin:12px 0 0;background:var(--soft);border-radius:12px;padding:9px 13px;font-size:11.5px;color:var(--ink);line-height:1.5}
@@ -181,7 +183,7 @@ table.jr td:last-child{text-align:right;font-weight:700;font-variant-numeric:tab
 .tl-line{position:absolute;left:24px;right:24px;top:34px;height:3px;background:var(--rule);border-radius:2px}
 .tl-fill{position:absolute;left:24px;top:34px;height:3px;background:var(--teal);border-radius:2px;transition:width .3s}
 .tl-dots{position:relative;display:flex;justify-content:space-between}
-.tl-dot{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0;background:none;border:0;font-family:var(--font);padding:0}
+.tl-dot{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0;background:none;border:0;font-family:"Pretendard", var(--font);padding:0}
 .tl-dot .pt{width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--rule);z-index:2}
 .tl-dot.done .pt{border-color:var(--teal);background:var(--teal)}
 .tl-dot.cur .pt{border-color:var(--ind);background:var(--ind);box-shadow:0 0 0 4px rgba(88,86,214,.2)}
@@ -192,7 +194,7 @@ table.jr td:last-child{text-align:right;font-weight:700;font-variant-numeric:tab
 .foot{color:var(--mut);font-size:12.5px;margin-top:24px;max-width:70ch}
 .visually-hidden{position:absolute;left:-9999px}
 .kbdhint{font-size:12px;color:var(--mut);margin-top:6px}
-kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:var(--font);font-size:11px}
+kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:"Pretendard", var(--font);font-size:11px}
 
 /* 거래 흐름과 연결된 데이터·시스템 구조도 */
 .model-section{margin-top:34px;padding-top:30px;border-top:1px solid var(--rule)}
@@ -244,14 +246,17 @@ kbd{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-family:var
 </head>
 <body>
 
-<header class="site-topbar">
-  <a class="site-topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-  <nav class="site-topbar-nav" aria-label="주요 메뉴">
+<header class="site-header">
+  <a class="site-header-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
     <a href="../career.html">Career</a>
-    <a href="./projects.html">Projects</a>
-    <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
-    <a href="./notes.html">Archive</a>
+    <a href="../portfolio/projects.html">Projects</a>
+    <a href="../portfolio/lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="../portfolio/notes.html">Archive</a>
   </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="../etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
+  </div>
 </header>
 
 <div class="wrap">

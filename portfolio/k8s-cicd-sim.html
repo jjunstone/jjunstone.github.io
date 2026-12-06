@@ -13,6 +13,8 @@
 <meta property="og:description" content="Git push부터 Terraform Plan·Conftest 정책 검사·OIDC·AKS 롤링 업데이트와 장애 복구까지 재생하는 CI/CD 시뮬레이터">
 <meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/header.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -235,7 +237,7 @@
     margin:auto 0;
   }
   .dag-node{
-    width:100%;text-align:left;font-family:inherit;cursor:pointer;
+    width:100%;text-align:left;font-family:"Pretendard", inherit;cursor:pointer;
     border:1px solid var(--line);border-radius:7px;background:#ffffff;
     padding:10px 9px;display:flex;flex-direction:column;gap:4px;min-width:0;
     transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
@@ -558,14 +560,17 @@
 </head>
 <body>
 
-<header class="site-topbar">
-  <a class="brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-  <nav class="nav" aria-label="주요 메뉴">
+<header class="site-header">
+  <a class="site-header-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
     <a href="../career.html">Career</a>
-    <a href="./projects.html">Projects</a>
-    <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
-    <a href="./notes.html">Archive</a>
+    <a href="../portfolio/projects.html">Projects</a>
+    <a href="../portfolio/lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="../portfolio/notes.html">Archive</a>
   </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="../etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
+  </div>
 </header>
 
 <main class="shell">

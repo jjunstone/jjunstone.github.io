@@ -14,10 +14,8 @@
   <meta property="og:description" content="Azure·M365·하이브리드 인프라 8개 영역 68개 서비스를 실무 프로젝트 경험과 연결한 인터랙티브 기술 지도" />
 <meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/header.css">
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -54,7 +52,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      height: 100%; font-family: "Pretendard", "Inter", system-ui, sans-serif;
+      height: 100%; font-family: "Pretendard",  system-ui, sans-serif;
       color: var(--text); background: var(--bg); overflow: hidden;
       word-break: keep-all; overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
@@ -532,14 +530,17 @@
 <body>
 
 <!-- ── Topbar ── -->
-<header class="topbar">
-  <a href="../index.html" class="topbar-brand" title="홈으로 돌아가기">이준석</a>
-  <nav class="topbar-links" aria-label="주요 메뉴">
+<header class="site-header is-fixed">
+  <a class="site-header-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
     <a href="../career.html">Career</a>
-    <a href="./projects.html">Projects</a>
-    <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
-    <a href="./notes.html">Archive</a>
+    <a href="../portfolio/projects.html">Projects</a>
+    <a href="../portfolio/lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="../portfolio/notes.html">Archive</a>
   </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="../etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
+  </div>
 </header>
 
 <!-- ── Sidebar ── -->

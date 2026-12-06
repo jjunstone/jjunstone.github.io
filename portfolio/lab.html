@@ -13,10 +13,8 @@
 <meta property="og:description" content="Terraform·K8s 배포 파이프라인, AI 에이전트 오케스트레이션, 클라우드 기술 지도 등 직접 만들고 검증한 프로토타입 5건">
 <meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/header.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -33,7 +31,7 @@
     --navy:#173c78;
     --blue:#2563eb;
     --blue-soft:#eff4fd;
-    --font-main:"Pretendard","Gowun Dodum","Malgun Gothic",sans-serif;
+    --font-main:"Pretendard","Malgun Gothic",sans-serif;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; padding:0; }
@@ -516,15 +514,18 @@
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="topbar-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
-    <nav class="topbar-links" aria-label="주요 메뉴">
-      <a href="../career.html">Career</a>
-      <a href="./projects.html">Projects</a>
-      <a href="./lab.html" class="is-active" aria-current="page">Lab</a>
-      <a href="./notes.html">Archive</a>
-    </nav>
+  <header class="site-header">
+  <a class="site-header-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
+    <a href="../career.html">Career</a>
+    <a href="../portfolio/projects.html">Projects</a>
+    <a href="../portfolio/lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="../portfolio/notes.html">Archive</a>
+  </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="../etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
   </div>
+</header>
 
   <main>
     <p class="page-eyebrow">Lab</p>

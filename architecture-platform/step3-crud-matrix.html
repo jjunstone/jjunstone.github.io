@@ -6,10 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Step 3 — CRUD 매트릭스 | Architecture Studies</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/header.css">
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -321,16 +319,18 @@
   </style>
 </head>
 <body>
-  <div class="site-topbar">
-    <a class="site-topbar-brand" href="../index.html">이준석</a>
-    <nav class="site-topbar-links" aria-label="주요 메뉴">
-      <a href="../career.html">Career</a>
-      <a href="../portfolio/projects.html">Projects</a>
-      <a href="../portfolio/lab.html">Lab</a>
-      <a href="../portfolio/notes.html">Archive</a>
-    </nav>
-    <a class="site-topbar-back" href="../portfolio/journey.html">← 금융 시뮬레이터</a>
+  <header class="site-header">
+  <a class="site-header-brand" href="../index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
+    <a href="../career.html">Career</a>
+    <a href="../portfolio/projects.html">Projects</a>
+    <a href="../portfolio/lab.html" class="is-active" aria-current="page">Lab</a>
+    <a href="../portfolio/notes.html">Archive</a>
+  </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="../etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
   </div>
+</header>
 
 <nav class="side-nav">
   <div class="snav-dot" onclick="navigateToStep(1)">1<span class="snav-tip">전략 메타모델</span></div>

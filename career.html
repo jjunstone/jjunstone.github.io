@@ -13,10 +13,8 @@
 <meta property="og:description" content="인프라·보안 엔지니어 이준석의 경력 타임라인, 핵심 프로젝트, 기술 스택 및 이력서">
 <meta property="og:image" content="https://jjunstone.github.io/etc/Images/og-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="./assets/header.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -31,7 +29,7 @@
     --ink-faint:#8a8a8a;
     --line:#e6e6e6;
     --accent:#173c78;
-    --font-main:"Pretendard","Gowun Dodum","Malgun Gothic",sans-serif;
+    --font-main:"Pretendard","Malgun Gothic",sans-serif;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; padding:0; }
@@ -587,18 +585,18 @@
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="topbar-brand" href="./index.html" title="홈으로 돌아가기">이준석</a>
-    <nav class="topbar-links" aria-label="주요 메뉴">
-      <a href="./career.html" class="is-active" aria-current="page">Career</a>
-      <a href="./portfolio/projects.html">Projects</a>
-      <a href="./portfolio/lab.html">Lab</a>
-      <a href="./portfolio/notes.html">Archive</a>
-    </nav>
-    <div class="topbar-actions">
-      <a class="topbar-btn" href="mailto:happyday7190@gmail.com">✉ Email</a>
-      <a class="topbar-btn primary" href="./etc/files/resume.html" target="_blank" rel="noopener">⬇ PDF 다운로드</a>
-    </div>
+  <header class="site-header">
+  <a class="site-header-brand" href="./index.html" title="홈으로 돌아가기">이준석</a>
+  <nav class="site-header-nav" aria-label="주요 메뉴">
+    <a href="./career.html" class="is-active" aria-current="page">Career</a>
+    <a href="./portfolio/projects.html">Projects</a>
+    <a href="./portfolio/lab.html">Lab</a>
+    <a href="./portfolio/notes.html">Archive</a>
+  </nav>
+  <div class="site-header-actions">
+    <a class="site-header-btn" href="./etc/files/resume.html" target="_blank" rel="noopener">이력서 PDF ↗</a>
+  </div>
+</header>
   </div>
 
   <main>
