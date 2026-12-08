@@ -65,7 +65,7 @@ test_key_vault_without_purge_protection_denied if {
 			"change": {"after": {
 				"tags": {"environment": "prod", "owner": "infra-security", "cost_center": "IT-SEC-01"},
 				"purge_protection_enabled": false,
-				"enable_rbac_authorization": true,
+				"rbac_authorization_enabled": true,
 			}},
 		}],
 	}

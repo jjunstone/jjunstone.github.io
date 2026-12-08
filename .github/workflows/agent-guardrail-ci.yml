@@ -1,6 +1,7 @@
 name: agent-guardrail-mcp CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [master, main]
     paths:

@@ -124,7 +124,7 @@ foreach ($req in $requests) {
     if (($Mode -eq 'Apply' -or $Mode -eq 'All') -and ($state -eq 'APPROVED' -or ($state -eq 'FAILED_RETRY' -and $retries -lt $MaxRetries))) {
         if ($expUtc -le $ReferenceUtc) {
             # Guard: do not grant already-expired requests
-            $req.state = 'REVOKED'
+            if (-not $DryRun) { $req.state = 'REVOKED' }
             $summary.SkippedNotEligible++
             [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'EXPIRED_BEFORE_APPLY'; from = $state; to = 'REVOKED' })
             continue
@@ -133,7 +133,7 @@ foreach ($req in $requests) {
         try {
             $members = Get-GroupMembers -GroupName $group -MockGroups $mockGroups
             if ($members.Contains($userId)) {
-                $req.state = 'APPLIED'
+                if (-not $DryRun) { $req.state = 'APPLIED' }
                 $summary.SkippedIdempotent++
                 [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'NOOP_ALREADY_MEMBER'; from = $state; to = 'APPLIED' })
             } else {

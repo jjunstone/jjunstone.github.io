@@ -45,7 +45,7 @@ def evaluate_plan_python_mirror(plan: dict) -> list[str]:
         if rtype == "azurerm_key_vault":
             if after.get("purge_protection_enabled") is not True:
                 violations.append(f"KV-001-purge [{addr}]")
-            if after.get("enable_rbac_authorization") is not True:
+            if after.get("rbac_authorization_enabled") is not True:
                 violations.append(f"KV-001-rbac [{addr}]")
 
         if rtype in taggable:

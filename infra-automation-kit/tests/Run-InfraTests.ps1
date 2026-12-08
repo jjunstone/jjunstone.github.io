@@ -69,6 +69,13 @@ $ddl1 = Get-Content -LiteralPath $sql3Table -Raw -Encoding UTF8
 $ddl2 = Get-Content -LiteralPath $sqlAudit  -Raw -Encoding UTF8
 Assert-True (($ddl1 -match 'CREATE TABLE dbo\.PolicyMaster') -and ($ddl1 -match 'IX_AccessRequest_PendingApply') -and ($ddl2 -match 'CREATE TABLE dbo\.DmlAuditLog')) "T11: SQL DDL defines 3-Table schema, filtered index, and DML audit log"
 
+# 6. DryRun strict immutability check
+$outDry = (& $adScript -InputPath $sampleReq -Mode All -Provider Mock -ReferenceUtc $refUtc -DryRun) | ConvertFrom-Json
+$dryReq1 = $outDry.requests | Where-Object { $_.request_id -eq 'REQ-1001' }
+$dryReq2 = $outDry.requests | Where-Object { $_.request_id -eq 'REQ-1002' }
+$dryReq3 = $outDry.requests | Where-Object { $_.request_id -eq 'REQ-1003' }
+Assert-True ($dryReq1.state -eq 'APPROVED' -and $dryReq2.state -eq 'APPROVED' -and $dryReq3.state -eq 'APPLIED' -and (-not ($outDry.ad_groups.'GRP-USB-DLP-EXEMPT' -contains 'user.new'))) "T12: DryRun makes zero mutations to request states or AD groups"
+
 Write-Host ""
 Write-Host "Summary: $passed passed, $failed failed"
 if ($failed -gt 0) { exit 1 }

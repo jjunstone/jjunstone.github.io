@@ -57,8 +57,8 @@ deny contains msg if {
 	rc := input.resource_changes[_]
 	rc.type == "azurerm_key_vault"
 	after := rc.change.after
-	after.enable_rbac_authorization != true
-	msg := sprintf("KV-001 [%s]: Key Vault must enable RBAC authorization", [rc.address])
+	after.rbac_authorization_enabled != true
+	msg := sprintf("KV-001 [%s]: Key Vault must enable rbac_authorization_enabled", [rc.address])
 }
 
 # GOV-001: Enforce mandatory governance tags on taggable resources

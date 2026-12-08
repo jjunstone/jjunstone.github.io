@@ -43,7 +43,7 @@
       "change": {
         "after": {
           "purge_protection_enabled": false,
-          "enable_rbac_authorization": false,
+          "rbac_authorization_enabled": false,
           "tags": {
             "environment": "prod",
             "owner": "infra-security",

@@ -46,7 +46,7 @@ cloud-iac-baseline/
 | `NET-001` | NSG에서 인터넷(`*` / `0.0.0.0/0` / `Internet`) 출발 `22(SSH)` 또는 `3389(RDP)` 허용 | 관리 포트 외부 노출 원천 차단 |
 | `STG-001` | Storage Account `allow_nested_items_to_be_public = true` 또는 `https_traffic_only_enabled = false` | 비인가 퍼블릭 Blob 및 평문 통신 차단 |
 | `STG-002` | Storage Account `min_tls_version != "TLS1_2"` | 구버전 TLS 프로토콜 차단 |
-| `KV-001` | Key Vault `purge_protection_enabled = false` 또는 `enable_rbac_authorization = false` | 시크릿 영구 삭제 및 레거시 Access Policy 차단 |
+| `KV-001` | Key Vault `purge_protection_enabled = false` 또는 `rbac_authorization_enabled = false` | 시크릿 영구 삭제 및 레거시 Access Policy 차단 |
 | `GOV-001` | 필수 거버넌스 태그(`environment`, `owner`, `cost_center`) 누락 | 비용·책임 추적 공백 방지 |
 
 ---

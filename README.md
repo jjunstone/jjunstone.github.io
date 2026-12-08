@@ -30,7 +30,7 @@ jjunstone.github.io/
 │   ├── Images/                 # 프로젝트 아키텍처 다이어그램 SVG 및 OG 이미지
 │   └── files/resume.html       # A4 인쇄/PDF용 경력기술서 · 이력서
 │
-├── infra-automation-kit/       # [실행 코드] 실무 패턴 익명화 PowerShell(AD SSOT · ISO Drift) · MSSQL DDL · 테스트 11건
+├── infra-automation-kit/       # [실행 코드] 실무 패턴 익명화 PowerShell(AD SSOT · ISO Drift) · MSSQL DDL · 테스트 12건
 ├── cloud-iac-baseline/         # [실행 코드] AzureRM Terraform 모듈 · OPA(Rego) 정책 게이트 · 단위 테스트
 ├── agent-guardrail-mcp/        # [실행 코드] Python · SQLite 9-Table · Read-Only SQL Guard · MCP 서버 · 테스트 20건
 └── .github/workflows/          # GitHub Actions 자동 검증 워크플로우 (PowerShell · Terraform · OPA · Python)
@@ -44,12 +44,12 @@ jjunstone.github.io/
 
 | 패키지 | 주요 내용 | 검증 범위 |
 |---|---|---|
-| [`infra-automation-kit/`](./infra-automation-kit/README.md) | AD 5-State 멱등성 동기화, ISO 27001 전일 대비 Drift 탐지, MSSQL 3-Table·Audit DDL | PowerShell 테스트 11건 (`windows-latest` CI) |
+| [`infra-automation-kit/`](./infra-automation-kit/README.md) | AD 5-State 멱등성 동기화, ISO 27001 전일 대비 Drift 탐지, MSSQL 3-Table·Audit DDL | PowerShell 테스트 12건 (`windows-latest` CI) |
 | [`cloud-iac-baseline/`](./cloud-iac-baseline/README.md) | AzureRM 네트워크·보안 Terraform 모듈, SSH/Public Blob/태그 차단 OPA(Rego) 게이트 | `terraform validate` · `opa test` · `conftest` (`ubuntu-latest` CI) |
 | [`agent-guardrail-mcp/`](./agent-guardrail-mcp/README.md) | 4단계 CS 가드레일, `PRAGMA query_only` 이중 SQL 방어, Compliance 1차 검수·Pareto SQL | Python/MCP 테스트 20건 (`ubuntu-latest` CI) |
 
 ```bash
-# 1. PowerShell 인프라 자동화 테스트 (11 tests)
+# 1. PowerShell 인프라 자동화 테스트 (12 tests)
 powershell -NoProfile -ExecutionPolicy Bypass -File ./infra-automation-kit/tests/Run-InfraTests.ps1
 
 # 2. IaC · OPA 기준선 무결성 테스트

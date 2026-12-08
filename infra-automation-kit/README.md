@@ -22,7 +22,7 @@ infra-automation-kit/
 │   ├── baseline_prev.json           # 전일 보안 점검 스냅샷(샘플)
 │   └── baseline_curr.json           # 당일 보안 점검 스냅샷(Drift 포함 샘플)
 └── tests/
-    └── Run-InfraTests.ps1           # Windows PowerShell 5.1 / pwsh 7 호환 자동화 테스트 (10건)
+    └── Run-InfraTests.ps1           # Windows PowerShell 5.1 / pwsh 7 호환 자동화 테스트 (12건)
 ```
 
 ---

@@ -34,7 +34,7 @@ def run_demo() -> None:
         f"Automation Deflection: {pre['automation_deflection_rate_pct']}%"
     )
     for item in pre["items"]:
-        codes = ", ".join(f["rule_code"] for f in item["findings"]) or "CLEAN"
+        codes = ", ".join(dict.fromkeys(f["rule_code"] for f in item["findings"])) or "CLEAN"
         print(f"  - {item['submission_id']} [{item['category']:10s}/{item['risk_level']:6s}] -> {item['decision']:22s} ({codes})")
 
     print("\n=== 3. SQL Window Analytics: SLA Bottlenecks & Rejection Pareto ===")
