@@ -2,7 +2,7 @@
  * IT TEAM SIMULATOR — Data Layer
  *
  * 전산보안실 14인 조직(CISO + 5개 팀), 5개 서버 랙 × 4블레이드(20개 운영 서비스),
- * 20개 ITSM 티켓 시나리오(INC 장애·보안 / REQ 요청·변경 / OPS 감사·운영)의 원본 데이터.
+ * 28개 ITSM 티켓 시나리오(INC 장애·보안 / REQ 요청·변경 / OPS 감사·운영)의 원본 데이터.
  * - RACI 책임 매핑(raci), 설계 흐름 참조(flowRef), 운영 평가 축(axis), 심화 현장 로그(evidence) 포함.
  */
 window.ITSimData = (function () {
@@ -1467,6 +1467,1616 @@ window.ITSimData = (function () {
       "A": "보안팀장",
       "R": "보안사원 · 보안지원",
       "C": "외주 SOC"
+    }
+  },
+  {
+    "id": "step1_db_tls_sniffing",
+    "ticketId": "INC-21",
+    "ticketType": "INC",
+    "priority": "P1",
+    "requester": "보안관제 · DB감사 모니터링",
+    "sla": "감사 누락 2시간 내 규명",
+    "telemetry": [
+      "SNIFFING PARSE 0%",
+      "TLS 1.3 ECDHE",
+      "AUDIT GAP ALERT"
+    ],
+    "title": "TLS 1.3 전환 후 DB 감사로그 공백",
+    "category": "Step 1 · 네트워크·DB 통제",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "10:10",
+    "departments": [
+      "보안팀",
+      "DBA팀",
+      "네트워크팀"
+    ],
+    "affectedServices": [
+      "dbms",
+      "firewall",
+      "siem",
+      "cert_crypto"
+    ],
+    "estMinutes": 10,
+    "coreChallenge": "TLS 1.3(PFS) 환경에서 Sniffing 복호화 한계가 드러났을 때, 암호화 수준을 낮추지 않고 가용성과 감사 무결성을 함께 확보하기",
+    "briefing": "어젯밤 핵심 MSSQL 서버 통신을 TLS 1.3으로 상향한 직후, 네트워크 미러링(Sniffing) 기반 DB 접근제어 장비에서 SQL 쿼리 수집 건수가 0건으로 떨어졌다. 감사 공백이 길어지기 전에 통제 방식을 재결정해야 한다.",
+    "participants": [
+      "security_lead",
+      "dba_lead",
+      "network_manager",
+      "security_employee"
+    ],
+    "player": "security_lead",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "security_employee",
+        "listener": "security_lead",
+        "narration": "보안사원이 DB 접근제어 대시보드를 띄웠다. \"팀장님, 어젯밤 TLS 1.3 적용 이후 Sniffing 장비에서 SQL 쿼리가 하나도 파싱되지 않습니다. 세션 헤더만 보이고 본문은 전부 암호문입니다. DBA팀장님과 네트워크과장님도 상황실로 오셨습니다.\"",
+        "facts": [
+          "Sniffing(미러링) 장비는 TLS 1.3의 임시 키 교환(ECDHE·PFS) 구간을 개인키만으로 복호화 불가",
+          "WAS → DB 구간은 평일 피크 TPS가 높아 단일 Inline Gateway 경유 시 SPOF 위험 존재",
+          "개발자·DBA의 직접 DB 접속 구간은 기존 Inline Gateway로 제어 가능"
+        ],
+        "choices": [
+          {
+            "id": "downgrade_tls",
+            "label": "Sniffing 복호화를 살리기 위해 DB 통신을 TLS 1.2 RSA 정적 키로 즉시 다운그레이드한다",
+            "next": "tls_downgrade_partial",
+            "minutes": 15,
+            "consequence": "Sniffing 로그는 돌아오지만, 전방향 비밀성(PFS)을 포기해 암호화 보안 기준을 역행한다"
+          },
+          {
+            "id": "force_all_gateway",
+            "label": "WAS 트래픽까지 포함해 모든 DB 연결을 즉시 Inline Gateway 경유로 강제 전환한다",
+            "next": "was_gateway_bottleneck",
+            "minutes": 20,
+            "consequence": "대량 WAS 트래픽이 Gateway로 집중되면서 커넥션 풀·지연 영향을 점검해야 한다"
+          },
+          {
+            "id": "design_hybrid_audit",
+            "label": "사람 접속은 Inline Gateway로 통제하고, WAS 구간은 TLS 1.3 유지 + DB 내부 SQL Server Audit을 SIEM으로 직수집한다",
+            "next": "verify_hybrid_scope",
+            "minutes": 25,
+            "consequence": "가용성(SPOF 방지)·암호화 강도(TLS 1.3)·감사 무결성을 계층별로 분리 설계한다"
+          }
+        ],
+        "evidence": {
+          "title": "DBAC Sniffing Collector & Packet Capture",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ dbac-cli status --mode sniffing --target mssql-core-01"
+            },
+            {
+              "tone": "info",
+              "text": "mirror_rx_packets = 148,220/min  (L4 TCP 1433 healthy)"
+            },
+            {
+              "tone": "err",
+              "text": "sql_parsed_events = 0/min  [DECRYPT_FAIL: TLSv1.3 ECDHE_PFS]"
+            },
+            {
+              "tone": "warn",
+              "text": "hint: static RSA key cannot decrypt ephemeral session keys"
+            }
+          ]
+        }
+      },
+      {
+        "id": "was_gateway_bottleneck",
+        "speaker": "dba_lead",
+        "listener": "security_lead",
+        "narration": "DBA팀장이 부하 모니터링을 가리키며 급히 막아섰다. \"WAS 커넥션 풀까지 Gateway 한 대로 다 몰아넣으면 점심 직후 피크 때 Gateway CPU가 90% 넘고, 장비 패치할 때마다 전사 업무가 멈춥니다. 지금이라도 WAS는 직접 통신으로 빼고 DB 내부 감사로 보완해야 합니다.\"",
+        "facts": [
+          "Gateway 테스트 전환 직후 WAS 평균 쿼리 응답 시간 +38ms 증가",
+          "Gateway 이중화 페일오버 시 기존 커넥션 풀 일괄 단절 위험 확인"
+        ],
+        "choices": [
+          {
+            "id": "proceed_was_gateway",
+            "label": "보안 통제 일원화가 우선이므로 WAS까지 Gateway 강제 경유를 그대로 밀고 간다",
+            "next": "gateway_outage_partial",
+            "minutes": 25,
+            "consequence": "트래픽 피크에서 Gateway가 병목이 되며 서비스 지연 장애로 번진다"
+          },
+          {
+            "id": "pivot_to_hybrid",
+            "label": "DBA 의견을 수용해 WAS는 TLS 1.3 직통신 + SQL Server Audit 직수집으로 선회하고 사람 접속만 Gateway에 남긴다",
+            "next": "hybrid_audit_resolved",
+            "minutes": 15,
+            "consequence": "서비스 장애 전에 하이브리드 구조로 안전하게 방향을 잡는다"
+          }
+        ],
+        "evidence": {
+          "title": "Inline DB Gateway Telemetry (WAS Cutover Test)",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ gw-mon --pool was-prod-cluster"
+            },
+            {
+              "tone": "warn",
+              "text": "gateway_cpu=86%  active_sessions=4,912  avg_latency=+38.4ms"
+            },
+            {
+              "tone": "err",
+              "text": "WARNING: Single inline bottleneck on high-TPS application path"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_hybrid_scope",
+        "speaker": "dba_lead",
+        "listener": "security_lead",
+        "narration": "DBA팀장이 고개를 끄덕였다. \"좋습니다. 사람 접속(DBA·개발자·외주)은 Inline Gateway에서 정책 차단과 쿼리 로깅을 걸고, WAS 서비스 계정은 방화벽에서 WAS IP만 허용한 채 TLS 1.3을 유지하겠습니다. MSSQL SQL Server Audit을 활성화해 SIEM으로 1분 내 수집되는지 바로 확인해 보시죠.\"",
+        "facts": [
+          "인적 접속(SSMS·외주): Inline Gateway 경유 + 승인 기반 통제 유지",
+          "WAS 서비스 계정: 방화벽 소스 IP 고정 + TLS 1.3 유지 + DB Native Audit → SIEM 포워딩",
+          "감사 로그 누락 0건 및 WAS 응답 지연 +0ms 확인"
+        ],
+        "choices": [
+          {
+            "id": "finalize_hybrid",
+            "label": "하이브리드 감사 증적(Gateway + SQL Server Audit)을 SIEM 대시보드에 연동하고 변경 이력을 문서화한다",
+            "next": "hybrid_audit_resolved",
+            "minutes": 10,
+            "consequence": "암호화·가용성·감사 세 축의 트레이드오프를 명확히 정리해 종결한다"
+          }
+        ],
+        "evidence": {
+          "title": "MSSQL Native Audit & SIEM Verification",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "SQL> SELECT name, is_state_enabled FROM sys.server_audits;"
+            },
+            {
+              "tone": "ok",
+              "text": "AUDIT_CORE_SIEM | is_state_enabled=1  (forward_lag=1.4s)"
+            },
+            {
+              "tone": "ok",
+              "text": "Human Access: Inline Gateway (BLOCK/LOG) | WAS: TLS 1.3 Direct + Native Audit"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tls_downgrade_partial",
+        "speaker": "network_manager",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "Sniffing 로그는 복구됐지만 TLS 1.2 정적 RSA로 하향하면서 PFS(전방향 비밀성)가 무력화됐고, 분기 보안 점검에서 암호화 표준 미달 지적을 받았다.",
+        "narration": "네트워크과장이 점검 결과를 보며 짚었다. \"감시 장비가 못 읽는다고 암호화 강도를 낮추면 본말이 전도됩니다. 다음 변경 창구에서 Native Audit 연동으로 원복해야 합니다.\"",
+        "lessons": [
+          "네트워크 Sniffing의 TLS 1.3 복호화 한계를 암호화 다운그레이드로 해결하면 보안 기준이 후퇴한다",
+          "Inline(통제·차단)과 Native Audit(DB 내부 감사)을 트래픽 성격(사람 vs WAS)에 따라 조합해야 가용성과 감사를 함께 지킨다"
+        ]
+      },
+      {
+        "id": "gateway_outage_partial",
+        "speaker": "dba_lead",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "점심 직후 트래픽 피크에서 Inline Gateway CPU가 100%에 도달해 전사 업무 조회가 12분간 타임아웃됐고, 긴급 우회 후 하이브리드 구조로 재작업했다.",
+        "narration": "DBA팀장이 장애 보고서를 정리했다. \"보안 장비는 장애 시 서비스 전체를 멈추는 단일 실패 지점(SPOF)이 되지 않도록 구간을 분리해야 합니다.\"",
+        "lessons": [
+          "대량 TPS가 흐르는 WAS 구간을 단일 Inline 보안 장비 뒤에 몰아넣으면 보안 통제가 곧 가용성 리스크가 된다",
+          "사람 접속(Inline Gateway)과 시스템 접속(TLS 1.3 + DB 내부 감사)을 분리하는 것이 엔터프라이즈 표준 패턴이다"
+        ]
+      },
+      {
+        "id": "hybrid_audit_resolved",
+        "speaker": "dba_lead",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "인적 접속은 Inline Gateway로 통제하고, WAS 대량 구간은 TLS 1.3 유지와 MSSQL Native Audit→SIEM 직수집으로 보완해 무중단으로 감사 공백을 해소했다.",
+        "narration": "DBA팀장이 SIEM 수집 화면을 확인했다. \"암호화 수준도 지키고, WAS 지연도 0ms이고, 감사 로그도 빠짐없이 들어옵니다. 이 아키텍처를 나머지 DB에도 표준으로 적용하죠.\"",
+        "lessons": [
+          "TLS 1.3(PFS) 시대에는 네트워크 미러링(Sniffing)만으로 L7 SQL 본문을 감시할 수 없다는 구조적 한계를 인지해야 한다",
+          "트래픽 주체(사람 vs 애플리케이션)에 따라 Inline 제어와 DB Native Audit을 역할 분담하는 설계가 가용성과 보안을 동시에 충족한다"
+        ]
+      }
+    ],
+    "axis": "control",
+    "flowRef": "Step 1 · Inline vs Sniffing & TLS 1.3",
+    "raci": {
+      "A": "CISO",
+      "R": "보안팀장 · DBA팀장",
+      "C": "네트워크과장"
+    }
+  },
+  {
+    "id": "step2_lvm_audit_disk",
+    "ticketId": "INC-22",
+    "ticketType": "INC",
+    "priority": "P1",
+    "requester": "NOC 모니터링 · 감사로그 수집기",
+    "sla": "디스크 100% 도달 전 30분 내 조치",
+    "telemetry": [
+      "/var/log/audit 98%",
+      "RAM AVAIL 24.6Gi",
+      "LVM ONLINE EXTEND"
+    ],
+    "title": "감사로그 서버 디스크 98% — 무중단 증설",
+    "category": "Step 2 · OS·스토리지 운영",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "11:40",
+    "departments": [
+      "서버팀",
+      "보안팀",
+      "인프라/DevOps팀"
+    ],
+    "affectedServices": [
+      "server_infra",
+      "siem",
+      "backup_dr"
+    ],
+    "estMinutes": 10,
+    "coreChallenge": "Linux 메모리 지표(free vs available)를 정확히 판독하고, 감사로그 삭제나 재기동 없이 LVM 온라인 증설과 보관 정책까지 마무리하기",
+    "briefing": "Rocky Linux 감사로그 수집 서버의 /var/log/audit 파티션이 98%에 도달했다. 현장에서 free -h의 free 수치가 412Mi인 것까지 보고 '메모리도 다 찼으니 서버를 재기동하자'는 의견이 올라왔다.",
+    "participants": [
+      "server_manager",
+      "server_employee",
+      "security_lead",
+      "infra_employee_1"
+    ],
+    "player": "server_manager",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "server_employee",
+        "listener": "server_manager",
+        "narration": "서버사원이 터미널을 공유했다. \"과장님, 감사로그 디스크가 98%입니다. 게다가 free -h 보니까 빈 메모리가 412MB밖에 안 남았어요. 급한 대로 옛날 로그를 지우거나, 이참에 재기동하면서 파티션을 늘릴까요?\"",
+        "facts": [
+          "df -h: /dev/mapper/vg_audit-lv_log 사용률 98% (196G / 200G, XFS 파일시스템)",
+          "free -h: free 412Mi, buff/cache 24.2Gi, available 24.6Gi (Linux Page Cache 정상 점유)",
+          "VMware 하이퍼바이저에 신규 200GB 가상 디스크(/dev/sdb)가 이미 연결되어 있음",
+          "ISO 감사 기준상 감사로그는 최소 1년 보존 대상(임의 삭제 금지)"
+        ],
+        "choices": [
+          {
+            "id": "rm_old_logs",
+            "label": "당장 100%를 막기 위해 30일 넘은 감사로그 파일을 rm -rf로 즉시 삭제한다",
+            "next": "audit_log_deleted_partial",
+            "minutes": 10,
+            "consequence": "보존 기한이 남은 감사 증적이 삭제되며, 열린 파일 핸들(open fd)이 있으면 디스크 공간도 즉시 반환되지 않는다"
+          },
+          {
+            "id": "reboot_and_resize",
+            "label": "메모리도 부족해 보이니 서버를 재기동해 캐시를 비우고 오프라인으로 디스크를 확장한다",
+            "next": "unnecessary_reboot_partial",
+            "minutes": 20,
+            "consequence": "정상적인 Page Cache를 메모리 누수로 오판해 15분간 감사로그 수집 중단이 발생한다"
+          },
+          {
+            "id": "lvm_online_extend",
+            "label": "available 메모리가 정상이므로 재기동 없이 LVM 4단계(pvcreate→vgextend→lvextend→xfs_growfs)로 온라인 증설한다",
+            "next": "verify_lvm_and_retention",
+            "minutes": 15,
+            "consequence": "서비스 중단과 로그 삭제 없이 200GB를 즉시 확장한다"
+          }
+        ],
+        "evidence": {
+          "title": "audit-collector-01 (Rocky Linux 9) — df & free",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ df -h /var/log/audit && free -h"
+            },
+            {
+              "tone": "err",
+              "text": "/dev/mapper/vg_audit-lv_log  200G  196G  4.0G  98% /var/log/audit (xfs)"
+            },
+            {
+              "tone": "ok",
+              "text": "Mem:  total=32Gi  used=7.1Gi  free=412Mi  buff/cache=24.2Gi  available=24.6Gi"
+            },
+            {
+              "tone": "info",
+              "text": "lsblk: /dev/sdb  200G  disk  [UNALLOCATED NEW LUN]"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_lvm_and_retention",
+        "speaker": "server_employee",
+        "listener": "server_manager",
+        "narration": "서버사원이 증설 결과를 보고했다. \"무중단으로 400GB까지 늘어났고 사용률이 49%로 떨어졌습니다! available 24.6GB가 Page Cache라는 것도 이해했습니다. 이제 티켓을 바로 종결할까요?\"",
+        "facts": [
+          "LVM 온라인 증설 완료: 200GB → 400GB (사용률 98% → 49%, 다운타임 0초)",
+          "현재 하루 평균 로그 증가량 약 2.2GB — 로테이션/아카이브 정책이 없으면 약 3개월 뒤 동일 포화 재발 예정"
+        ],
+        "choices": [
+          {
+            "id": "done_without_policy",
+            "label": "여유 공간이 200GB 생겼으니 급한 불은 껐다. 바로 티켓을 종결한다",
+            "next": "lvm_no_retention_partial",
+            "minutes": 5,
+            "consequence": "당장 장애는 막았지만 근본적인 수명주기 관리가 빠져 90일 뒤 다시 알람이 울린다"
+          },
+          {
+            "id": "add_archive_policy",
+            "label": "보안팀장과 합의해 Hot(30일 로컬)/Archive(압축 후 백업 스토리지 이관) 및 80% 사전 경보를 설정하고 종결한다",
+            "next": "lvm_resolved",
+            "minutes": 15,
+            "consequence": "무중단 증설에 더해 장기 보관·용량 거버넌스까지 완결한다"
+          }
+        ],
+        "evidence": {
+          "title": "LVM Online Extension Output (Zero Downtime)",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ pvcreate /dev/sdb && vgextend vg_audit /dev/sdb"
+            },
+            {
+              "tone": "dim",
+              "text": "$ lvextend -l +100%FREE /dev/vg_audit/lv_log && xfs_growfs /var/log/audit"
+            },
+            {
+              "tone": "ok",
+              "text": "data blocks changed from 52428800 to 104857600  (xfs_growfs OK)"
+            },
+            {
+              "tone": "ok",
+              "text": "/dev/mapper/vg_audit-lv_log  400G  196G  204G  49% /var/log/audit"
+            }
+          ]
+        }
+      },
+      {
+        "id": "audit_log_deleted_partial",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "보존 기한 내 감사로그가 임의 삭제돼 보안 감사 결격 사유가 발생했고, 수집 데몬이 잡고 있던 삭제 파일 때문에 디스크 공간도 프로세스 재시작 전까지 돌아오지 않았다.",
+        "narration": "보안팀장이 감사 로그 목록을 확인하며 짚었다. \"1년 보관 대상 감사로그를 합의 없이 지우면 외부 감사에서 바로 중대 지적입니다. 용량 문제는 삭제가 아니라 아카이브와 LVM 증설로 풀어야 합니다.\"",
+        "lessons": [
+          "감사·보안 로그는 임의 삭제 대상이 아니며, 삭제 전 반드시 보존 규정과 백업 이관 여부를 확인해야 한다",
+          "Linux에서 프로세스가 열고 있는 파일을 rm하면 파일 핸들이 닫힐 때까지 실제 디스크 블록이 해제되지 않는다"
+        ]
+      },
+      {
+        "id": "unnecessary_reboot_partial",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "메모리 지표(free vs available)를 오판해 불필요한 서버 재기동을 수행했고, 그 15분 동안 전사 감사로그 수집 공백과 관제 경보가 발생했다.",
+        "narration": "보안팀장이 타임라인을 짚었다. \"Linux의 buff/cache는 커널이 디스크 I/O를 빠르게 하려고 빌려 쓰는 영역이라 available이 24GB면 아주 건강한 상태였습니다. 재기동 없이 LVM으로 늘렸어야 했습니다.\"",
+        "lessons": [
+          "Linux 메모리 여유량은 free가 아니라 available(Page Cache 회수 가능분 포함) 기준으로 판독해야 한다",
+          "LVM + XFS 조합은 서비스 중단이나 재기동 없이 pvcreate → vgextend → lvextend → xfs_growfs로 온라인 확장이 가능하다"
+        ]
+      },
+      {
+        "id": "lvm_no_retention_partial",
+        "speaker": "infra_employee_1",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "무중단 LVM 증설은 정확하게 마쳤으나, 로그 로테이션과 Archive 이관 정책을 붙이지 않아 3개월 뒤 똑같은 98% 긴급 장애가 재발했다.",
+        "narration": "인프라관리사원1이 용량 추세 그래프를 보여줬다. \"디스크를 늘려도 매일 2GB씩 쌓이면 결국 또 찹니다. Hot/Archive 분리와 80% 경보를 같이 걸어뒀어야 했습니다.\"",
+        "lessons": [
+          "스토리지 증설은 일시적 완충일 뿐, 로그 수명주기(Hot 보관 · Archive 이관 · 사전 임계치 경보)가 붙어야 재발을 막는다"
+        ]
+      },
+      {
+        "id": "lvm_resolved",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "Linux Page Cache를 정확히 판독해 불필요한 재기동을 막고, LVM 4단계 온라인 증설(다운타임 0초)과 Hot/Archive 로그 보관 자동화까지 완결했다.",
+        "narration": "보안팀장이 만족스럽게 고개를 끄덕였다. \"로그 한 줄 안 잃고 무중단으로 400GB까지 늘리고, 30일 이후 자동 아카이브까지 정리됐네요. 깔끔합니다.\"",
+        "lessons": [
+          "Linux free 수치가 작아도 available이 충분하면 정상적인 Page Cache 활용 상태다",
+          "무중단 LVM 4단계 확장(pvcreate → vgextend → lvextend → xfs_growfs)과 로그 Hot/Archive 정책을 함께 묶어야 운영 완성도가 올라간다"
+        ]
+      }
+    ],
+    "axis": "triage",
+    "flowRef": "Step 2 · LVM Online Extend & Page Cache",
+    "raci": {
+      "A": "서버과장",
+      "R": "서버사원 · 인프라관리사원1",
+      "C": "보안팀장"
+    }
+  },
+  {
+    "id": "step3_mssql_blocking",
+    "ticketId": "INC-23",
+    "ticketType": "INC",
+    "priority": "P1",
+    "requester": "업무시스템 운영 · DBA 관제",
+    "sla": "P1 15분 내 병목 해소",
+    "telemetry": [
+      "BLOCKED SESSIONS 42",
+      "LOGICAL READS 842K",
+      "CONVERT_IMPLICIT WARN"
+    ],
+    "title": "MSSQL 핵심 조회 타임아웃 & Blocking 체인",
+    "category": "Step 3 · RDBMS·성능 트러블슈팅",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "13:15",
+    "departments": [
+      "DBA팀",
+      "서버팀",
+      "인프라/DevOps팀"
+    ],
+    "affectedServices": [
+      "dbms",
+      "server_infra",
+      "itsm"
+    ],
+    "estMinutes": 10,
+    "coreChallenge": "MSSQL 대규모 대기 세션 발생 시 무작정 재시작하지 않고 Head Blocker와 Implicit Conversion(실행계획)을 규명해 근본 해결하기",
+    "briefing": "오후 업무 시작 직후 사내 ERP 요청 목록 조회 화면이 30초 타임아웃을 뱉고 있다. MSSQL 대기 세션이 42개까지 쌓였고, 현업에서는 'DB 서버가 뻗었으니 빨리 재부팅해 달라'고 독촉 중이다.",
+    "participants": [
+      "dba_lead",
+      "db_employee",
+      "server_manager",
+      "devops_employee"
+    ],
+    "player": "dba_lead",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "db_employee",
+        "listener": "dba_lead",
+        "narration": "DB사원이 DMV 쿼리 결과를 띄웠다. \"팀장님, 대기 세션 42개가 전부 SPID 74 하나에 묶여 있습니다. SET STATISTICS IO를 보니 단일 조회가 Logical Reads 84만 페이지를 읽고 있고, 실행계획에 CONVERT_IMPLICIT 경고가 떠 있습니다. 현업에서는 일단 SQL 서비스를 재시작해 달라고 합니다.\"",
+        "facts": [
+          "Head Blocker: session_id=74 (blocking_session_id=0, LCK_M_X 점유 중, 42개 세션 연쇄 대기)",
+          "ERP_Req.emp_code 컬럼은 VARCHAR(20) 인덱스지만 신규 배포된 ORM/Dapper 코드가 NVARCHAR(4000)으로 바인딩",
+          "타입 불일치로 Index Seek 대신 Clustered Index Scan + 광범위 잠금 발생"
+        ],
+        "choices": [
+          {
+            "id": "restart_mssql",
+            "label": "현업 독촉이 심하니 SQL Server 서비스를 즉시 재시작해 모든 세션을 초기화한다",
+            "next": "blind_restart_partial",
+            "minutes": 15,
+            "consequence": "대량 롤백 복구(Recovery)와 Buffer Pool 초기화로 전사 DB가 8분간 전면 중단된다"
+          },
+          {
+            "id": "add_nolock_everywhere",
+            "label": "앞으로 잠금 대기가 안 생기도록 모든 조회 쿼리에 WITH (NOLOCK) 힌트를 일괄 추가한다",
+            "next": "nolock_dirty_read_partial",
+            "minutes": 20,
+            "consequence": "대기는 줄지만 Dirty Read·중복 집계로 정산/승인 데이터 정합성이 깨진다"
+          },
+          {
+            "id": "inspect_head_blocker",
+            "label": "재시작을 막고, sys.dm_exec_requests로 Head Blocker(SPID 74)의 트랜잭션 범위와 실행계획 원인을 정밀 확인한다",
+            "next": "plan_root_cause",
+            "minutes": 8,
+            "consequence": "서비스 전면 중단 없이 정확한 병목 지점과 쿼리 타입 불일치를 확보한다"
+          }
+        ],
+        "evidence": {
+          "title": "MSSQL DMV — Head Blocker & Execution Plan Warning",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "SQL> SELECT session_id, blocking_session_id, wait_type FROM sys.dm_exec_requests WHERE blocking_session_id > 0;"
+            },
+            {
+              "tone": "err",
+              "text": "HEAD BLOCKER: spid=74 (blocked_count=42, wait=LCK_M_X, elapsed=148s)"
+            },
+            {
+              "tone": "warn",
+              "text": "Table 'ERP_Req'. Scan count 1, logical reads 842,190  [Clustered Index Scan]"
+            },
+            {
+              "tone": "err",
+              "text": "Plan Warning: Type conversion in expression CONVERT_IMPLICIT(nvarchar(20), [emp_code]) affects SeekPlan"
+            }
+          ]
+        }
+      },
+      {
+        "id": "plan_root_cause",
+        "speaker": "devops_employee",
+        "listener": "dba_lead",
+        "narration": "DevOps사원이 오전에 배포된 API 커밋을 찾아냈다. \"아, Dapper 파라미터에 DbString(IsAnsi = true)를 안 주고 기본 문자열(NVARCHAR)로 넘겼네요! 게다가 status + created_at 정렬용 복합 인덱스에 조회 컬럼이 빠져 Key Lookup까지 겹쳤습니다. 일단 SPID 74만 끊고 넘길까요, 코드·인덱스까지 같이 잡을까요?\"",
+        "facts": [
+          "SPID 74는 읽기+갱신 배치 트랜잭션으로, 롤백 소요 시간은 약 3초로 안전 확인",
+          "동일 배치가 2시간 뒤(15:30) 재실행 예정 — 파라미터 타입과 인덱스를 안 고치면 재발 확실"
+        ],
+        "choices": [
+          {
+            "id": "kill_only",
+            "label": "당장 타임아웃만 풀면 되니 KILL 74만 실행하고 티켓을 종결한다",
+            "next": "kill_only_partial",
+            "minutes": 5,
+            "consequence": "15:30 배치 재실행 시 똑같은 Index Scan과 Blocking 체인이 재발한다"
+          },
+          {
+            "id": "fix_param_and_index",
+            "label": "SPID 74를 안전 종료해 즉시 복구하고, VARCHAR 바인딩 일치 + INCLUDE 커버링 복합 인덱스 배포까지 연계한다",
+            "next": "mssql_resolved",
+            "minutes": 18,
+            "consequence": "즉각적인 대기 해소와 논리 읽기 99% 절감(재발 차단)을 동시에 달성한다"
+          }
+        ],
+        "evidence": {
+          "title": "Index Seek Verification (Staging Simulation)",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "-- Fix: DbString { IsAnsi = true, Length = 20 } + IX_ERP_Req_Emp_Status INCLUDE (req_title, updated_at)"
+            },
+            {
+              "tone": "ok",
+              "text": "Plan Operator: Index Seek (NonClustered)  |  CONVERT_IMPLICIT: NONE"
+            },
+            {
+              "tone": "ok",
+              "text": "Table 'ERP_Req'. Scan count 1, logical reads 18  (was 842,190 -> -99.9%)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "blind_restart_partial",
+        "speaker": "server_manager",
+        "listener": "dba_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "SQL Server 재시작 중 대량 트랜잭션 Recovery와 Buffer Pool 콜드 스타트로 8분간 전사 업무가 중단됐고, 원인 쿼리가 그대로라 2시간 뒤 장애가 재발했다.",
+        "narration": "서버과장이 장애 경과를 정리했다. \"특정 SPID 블로킹 때문에 DB 인스턴스 전체를 내리면 정상 업무까지 다 끊깁니다. 먼저 Head Blocker부터 추적했어야 했습니다.\"",
+        "lessons": [
+          "DB Blocking 장애에서 인스턴스 재시작은 최후의 수단이며, Recovery 지연과 캐시 초기화로 피해를 키운다",
+          "sys.dm_exec_requests로 Head Blocker(최상위 차단 세션)를 특정하는 것이 1차 트리아지의 핵심이다"
+        ]
+      },
+      {
+        "id": "nolock_dirty_read_partial",
+        "speaker": "db_employee",
+        "listener": "dba_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "잠금 대기는 줄었지만 NOLOCK으로 인해 롤백된 미커밋 데이터가 화면에 노출되고 집계 건수가 어긋나는 Dirty Read 결함이 발생했다.",
+        "narration": "DB사원이 정합성 비교 결과를 보고했다. \"재무·승인 조회에 NOLOCK을 일괄로 걸면 없는 데이터가 보이거나 같은 행이 두 번 읽힙니다. 잠금을 없애려면 인덱스 튜닝이나 RCSI(Read Committed Snapshot Isolation) 검토가 맞습니다.\"",
+        "lessons": [
+          "WITH (NOLOCK)은 성능 튜닝이 아니라 데이터 정합성(Dirty/Phantom Read)을 포기하는 우회책이다",
+          "근본 해결은 실행계획(Index Seek) 개선과 필요 시 RCSI(행 버전 기반 격리) 같은 구조적 접근이다"
+        ]
+      },
+      {
+        "id": "kill_only_partial",
+        "speaker": "db_employee",
+        "listener": "dba_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "SPID 74 종료로 일시 복구됐지만, VARCHAR/NVARCHAR Implicit Conversion 코드가 그대로 남아 오후 3시 30분 배치에서 동일한 타임아웃이 재발했다.",
+        "narration": "DB사원이 다시 울린 경보를 확인했다. \"세션만 끊으면 증상만 지운 겁니다. 결국 파라미터 타입 일치와 커버링 인덱스까지 고쳐야 끝납니다.\"",
+        "lessons": [
+          "VARCHAR 컬럼에 NVARCHAR 파라미터가 바인딩되면 데이터 타입 우선순위로 인덱스가 무력화(Implicit Conversion)된다",
+          "장애 복구(KILL)와 재발 방지(실행계획·바인딩·인덱스 수정)는 한 세트로 마무리해야 한다"
+        ]
+      },
+      {
+        "id": "mssql_resolved",
+        "speaker": "db_employee",
+        "listener": "dba_lead",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "Head Blocker(SPID 74)를 안전 종료해 5분 만에 대기를 풀고, VARCHAR 타입 일치(IsAnsi=true)와 INCLUDE 커버링 인덱스로 논리 읽기를 84만→18페이지로 줄여 재발을 원천 차단했다.",
+        "narration": "DB사원이 실행계획을 공유했다. \"Logical Reads가 84만에서 18로 떨어졌고 15시 30분 배치도 0.1초 만에 끝났습니다. 재시작 없이 깔끔하게 잡았습니다.\"",
+        "lessons": [
+          "대기 세션 폭증 시 sys.dm_exec_requests로 Head Blocker를 좁히고 SET STATISTICS IO, TIME ON으로 물리 비용을 수치화해야 한다",
+          "ORM/Dapper의 VARCHAR/NVARCHAR 타입 불일치(Implicit Conversion)와 Key Lookup 제거(INCLUDE)는 실무 SQL 튜닝의 핵심이다"
+        ]
+      }
+    ],
+    "axis": "triage",
+    "flowRef": "Step 3 · Execution Plan & Head Blocker",
+    "raci": {
+      "A": "DBA팀장",
+      "R": "DB사원 · DevOps사원",
+      "C": "서버과장"
+    }
+  },
+  {
+    "id": "step4_ad_firewall_join",
+    "ticketId": "INC-24",
+    "ticketType": "INC",
+    "priority": "P2",
+    "requester": "인프라운영 · 공용 PC 지점",
+    "sla": "업무 개시 전 1시간 내 복구",
+    "telemetry": [
+      "GPUPDATE ERR 1058",
+      "TCP 445 BLOCKED",
+      "AD 5-STAGE PORTS"
+    ],
+    "title": "SMB 445 차단 후 AD 도메인 조인·GPO 실패",
+    "category": "Step 4 · AD·인증·방화벽",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "10:45",
+    "departments": [
+      "네트워크팀",
+      "서버팀",
+      "보안팀"
+    ],
+    "affectedServices": [
+      "iam",
+      "firewall",
+      "dns_ipam",
+      "server_infra"
+    ],
+    "estMinutes": 9,
+    "coreChallenge": "AD 5단계 포트 체인을 근거로 최소권한 방화벽 정책만 복구하고, 도메인 조인 보안 통제(MachineAccountQuota=0)까지 유지하기",
+    "briefing": "전날 야간 랜섬웨어 예방 차원에서 사내 전 구간 SMB(TCP 445)를 차단한 직후, 지점 공용 PC 30대에서 GPO 갱신(Error 1058)과 신규 PC 도메인 조인이 모두 실패하고 있다.",
+    "participants": [
+      "network_manager",
+      "network_employee",
+      "server_manager",
+      "security_lead"
+    ],
+    "player": "network_manager",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "network_employee",
+        "listener": "network_manager",
+        "narration": "네트워크사원이 포트 테스트 결과를 띄웠다. \"과장님, 지점 PC에서 DNS 53, Kerberos 88, LDAP 389, RPC 135는 다 뚫려 있는데 SYSVOL/GPO를 가져오는 TCP 445가 어제 방화벽 정책에 막혀 Error 1058이 납니다. 어제 정책을 통째로 원복할까요?\"",
+        "facts": [
+          "AD 인증·정책 적용 5단계 포트: DNS 53 → Kerberos 88 → LDAP 389 → RPC 135/동적 포트 → SYSVOL/GPO SMB 445",
+          "어제 적용된 방화벽 룰이 Client → Client뿐만 아니라 Client Subnet → DC 구간의 TCP 445까지 차단",
+          "지점 PC는 보안 정책상 일반 사용자의 임의 도메인 조인을 막기 위해 MachineAccountQuota=0 설정 유지 중"
+        ],
+        "choices": [
+          {
+            "id": "open_445_any",
+            "label": "급하니 어제 랜섬웨어 차단 정책을 전면 원복해 전사 내부망 SMB 445(Any-to-Any)를 다시 연다",
+            "next": "smb_any_open_partial",
+            "minutes": 10,
+            "consequence": "GPO는 살아나지만 PC 간 랜섬웨어 횡적이동(Lateral Movement) 차단이 완전히 무력화된다"
+          },
+          {
+            "id": "disable_dc_firewall",
+            "label": "원인 추적이 복잡하니 DC 서버와 지점 PC의 Windows 방화벽을 임시로 끈다",
+            "next": "firewall_off_partial",
+            "minutes": 10,
+            "consequence": "네트워크 방화벽 차단이 원인이라 해결도 안 되고 호스트 방화벽 보안 기준만 훼손된다"
+          },
+          {
+            "id": "trace_5stage_scope",
+            "label": "Client → Client SMB 445 차단은 유지하고, 인가된 클라이언트 서브넷 → DC IP 대상 TCP 445(SYSVOL)만 최소권한 허용한다",
+            "next": "verify_ad_join_hardening",
+            "minutes": 15,
+            "consequence": "AD 5단계 포트 체인을 정확히 복구하면서 PC 간 횡적이동 방어를 유지한다"
+          }
+        ],
+        "evidence": {
+          "title": "AD 5-Stage Connectivity Test (Branch-PC -> DC-01)",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "PS> Test-NetConnection dc01.corp.local -Port 53,88,389,135,445"
+            },
+            {
+              "tone": "ok",
+              "text": "UDP/TCP 53 (DNS) PASS | TCP 88 (Kerberos) PASS | TCP 389 (LDAP) PASS | TCP 135 (RPC) PASS"
+            },
+            {
+              "tone": "err",
+              "text": "TCP 445 (SMB/SYSVOL) -> BLOCKED by FW-RULE-445-DENY-ALL"
+            },
+            {
+              "tone": "err",
+              "text": "gpupdate /force -> Error 1058: \\\\corp.local\\SysVol\\...\\gpt.ini inaccessible"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_ad_join_hardening",
+        "speaker": "server_manager",
+        "listener": "network_manager",
+        "narration": "서버과장이 지점 PC 복구를 확인하며 덧붙였다. \"클라이언트→DC 445만 열어주니 gpupdate /force 바로 성공하네요! 그런데 지점 지원팀에서 앞으로 신규 PC 세팅을 빨리 하려고 일반 계정도 10대까지 조인할 수 있게 ms-DS-MachineAccountQuota를 기본값 10으로 풀어달라는데 어떻게 할까요?\"",
+        "facts": [
+          "클라이언트 서브넷 → DC TCP 445 허용 후 지점 30대 GPO 정상 동기화 완료",
+          "PC 간(Client-to-Client) TCP 445 차단 유지 확인",
+          "ms-DS-MachineAccountQuota=10 허용 시 비인가 단말의 임의 AD 편입 및 권한 남용 위험 존재"
+        ],
+        "choices": [
+          {
+            "id": "leave_quota_10",
+            "label": "지점 세팅 편의를 위해 MachineAccountQuota=10 기본값으로 완화해 준다",
+            "next": "quota_risk_partial",
+            "minutes": 10,
+            "consequence": "일반 계정 탈취 시 미인가 PC를 도메인에 임의 편입할 수 있는 취약점이 열린다"
+          },
+          {
+            "id": "keep_quota_0",
+            "label": "MachineAccountQuota=0을 유지하고, 특정 OU에 한정된 전용 도메인 조인 위임 계정으로만 세팅하도록 보안팀장과 확정한다",
+            "next": "ad_ports_resolved",
+            "minutes": 10,
+            "consequence": "네트워크 최소권한과 AD 계정·조인 통제를 일관되게 지켜낸다"
+          }
+        ],
+        "evidence": {
+          "title": "Firewall Policy Diff & AD Hardening Verification",
+          "lines": [
+            {
+              "tone": "ok",
+              "text": "ALLOW  src=Branch_PC_Subnets  dst=DC01,DC02  tcp/445  (SYSVOL/GPO)"
+            },
+            {
+              "tone": "ok",
+              "text": "DENY   src=Branch_PC_Subnets  dst=Branch_PC_Subnets  tcp/445  (Anti-Lateral)"
+            },
+            {
+              "tone": "info",
+              "text": "AD Attribute: ms-DS-MachineAccountQuota = 0  (Delegated Join OU only)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "smb_any_open_partial",
+        "speaker": "security_lead",
+        "listener": "network_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "GPO는 복구됐지만 PC 간 SMB 445 차단까지 통째로 원복되면서 랜섬웨어 횡적이동 방어 정책이 무력화됐다.",
+        "narration": "보안팀장이 방화벽 변경 이력을 짚었다. \"AD에 필요한 건 클라이언트→DC 방향 445뿐입니다. PC 간 445까지 열어둘 이유는 없었습니다.\"",
+        "lessons": [
+          "방화벽 장애 복구 시 전체 롤백(Any 허용) 대신 프로토콜·목적지(Client→DC) 단위의 최소권한 예외를 설계해야 한다"
+        ]
+      },
+      {
+        "id": "firewall_off_partial",
+        "speaker": "security_lead",
+        "listener": "network_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "네트워크 방화벽 구간 차단을 호스트 방화벽 해제로 접근해 복구 시간만 낭비하고, ISO 호스트 보안 통제 기준까지 위반했다.",
+        "narration": "보안팀장이 점검 리포트를 공유했다. \"어느 구간(L3/L4 네트워크 방화벽 vs OS 방화벽)에서 패킷이 떨어지는지 먼저 확인하지 않고 호스트 방화벽을 끄면 보안 구멍만 늘어납니다.\"",
+        "lessons": [
+          "AD 통신 장애는 5단계 포트(53/88/389/135+동적/445) 중 정확히 어느 단계·어느 홉에서 드롭되는지 계층별로 확인해야 한다"
+        ]
+      },
+      {
+        "id": "quota_risk_partial",
+        "speaker": "security_lead",
+        "listener": "network_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "네트워크 최소권한은 잘 복구했으나, 일반 계정의 도메인 조인 제한(MachineAccountQuota=0)을 완화해 사후 보안 점검에서 AD 취약 설정 지적을 받았다.",
+        "narration": "보안팀장이 AD 보안 점검 결과를 공유했다. \"네트워크 포트는 잘 닫으셨는데, 일반 계정에 도메인 조인 권한을 열어두면 미인가 장비 통제가 깨집니다. 전용 위임 계정으로 돌려야 합니다.\"",
+        "lessons": [
+          "편의를 위해 ms-DS-MachineAccountQuota 기본값(10)을 열어두면 AD 권한 상승·미인가 단말 편입의 경로가 된다"
+        ]
+      },
+      {
+        "id": "ad_ports_resolved",
+        "speaker": "security_lead",
+        "listener": "network_manager",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "AD 5단계 포트 체인 검증을 통해 Client→DC TCP 445만 최소권한 허용하고, PC 간 445 차단과 MachineAccountQuota=0 위임 통제까지 모두 지켜냈다.",
+        "narration": "보안팀장이 변경 티켓을 승인했다. \"랜섬웨어 횡적이동 차단, AD SYSVOL 복구, 도메인 조인 통제 세 가지를 하나도 안 놓쳤네요. 아주 교과서적인 대응입니다.\"",
+        "lessons": [
+          "AD 도메인 조인·GPO는 DNS 53 → Kerberos 88 → LDAP 389 → RPC 135/동적 포트 → SMB 445(SYSVOL) 5단계 흐름으로 진단한다",
+          "Client→DC 445 최소권한 허용과 Client→Client 445 차단, MachineAccountQuota=0 위임 통제를 함께 유지해야 한다"
+        ]
+      }
+    ],
+    "axis": "control",
+    "flowRef": "Step 4 · AD 5-Stage Port Chain & Hardening",
+    "raci": {
+      "A": "네트워크과장",
+      "R": "네트워크사원 · 서버과장",
+      "C": "보안팀장"
+    }
+  },
+  {
+    "id": "step5_idempotent_retry",
+    "ticketId": "INC-25",
+    "ticketType": "INC",
+    "priority": "P2",
+    "requester": "IT 자동화 모니터링 · HR 연계",
+    "sla": "당일 마감 전 정합성 복구",
+    "telemetry": [
+      "RETRY 3x DETECTED",
+      "PARTIAL FAIL 4/18",
+      "IDEMPOTENCY GUARD"
+    ],
+    "title": "권한 자동화 배치 중복 실행 · 부분 실패",
+    "category": "Step 5 · 자동화·상태머신·복원력",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "15:40",
+    "departments": [
+      "서버팀",
+      "DBA팀",
+      "보안팀"
+    ],
+    "affectedServices": [
+      "iam",
+      "dbms",
+      "server_infra",
+      "itsm"
+    ],
+    "estMinutes": 9,
+    "coreChallenge": "네트워크 단절로 권한 부여 배치가 부분 실패·중복 재시도됐을 때, 5단계 상태머신과 멱등성으로 안전하게 격리 복구하기",
+    "briefing": "AD 그룹 권한을 자동 부여하는 PowerShell 스케줄러 배치가 네트워크 순간 단절로 18건 중 14건 처리 직후 끊겼다. 스케줄러의 At-least-once 재시도가 3회 돌면서 일부 건이 PROCESSING에 멈춰 있다.",
+    "participants": [
+      "server_manager",
+      "dba_lead",
+      "security_lead",
+      "server_employee"
+    ],
+    "player": "server_manager",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "server_employee",
+        "listener": "server_manager",
+        "narration": "서버사원이 배치 로그와 DB 테이블을 띄웠다. \"과장님, 오늘 승인된 18건 중 14건은 AD 그룹에 이미 들어갔는데, 네트워크가 잠깐 튀면서 나머지 4건이 PROCESSING 상태에 걸려 있습니다. 18건을 전부 PENDING으로 초기화해서 처음부터 다시 돌릴까요, 아니면 수동으로 처리할까요?\"",
+        "facts": [
+          "DB 3-Table 상태머신: PENDING → APPROVED → PROCESSING → COMPLETED / FAILED_RETRY",
+          "이미 AD에 반영된 14건은 DB 상태 업데이트 직전 끊긴 건이 섞여 있어 멱등성 체크 없이 재실행 시 중복 에러·중복 알림 발생",
+          "실패한 4건은 LDAP 일시 타임아웃으로 아직 AD 그룹 미반영"
+        ],
+        "choices": [
+          {
+            "id": "revert_to_manual",
+            "label": "자동화가 꼬이면 위험하니 스케줄러를 끄고 이번 주 신청 건은 전부 메일 수동 처리로 돌린다",
+            "next": "manual_revert_partial",
+            "minutes": 25,
+            "consequence": "월 50건 수동 병목이 부활하고 만료일 회수 누락 위험이 커진다"
+          },
+          {
+            "id": "blind_rerun_all",
+            "label": "복잡하게 따지지 말고 18건 상태를 전부 PENDING으로 초기화해 처음부터 일괄 재실행한다",
+            "next": "duplicate_alert_partial",
+            "minutes": 15,
+            "consequence": "멱등성 검증 없는 재실행으로 이미 반영된 14건에서 중복 오류와 완료 메일 오발송이 쏟아진다"
+          },
+          {
+            "id": "inspect_state_machine",
+            "label": "AD 실제 멤버십을 사전 조회(멱등성)해 기반영 14건은 COMPLETED 보정 Skip하고, 미반영 4건만 FAILED_RETRY로 격리 재처리한다",
+            "next": "verify_expiry_sweep",
+            "minutes": 12,
+            "consequence": "중복 부여·오발송 없이 정확히 실패한 4건만 안전하게 수렴시킨다"
+          }
+        ],
+        "evidence": {
+          "title": "AD Provisioning State Machine & Audit Log",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "SQL> SELECT status, COUNT(*) FROM dbo.AD_Perm_Requests WHERE run_date = CAST(GETDATE() AS DATE) GROUP BY status;"
+            },
+            {
+              "tone": "ok",
+              "text": "COMPLETED=11 | PROCESSING=7 (AD confirmed=3, AD missing=4)"
+            },
+            {
+              "tone": "warn",
+              "text": "WARN: Network flap at 15:32:10 -> At-least-once retry triggered (attempt=3)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_expiry_sweep",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "narration": "보안팀장이 복구 로그를 확인하며 물었다. \"미반영 4건이 중복 메일 없이 깔끔하게 COMPLETED로 끝났네요. 그런데 아까 네트워크가 튈 때 오늘 만료 예정인 임시 권한 회수 배치도 같이 영향을 받았을 수 있는데, 지금 -DryRun으로 대조 점검까지 돌릴까요?\"",
+        "facts": [
+          "신규 부여 18건 전원 AD·DB 정합성 100% 일치 확인",
+          "금일 만료 예정 임시 권한 2건이 야간 회수 큐에 대기 중"
+        ],
+        "choices": [
+          {
+            "id": "skip_expiry_check",
+            "label": "신규 부여 장애는 끝났으니 만료 회수 배치는 내일 출근해서 확인한다",
+            "next": "expiry_gap_partial",
+            "minutes": 5,
+            "consequence": "만료된 임시 권한 2건이 하루 더 남아 최소권한 회수 SLA를 놓친다"
+          },
+          {
+            "id": "run_expiry_dryrun",
+            "label": "만료 회수 배치도 -DryRun으로 변경 대상을 사전 확인한 뒤 실행해 잔여 권한 0건을 검증하고 종결한다",
+            "next": "idempotent_resolved",
+            "minutes": 10,
+            "consequence": "부여·회수 양방향 자동화의 정합성을 완벽하게 검증하고 마무리한다"
+          }
+        ],
+        "evidence": {
+          "title": "PowerShell Idempotent Recovery & DryRun Check",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "PS> .\\Sync-ADPermissions.ps1 -Mode RetryFailed -IdempotentCheck"
+            },
+            {
+              "tone": "ok",
+              "text": "[SKIP-IDEMPOTENT] 3 requests already in AD -> DB synced to COMPLETED"
+            },
+            {
+              "tone": "ok",
+              "text": "[RETRY-OK] 4 FAILED_RETRY requests applied & audited"
+            },
+            {
+              "tone": "info",
+              "text": "PS> .\\Revoke-ExpiredPermissions.ps1 -DryRun -> 2 expired accounts queued"
+            }
+          ]
+        }
+      },
+      {
+        "id": "manual_revert_partial",
+        "speaker": "dba_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "자동화를 끄고 수동 처리로 되돌렸지만, 처리 지연과 수동 입력 오타·만료 회수 누락이 연달아 발생했다.",
+        "narration": "DBA팀장이 회고에서 짚었다. \"장애 한 번 났다고 자동화를 버리면 수동 리스크가 더 커집니다. 부분 실패를 견딜 수 있게 상태머신과 멱등성을 보강하는 게 정답입니다.\"",
+        "lessons": [
+          "자동화의 성숙도는 정상 경로가 아니라 네트워크 단절·중복 실행 같은 부분 실패를 안전하게 복구할 수 있는가로 결정된다"
+        ]
+      },
+      {
+        "id": "duplicate_alert_partial",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "멱등성 검증 없이 18건을 처음부터 재실행하면서 중복 에러 로그와 완료 알림 14건이 오발송됐고, 감사 이력에도 비정상 중복 기록이 남았다.",
+        "narration": "보안팀장이 감사 테이블을 짚었다. \"At-least-once 스케줄러에서는 같은 작업이 두 번 실행돼도 결과가 같도록(Idempotency) 사전 상태 확인이 필수입니다.\"",
+        "lessons": [
+          "재시도(At-least-once) 기반 자동화에는 반드시 대상 시스템 사전 확인(멱등성)과 상태 전이 잠금이 결합돼야 한다"
+        ]
+      },
+      {
+        "id": "expiry_gap_partial",
+        "speaker": "security_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "신규 부여 18건은 깔끔히 복구했으나, 같은 네트워크 단절 영향을 받은 만료 회수 배치를 점검하지 않아 만료 권한 2건의 회수가 하루 지연됐다.",
+        "narration": "보안팀장이 일일 권한 대조표를 보여줬다. \"권한 부여만 잘 끝나면 반쪽입니다. 회수(Revoke) 배치까지 -DryRun으로 확인하고 닫아야 권한 수명주기가 완성됩니다.\"",
+        "lessons": [
+          "권한 자동화는 부여(Provision)와 만료 회수(Revoke)가 한 쌍이며, 장애 후 양쪽 파이프라인을 모두 검증해야 한다"
+        ]
+      },
+      {
+        "id": "idempotent_resolved",
+        "speaker": "dba_lead",
+        "listener": "server_manager",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "5단계 상태머신과 AD 멤버십 사전 확인(멱등성)으로 중복 오류 없이 실패 4건만 격리 복구했고, 만료 회수 배치까지 -DryRun 검증 후 완료했다.",
+        "narration": "DBA팀장이 감사 로그를 확인했다. \"중복 알림 0건, 상태 불일치 0건, 만료 잔여 권한 0건입니다. 상태머신과 멱등성 설계가 현장에서 제 역할을 했네요.\"",
+        "lessons": [
+          "PENDING → APPROVED → PROCESSING → COMPLETED / FAILED_RETRY 상태머신으로 부분 실패 건만 격리 재처리해야 한다",
+          "배치 재실행 시 멱등성(Idempotency) 확인과 -DryRun 사전 시뮬레이션이 운영 사고를 막는 핵심 안전장치다"
+        ]
+      }
+    ],
+    "axis": "triage",
+    "flowRef": "Step 5 · State Machine & Idempotency",
+    "raci": {
+      "A": "서버과장",
+      "R": "서버사원 · DBA팀장",
+      "C": "보안팀장"
+    }
+  },
+  {
+    "id": "step6_iac_opa_gate",
+    "ticketId": "REQ-26",
+    "ticketType": "REQ",
+    "priority": "P2",
+    "requester": "신규 서비스 TF · 개발팀",
+    "sla": "18:00 스테이징 오픈 전 배포",
+    "telemetry": [
+      "CONFTEST FAIL (2)",
+      "SSH 0.0.0.0/0 DENY",
+      "STORAGE PUBLIC DENY"
+    ],
+    "title": "긴급 배포 중 OPA 정책 게이트 차단",
+    "category": "Step 6 · 클라우드·IaC·Policy Gate",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "16:10",
+    "departments": [
+      "인프라/DevOps팀",
+      "보안팀",
+      "총괄"
+    ],
+    "affectedServices": [
+      "cloud_saas",
+      "firewall",
+      "cert_crypto",
+      "sec_monitoring"
+    ],
+    "estMinutes": 9,
+    "coreChallenge": "일정 압박 속에서도 Terraform + OPA(Policy-as-Code) 보안 게이트 우회와 포털 수동 클릭(Drift)을 막고 코드로 안전하게 수정 배포하기",
+    "briefing": "18시 임원 시연을 앞둔 신규 Azure 스테이징 인프라 PR이 GitHub Actions의 OPA(conftest) 정책 게이트에서 차단됐다. TF에서는 '시간이 없으니 이번 한 번만 게이트를 꺼달라'고 요청했다.",
+    "participants": [
+      "infra_devops_manager",
+      "devops_employee",
+      "security_lead",
+      "ciso"
+    ],
+    "player": "infra_devops_manager",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "devops_employee",
+        "listener": "infra_devops_manager",
+        "narration": "DevOps사원이 GitHub Actions 로그를 띄웠다. \"과장님, Terraform Plan을 OPA로 검사했는데 두 개 규칙에 걸려 머지가 막혔습니다. NSG에 SSH 22번이 0.0.0.0/0으로 열려 있고, Storage 계정에 Public Blob 허용과 TLS 1.0이 들어가 있네요. TF PM이 급하다고 게이트를 잠시 풀거나 Azure 포털에서 손으로 먼저 띄워달랍니다.\"",
+        "facts": [
+          "OPA Rego 5대 가드레일 중 2건 위반: DENY SSH 0.0.0.0/0, DENY Public Blob & TLS < 1.2",
+          "시연 마감까지 남은 시간: 1시간 50분 (코드 수정 + CI 재검증에 약 15분 소요)",
+          "원격 tfstate 잠금(State Lock)이 적용되어 있어 포털 수동 변경 시 즉시 IaC Drift 발생"
+        ],
+        "choices": [
+          {
+            "id": "bypass_ci_gate",
+            "label": "임원 시연 일정이 급하니 브랜치 보호 규칙을 잠시 풀고 OPA 실패 상태로 머지·적용한다",
+            "next": "policy_bypass_partial",
+            "minutes": 10,
+            "consequence": "인터넷에 SSH 22와 공개 Storage가 배포되어 10분 만에 외부 침입 스캔 경보가 울린다"
+          },
+          {
+            "id": "manual_portal_click",
+            "label": "CI는 건너뛰고 Azure Portal에서 수동 클릭으로 리소스를 먼저 만들어 시연만 넘긴다",
+            "next": "tfstate_drift_partial",
+            "minutes": 20,
+            "consequence": "Terraform tfstate와 실인프라 간 Drift가 발생해 다음 배포 시 리소스 충돌·삭제 사고로 이어진다"
+          },
+          {
+            "id": "fix_terraform_pr",
+            "label": "게이트 우회를 거절하고, NSG 소스를 사내 Bastion CIDR로 제한·Storage Public 차단 및 TLS 1.2를 PR에 수정 반영해 CI를 통과시킨다",
+            "next": "verify_tfstate_and_plan",
+            "minutes": 15,
+            "consequence": "15분 만에 보안 기준과 IaC 정합성을 모두 만족시키며 시연 일정도 지킨다"
+          }
+        ],
+        "evidence": {
+          "title": "GitHub Actions — Terraform Plan + OPA Conftest Gate",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ conftest test tfplan.json -p policy/azure_guardrails.rego"
+            },
+            {
+              "tone": "err",
+              "text": "FAIL - azurerm_network_security_rule.ssh: source_address_prefix '*' on port 22"
+            },
+            {
+              "tone": "err",
+              "text": "FAIL - azurerm_storage_account.app: allow_nested_items_to_be_public=true, min_tls_version=TLS1_0"
+            },
+            {
+              "tone": "warn",
+              "text": "5 tests, 3 passed, 0 warnings, 2 failures -> MERGE BLOCKED"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_tfstate_and_plan",
+        "speaker": "devops_employee",
+        "listener": "infra_devops_manager",
+        "narration": "DevOps사원이 초록불이 들어온 CI 화면을 보여줬다. \"15분 만에 PR 수정해서 conftest 5/5 전부 PASS 됐습니다! 그런데 TF에서 '기왕 통과했으니 스테이징 말고 운영(Prod) 구독에도 지금 한 번에 같이 apply 해 달라'고 합니다.\"",
+        "facts": [
+          "Terraform Validate + OPA Conftest 5/5 PASS (Key Vault RBAC · TLS 1.2 · Private Storage · Scoped NSG)",
+          "현재 승인된 변경 티켓(REQ-26)은 스테이징(Staging) 환경 한정 — 운영(Prod) 변경 승인(CAB/보안 검토) 없음"
+        ],
+        "choices": [
+          {
+            "id": "apply_without_review",
+            "label": "코드도 똑같고 CI도 통과했으니 운영(Prod) 구독까지 지금 같이 적용한다",
+            "next": "env_boundary_partial",
+            "minutes": 10,
+            "consequence": "승인 범위(스테이징)를 넘은 무단 운영 반영으로 변경 관리(Change Control) 감사 지적을 받는다"
+          },
+          {
+            "id": "staging_apply_and_log",
+            "label": "승인된 스테이징 환경만 적용해 시연을 지원하고, 운영 반영은 별도 PR·승인 절차를 밟도록 안내한다",
+            "next": "iac_gate_resolved",
+            "minutes": 10,
+            "consequence": "Policy-as-Code와 환경 분리(Staging/Prod) 원칙을 모두 지키며 18시 시연도 제때 맞춘다"
+          }
+        ],
+        "evidence": {
+          "title": "CI Re-Run Result (PR #142 — Staging Workspace)",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ terraform plan -var-file=staging.tfvars -out=tfplan && conftest test tfplan.json"
+            },
+            {
+              "tone": "ok",
+              "text": "5 tests, 5 passed, 0 warnings, 0 failures  [OPA GATE PASS]"
+            },
+            {
+              "tone": "info",
+              "text": "Target Workspace: azure-staging-kr  |  State Lock: acquired & healthy"
+            }
+          ]
+        }
+      },
+      {
+        "id": "policy_bypass_partial",
+        "speaker": "security_lead",
+        "listener": "infra_devops_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "OPA 정책 게이트를 우회 배포한 지 10분 만에 인터넷 노출 SSH 22번으로 무차별 대입 시도가 탐지되어 긴급 격리 조치를 수행했다.",
+        "narration": "보안팀장이 관제 경보를 공유했다. \"자동화된 보안 게이트를 '급하다'는 이유로 끄기 시작하면 Policy-as-Code가 존재할 이유가 사라집니다. 수정하는 데 15분이면 충분했습니다.\"",
+        "lessons": [
+          "CI의 OPA 정책 게이트는 배포를 방해하는 절차가 아니라, 공개 스토리지·SSH 개방 같은 치명적 설정 실수를 배포 전에 막는 안전벨트다"
+        ]
+      },
+      {
+        "id": "tfstate_drift_partial",
+        "speaker": "devops_employee",
+        "listener": "infra_devops_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "Azure Portal 수동 생성으로 시연은 넘겼지만 tfstate에 기록되지 않은 리소스가 Drift를 일으켜 다음 배포 때 설정 덮어쓰기 장애가 발생했다.",
+        "narration": "DevOps사원이 terraform plan 충돌 로그를 보여줬다. \"포털에서 손으로 만든 리소스는 코드와 어긋나서 결국 나중에 import하거나 지우고 다시 짜야 합니다.\"",
+        "lessons": [
+          "IaC로 관리되는 환경에서 포털 수동 변경(ClickOps)은 tfstate Drift와 예측 불가능한 배포 장애의 직접 원인이다"
+        ]
+      },
+      {
+        "id": "env_boundary_partial",
+        "speaker": "ciso",
+        "listener": "infra_devops_manager",
+        "terminal": true,
+        "result": "partial",
+        "summary": "OPA 정책 검증은 지켰으나, 스테이징 승인 티켓으로 운영(Prod) 환경까지 동시 반영해 변경 관리 경계 위반으로 지적됐다.",
+        "narration": "CISO가 변경 감사 이력을 짚었다. \"보안 정책을 통과한 코드라도 스테이징과 운영의 변경 승인 경계는 반드시 분리되어야 합니다.\"",
+        "lessons": [
+          "CI 통과가 곧 운영 반영 승인을 의미하지 않으며, 환경별(Dev/Staging/Prod) Workspace와 승인 게이트를 분리해야 한다"
+        ]
+      },
+      {
+        "id": "iac_gate_resolved",
+        "speaker": "security_lead",
+        "listener": "infra_devops_manager",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "게이트 우회와 수동 클릭을 막고 15분 만에 Terraform 코드를 수정해 OPA 5/5를 통과시켰으며, 승인된 스테이징 환경에만 깔끔하게 배포해 18시 시연까지 맞췄다.",
+        "narration": "보안팀장이 PR 기록을 확인했다. \"속도 때문에 원칙을 꺾지 않고 코드로 15분 만에 해결해서 시연도 맞추고 보안 기준도 지켰네요. 완벽합니다.\"",
+        "lessons": [
+          "긴급 일정일수록 게이트 우회나 수동 ClickOps보다 코드 수정 + OPA 자동 검증 통과가 결과적으로 더 빠르고 안전하다",
+          "Terraform 원격 상태 잠금(tfstate lock), OPA 정책 게이트, 환경별 승인 분리가 클라우드 거버넌스의 3축이다"
+        ]
+      }
+    ],
+    "axis": "control",
+    "flowRef": "Step 6 · Terraform + OPA Conftest Gate",
+    "raci": {
+      "A": "인프라/DevOps과장",
+      "R": "DevOps사원",
+      "C": "보안팀장 · CISO"
+    }
+  },
+  {
+    "id": "step7_siem_migration_canary",
+    "ticketId": "OPS-27",
+    "ticketType": "OPS",
+    "priority": "P1",
+    "requester": "보안관제센터 · 인프라보안팀",
+    "sla": "로그 유실 0건 · 전환 일정 준수",
+    "telemetry": [
+      "90 HOSTS MIGRATION",
+      "COLLECTOR QUEUE 78%",
+      "DUAL-PORT CANARY"
+    ],
+    "title": "90대 서버 SIEM 에이전트 전환 중 수집 지연",
+    "category": "Step 7 · SIEM·관측성·무중단 전환",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "14:20",
+    "departments": [
+      "보안팀",
+      "서버팀",
+      "네트워크팀",
+      "총괄"
+    ],
+    "affectedServices": [
+      "siem",
+      "sec_monitoring",
+      "server_infra",
+      "firewall"
+    ],
+    "estMinutes": 10,
+    "coreChallenge": "90여 대 운영 서버의 SIEM 에이전트 전환 중 포트 충돌과 큐 포화가 감지됐을 때, 카나리 검증과 단계별 전환으로 로그 유실 0건 달성하기",
+    "briefing": "90여 대 Windows·Linux 서버를 신규 SIEM으로 전환하는 1차 배치(10대) 직후, 수집기 큐가 78%까지 치솟고 일부 서버에서 기존·신규 에이전트 간 Syslog 포트 충돌이 발생했다. 남은 80대를 오늘 밤 일괄 배포할지 멈출지 판단해야 한다.",
+    "participants": [
+      "security_lead",
+      "security_employee",
+      "server_manager",
+      "network_manager",
+      "ciso"
+    ],
+    "player": "security_lead",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "security_employee",
+        "listener": "security_lead",
+        "narration": "보안사원이 SIEM 수집기 모니터링을 띄웠다. \"팀장님, 1차 10대만 올렸는데 수집기 큐가 78%까지 차고 Linux 3대에서 기존 에이전트와 신규 에이전트가 같은 포트(514)를 잡으려다 에러가 났습니다. 벤더 쪽은 기존 에이전트를 먼저 다 지우고 오늘 밤 남은 80대를 한꺼번에 올리자고 합니다.\"",
+        "facts": [
+          "전환 대상: Windows·Linux 서버 총 90여 대 (1차 10대 배포 완료, 잔여 80대)",
+          "문제 1: 신·구 에이전트 동일 포트 충돌로 일부 호스트 전송 실패",
+          "문제 2: 신규 에이전트 초기 과거 로그 일괄 전송(Backfill)으로 수집기 큐 78% 급등",
+          "규제 요구사항: 전환 기간 중에도 감사·보안 이벤트 수집 공백(유실) 0건 필수"
+        ],
+        "choices": [
+          {
+            "id": "push_all_80_now",
+            "label": "일정이 빠듯하니 기존 에이전트를 먼저 삭제하고 오늘 밤 남은 80대에 신규 에이전트를 일괄 배포한다",
+            "next": "mass_push_loss_partial",
+            "minutes": 20,
+            "consequence": "수집기 큐가 100% 포화되고 기존 백업 경로마저 없어져 40여 대에서 3시간 분량 로그가 유실된다"
+          },
+          {
+            "id": "halt_and_rollback_all",
+            "label": "위험하니 전환 프로젝트 전체를 무기한 중단하고 1차 10대도 기존 SIEM으로 전면 원복한다",
+            "next": "indefinite_halt_partial",
+            "minutes": 25,
+            "consequence": "당장 유실은 막지만 근본 원인 분석 없이 기존 SIEM 라이선스 만료 기한 리스크가 커진다"
+          },
+          {
+            "id": "dual_port_canary",
+            "label": "80대 일괄 배포를 보류하고, 신·구 에이전트를 별도 포트(Dual-Port)로 병행 구성한 뒤 점프 서버 3대 카나리에서 24시간 유실 0건을 검증한다",
+            "next": "verify_canary_metrics",
+            "minutes": 18,
+            "consequence": "기존 수집을 끊지 않고 포트 분리와 Backfill 제한 효과를 안전하게 증명한다"
+          }
+        ],
+        "evidence": {
+          "title": "SIEM Collector Queue & Agent Error Log",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ siem-ctl metrics --collector prod-01"
+            },
+            {
+              "tone": "warn",
+              "text": "ingest_queue_usage = 78.4%  (backfill_burst=true, hosts_connected=10/90)"
+            },
+            {
+              "tone": "err",
+              "text": "host=lnx-app-03: bind udp/514 failed (address already in use by legacy-agent)"
+            },
+            {
+              "tone": "info",
+              "text": "Recommendation: Separate collector port (e.g. 5514/TLS) + cap backfill rate"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_canary_metrics",
+        "speaker": "server_manager",
+        "listener": "security_lead",
+        "narration": "서버과장이 24시간 카나리 대조 리포트를 가져왔다. \"점프 서버 3대에 포트 분리(TLS 5514)와 Backfill 속도 제한을 걸었더니 신·구 SIEM 이벤트 건수가 100.00% 일치하고 큐도 12%로 안정화됐습니다. 이제 남은 80대를 한 번에 올릴까요, 15대씩 그룹으로 나눠서 갈까요?\"",
+        "facts": [
+          "점프 서버 3대 카나리 24시간 대조: 신·구 SIEM 이벤트 건수 오차 0.00%",
+          "수집기 큐 사용률: 78% → 12% 안정화, 일일 예상 저장 용량 산정 완료"
+        ],
+        "choices": [
+          {
+            "id": "resume_single_wave",
+            "label": "카나리 검증이 완벽하니 남은 80대를 오늘 밤 한 번에 전부 배포한다",
+            "next": "burst_queue_partial",
+            "minutes": 15,
+            "consequence": "80대 동시 연결·초기 동기화가 한꺼번에 몰리며 수집기 지연 경보가 재발한다"
+          },
+          {
+            "id": "staged_waves_and_ciso_report",
+            "label": "카나리 검증 데이터와 15대 단위 순차 전환(Wave) + 신·구 대조 완료 후 구 에이전트 제거 계획을 CISO에게 보고하고 진행한다",
+            "next": "siem_migration_resolved",
+            "minutes": 12,
+            "consequence": "90대 전체가 유실 0건·수집 지연 0건으로 안전하게 전환 완료된다"
+          }
+        ],
+        "evidence": {
+          "title": "24h Dual-Port Canary Reconciliation Report",
+          "lines": [
+            {
+              "tone": "dim",
+              "text": "$ python verify_siem_parity.py --hosts jump-01,jump-02,jump-03 --window 24h"
+            },
+            {
+              "tone": "ok",
+              "text": "legacy_events = 412,890  |  new_siem_events = 412,890  |  loss = 0 (0.00%)"
+            },
+            {
+              "tone": "ok",
+              "text": "collector_queue = 12.1%  |  est_90hosts_daily_vol = 18.4 GB/day (within quota)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mass_push_loss_partial",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "기존 에이전트를 먼저 제거하고 80대를 일괄 배포하면서 수집기 큐가 포화됐고, 40여 대 서버에서 3시간 분량 보안 로그가 영구 유실됐다.",
+        "narration": "CISO가 장애 경과를 보고받으며 짚었다. \"보안 인프라 전환에서 가장 금기시되는 게 '검증 전 구 시스템 선제거'입니다. 로그가 비는 3시간 동안 사고가 났다면 아무도 몰랐을 겁니다.\"",
+        "lessons": [
+          "SIEM·관제 전환 시 기존 수집 경로를 유지한 채 병행(Dual-Run) 검증을 마친 뒤에만 구 에이전트를 제거해야 한다",
+          "10대에서 드러난 큐 포화 신호를 무시하고 80대로 확대하면 장애가 선형이 아니라 지수적으로 커진다"
+        ]
+      },
+      {
+        "id": "indefinite_halt_partial",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "로그 유실은 막았으나 포트 분리와 카나리 검증을 시도하지 않고 전면 중단하면서 기존 SIEM 계약 만료 일정에 쫓기는 리스크가 커졌다.",
+        "narration": "CISO가 일정표를 보며 말했다. \"멈추는 판단 자체는 신중했지만, 대안 없이 전면 보류하면 일정 리스크만 쌓입니다. 소규모 카나리로 원인을 풀고 단계 전환 계획을 세워야 합니다.\"",
+        "lessons": [
+          "전면 강행과 전면 중단 사이에는 '범위 축소(카나리 3대) → 원인 제거 → 단계 전환(Wave)'이라는 엔지니어링 해법이 있다"
+        ]
+      },
+      {
+        "id": "burst_queue_partial",
+        "speaker": "network_manager",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "카나리 검증은 정확했으나 80대를 한 Wave에 동시 배포하면서 초기 핸드셰이크와 트래픽 스파이크로 수집 지연 경보가 재발했다.",
+        "narration": "네트워크과장이 트래픽 그래프를 보여줬다. \"3대 카나리와 80대 동시 연결은 부하 특성이 다릅니다. 15대씩 Wave로 끊어 올렸으면 지연 없이 끝났을 겁니다.\"",
+        "lessons": [
+          "카나리 통과 이후에도 대규모 대상(90대)은 그룹별 Wave 배포와 지표 확인을 거쳐야 수집기·네트워크 스파이크를 피할 수 있다"
+        ]
+      },
+      {
+        "id": "siem_migration_resolved",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "신·구 에이전트 포트 분리(Dual-Port)와 점프 서버 3대 24시간 카나리 대조, 15대 단위 순차 Wave 전환으로 90여 대 전체를 로그 유실 0건으로 전환 완료했다.",
+        "narration": "CISO가 최종 전환 보고서를 승인했다. \"전환 전 구 에이전트를 떼지 않고 카나리 정합성 숫자로 증명한 뒤 Wave로 마무리한 점이 훌륭합니다. 일일 용량 리포트 기준도 계속 유지합시다.\"",
+        "lessons": [
+          "대규모 SIEM 전환은 Dual-Port 병행 → 소수 카나리 정합성 100% 대조 → Wave 순차 확산 → 구 에이전트 제거 순서가 정석이다",
+          "용량·큐 사용률·오차율 같은 관측 지표(Telemetry)가 있어야 경영진 보고와 무중단 전환 결정을 뒷받침할 수 있다"
+        ]
+      }
+    ],
+    "axis": "governance",
+    "flowRef": "Step 7 · Dual-Port SIEM Canary Migration",
+    "raci": {
+      "A": "CISO",
+      "R": "보안팀장 · 서버과장",
+      "C": "네트워크과장"
+    }
+  },
+  {
+    "id": "step8_rag_stale_pii",
+    "ticketId": "SEC-28",
+    "ticketType": "INC",
+    "priority": "P1",
+    "requester": "내부감사 · 사내 AI 운영",
+    "sla": "P1 30분 내 노출 차단",
+    "telemetry": [
+      "STALE VECTOR INDEX",
+      "ACL TRIMMING MISS",
+      "PII RISKFLAG HIGH"
+    ],
+    "title": "사내 AI 챗봇 삭제 규정 노출 & PII 감지",
+    "category": "Step 8 · AI 거버넌스·RAG·PII",
+    "difficulty": "상",
+    "featured": true,
+    "startTime": "16:45",
+    "departments": [
+      "보안팀",
+      "인프라/DevOps팀",
+      "총괄"
+    ],
+    "affectedServices": [
+      "dlp",
+      "cloud_saas",
+      "iam",
+      "sec_monitoring"
+    ],
+    "estMinutes": 10,
+    "coreChallenge": "사내 Enterprise RAG 챗봇에서 Stale Index·권한 미필터·PII 입력이 동시에 포착됐을 때, 프롬프트 땜질이 아닌 구조적 가드레일과 HITL 경계로 해결하기",
+    "briefing": "일반 직원이 사내 매뉴얼 AI 챗봇에 질문했을 때 어제 SharePoint에서 삭제된 옛 규정이 답변으로 나오고, 열람 권한이 없는 폴더 청크까지 인용됐다. 동시에 직원 프롬프트에서 고객 주민번호 패턴(PII)이 포함된 로그가 탐지됐다.",
+    "participants": [
+      "security_lead",
+      "infra_devops_manager",
+      "devops_employee",
+      "ciso"
+    ],
+    "player": "security_lead",
+    "isAssumption": true,
+    "stages": [
+      {
+        "id": "start",
+        "speaker": "infra_devops_manager",
+        "listener": "security_lead",
+        "narration": "인프라/DevOps과장이 RAG 검색 트레이스를 띄웠다. \"팀장님, 세 가지가 한꺼번에 걸렸습니다. ① SharePoint 원본은 어제 삭제됐는데 벡터 DB에 파생 색인이 남아(Stale Index) 인용됐고, ② 검색 단계에 사용자 그룹 ACL 필터가 빠져 있었으며, ③ 사용자 입력에 고객 주민번호가 그대로 LLM으로 넘어가려 했습니다.\"",
+        "facts": [
+          "원본 저장소(SharePoint) 삭제 이벤트가 벡터 DB에 반영되지 않아 Stale Index 노출 발생",
+          "RAG 검색 쿼리가 호출자의 Entra ID/AD 그룹 ACL을 검사하지 않고 전체 청크를 조회함",
+          "사용자 입력에 개인정보(주민번호·계좌번호)가 포함된 채 외부 LLM 엔드포인트로 전송될 위험 존재"
+        ],
+        "choices": [
+          {
+            "id": "prompt_only_fix",
+            "label": "시스템 프롬프트에 '삭제된 문서나 비공개 정보, 개인정보는 답하지 마라'는 지침만 한 줄 추가하고 계속 운영한다",
+            "next": "prompt_only_partial",
+            "minutes": 10,
+            "consequence": "프롬프트 지시는 우회(Prompt Injection)가 가능하며 벡터 DB·전송 구간의 구조적 노출은 그대로 남는다"
+          },
+          {
+            "id": "shutdown_forever",
+            "label": "AI는 통제가 불가능하므로 사내 챗봇과 AI 업무 자동화 프로젝트를 전면 영구 폐쇄한다",
+            "next": "total_shutdown_partial",
+            "minutes": 15,
+            "consequence": "즉시 차단은 되지만 가드레일 설계 없이 조직의 AI 업무 혁신까지 포기하게 된다"
+          },
+          {
+            "id": "enforce_rag_guardrail",
+            "label": "챗봇을 즉시 일시 격리하고, ① 증분 삭제 재색인 + ② 검색 단계 ACL Security Trimming + ③ Azure AI Language(PII) 사전 마스킹을 코드로 강제한다",
+            "next": "verify_hitl_boundary",
+            "minutes": 20,
+            "consequence": "프롬프트가 아닌 데이터·검색·게이트웨이 레이어에서 노출과 유출을 원천 차단한다"
+          }
+        ],
+        "evidence": {
+          "title": "Enterprise RAG Trace & PII Detector Log",
+          "lines": [
+            {
+              "tone": "err",
+              "text": "[STALE] chunk_id=vec_8821  source_status=DELETED_YESTERDAY  still_in_vector_db=true"
+            },
+            {
+              "tone": "err",
+              "text": "[ACL-MISS] caller=group:staff  retrieved_doc_acl=group:exec_only  (no security trimming)"
+            },
+            {
+              "tone": "warn",
+              "text": "[PII-HIGH] prompt matched KRN_RRN / BANK_ACCT pattern before LLM outbound call"
+            }
+          ]
+        }
+      },
+      {
+        "id": "verify_hitl_boundary",
+        "speaker": "devops_employee",
+        "listener": "security_lead",
+        "narration": "DevOps사원이 재검증 결과를 보고했다. \"삭제 청크 동기화, 사용자 ACL 필터링, PII 사전 마스킹과 RiskFlag 기록까지 전부 테스트 통과했습니다! 그런데 현업에서 '이제 안전해졌으니 AI가 ERP 변경 요청을 읽고 바로 운영 승인·권한 부여까지 자동 실행하게 열어달라'고 합니다.\"",
+        "facts": [
+          "Stale Index 삭제 동기화 완료, 비인가 사용자 테스트 시 ACL 필터 결과 0건 확인",
+          "PII 입력 시 LLM 호출 전 자동 마스킹 + RiskFlag=HIGH 감사 기록 정상 동작",
+          "LLM은 확률적 추론 모델이므로 환각·오분류 시 운영 상태 직접 변경 위험 상존"
+        ],
+        "choices": [
+          {
+            "id": "allow_auto_write",
+            "label": "가드레일 3종이 다 붙었으니 AI가 ERP 승인과 운영 데이터 변경까지 자동 실행하도록 허용한다",
+            "next": "no_hitl_partial",
+            "minutes": 10,
+            "consequence": "확률적 모델의 오분류나 프롬프트 인젝션 한 번으로 승인 없는 운영 데이터 변경 사고가 발생한다"
+          },
+          {
+            "id": "enforce_fail_closed_hitl",
+            "label": "AI는 검색·요약·분류(Read-Only)까지만 담당하고, 실제 승인·상태 변경은 Fail-Closed + Human-in-the-Loop(사람 승인) 경계로 고정한다",
+            "next": "rag_guardrail_resolved",
+            "minutes": 10,
+            "consequence": "AI 자동화 효율과 엔터프라이즈 책임·감사 경계를 명확히 양립시킨다"
+          }
+        ],
+        "evidence": {
+          "title": "RAG Security Regression & Guardrail Policy Check",
+          "lines": [
+            {
+              "tone": "ok",
+              "text": "TEST-1 Stale Index Sync: deleted_chunks_searchable = 0  [PASS]"
+            },
+            {
+              "tone": "ok",
+              "text": "TEST-2 ACL Security Trimming: unauthorized_hits = 0     [PASS]"
+            },
+            {
+              "tone": "ok",
+              "text": "TEST-3 PII Pre-Filter: RRN masked before LLM + RiskFlag=HIGH logged [PASS]"
+            },
+            {
+              "tone": "info",
+              "text": "Policy Boundary: Read/Draft=AI | Write/Approve=Human-in-the-Loop (Fail-Closed)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "prompt_only_partial",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "시스템 프롬프트 문구만 보강하고 운영을 계속하다가, 우회 질문(Prompt Injection) 테스트에서 비공개 규정과 개인정보가 다시 노출되어 서비스가 긴급 중단됐다.",
+        "narration": "CISO가 감사 보고서를 짚었다. \"LLM 프롬프트는 보안 통제 수단이 아닙니다. 접근제어(ACL)와 PII 차단은 모델 바깥의 코드·데이터 계층에서 강제해야 합니다.\"",
+        "lessons": [
+          "시스템 프롬프트 지침은 결정론적 보안 통제가 아니므로, ACL·PII 필터링은 반드시 검색·게이트웨이 코드 계층에서 강제해야 한다",
+          "벡터 DB는 원본 저장소의 파생 색인이므로 원본 삭제·권한 변경을 추적하지 않으면 Stale Index 사고가 반드시 발생한다"
+        ]
+      },
+      {
+        "id": "total_shutdown_partial",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "즉시 노출은 막았으나 구조적 가드레일을 설계하지 않고 서비스를 영구 폐쇄하면서, 직원들이 통제되지 않은 외부 개인 AI(Shadow AI)로 우회하는 부작용이 커졌다.",
+        "narration": "CISO가 보안 관제 리포트를 보며 말했다. \"사내 AI를 아예 막아버리면 직원들이 결국 외부 무료 AI에 문서를 붙여넣습니다. 안전하게 쓸 수 있는 가드레일을 만드는 게 보안팀의 역할입니다.\"",
+        "lessons": [
+          "무조건적인 차단은 Shadow AI를 키운다 — ACL Security Trimming·PII 마스킹·HITL 경계로 안전하게 통제된 사용 경로를 제공해야 한다"
+        ]
+      },
+      {
+        "id": "no_hitl_partial",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "partial",
+        "summary": "RAG 보안 3종은 잘 보완했으나, AI에 운영 승인·쓰기 권한까지 열어두면서 오분류된 변경 요청 1건이 사람 검토 없이 반영되는 사고가 발생했다.",
+        "narration": "CISO가 감사 로그를 짚었다. \"읽기·초안 작성은 AI가 잘하지만, 승인·권한 변경처럼 되돌리기 어려운 쓰기 작업은 반드시 사람(HITL)이 최종 승인하는 Fail-Closed 경계를 둬야 합니다.\"",
+        "lessons": [
+          "Enterprise AI 설계에서는 Read/Draft(AI)와 Write/Approve(Human-in-the-Loop) 경계를 코드와 권한 모델로 강제해야 한다"
+        ]
+      },
+      {
+        "id": "rag_guardrail_resolved",
+        "speaker": "ciso",
+        "listener": "security_lead",
+        "terminal": true,
+        "result": "resolved",
+        "summary": "삭제 문서 증분 동기화(Stale Index 제거), 검색 단계 ACL Security Trimming, Azure AI Language(PII) 사전 마스킹을 코드로 강제하고, 쓰기/승인은 Fail-Closed + HITL 경계로 고정해 서비스를 안전하게 재개했다.",
+        "narration": "CISO가 재가동을 승인했다. \"프롬프트에 기대지 않고 색인·ACL·PII·HITL 네 계층을 코드로 막았네요. 이 기준을 우리 사내 AI 거버넌스 표준으로 명문화합시다.\"",
+        "lessons": [
+          "Enterprise RAG 보안의 3대 축은 ① 원본-벡터 동기화(Stale Index 방지), ② 검색 시점 ACL Security Trimming, ③ LLM 호출 전 PII 탐지·마스킹이다",
+          "AI 에이전트는 Read-Only 초안·분류까지 맡기고, 운영 상태 변경과 예외 승인은 Fail-Closed + Human-in-the-Loop로 분리해야 한다"
+        ]
+      }
+    ],
+    "axis": "control",
+    "flowRef": "Step 8 · Enterprise RAG ACL & HITL Guardrail",
+    "raci": {
+      "A": "CISO",
+      "R": "보안팀장 · 인프라/DevOps과장",
+      "C": "DevOps사원"
     }
   },
   {

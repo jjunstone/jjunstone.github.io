@@ -679,7 +679,7 @@
           '<div class="sim-intro-block-title">이 시뮬레이터에서 직접 체험할 수 있는 것</div>' +
           '<ul class="sim-intro-list">' +
             '<li><strong>인터랙티브 서버 랙(CMDB)</strong>: 블레이드를 클릭하면 관할 팀이 강조되고 관련 티켓만 필터링됩니다.</li>' +
-            '<li><strong>현장 로그·설정 근거(&gt;_)</strong>: 심화 5종에서 FortiGate·kubectl·DB diff·SIEM 로그를 보고 판단합니다.</li>' +
+            '<li><strong>현장 로그·설정 근거(&gt;_)</strong>: 심화 13종(기본 5종 + 아키텍처 8대 도메인)에서 FortiGate·MSSQL DMV·LVM·OPA·RAG 트레이스 등 현장 로그를 보고 판단합니다.</li>' +
             '<li><strong>RACI·상황실 연동</strong>: 담당자가 좌석을 비우고 상황실로 소집되어 보고 라인을 따라 움직입니다.</li>' +
             '<li><strong>CISO 운영 평가 리포트</strong>: 완료한 티켓을 초동 대응·보안 통제·감사 투명성 3대 축으로 집계합니다.</li>' +
           '</ul>' +
