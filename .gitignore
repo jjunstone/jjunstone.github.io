@@ -3,5 +3,9 @@ career-data/
 IT TEAM-design/
 deliverables/
 .codex-build/
+__pycache__/
+*.pyc
+*.swp
+
 
 
