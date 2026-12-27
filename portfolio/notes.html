@@ -168,6 +168,174 @@
     background:var(--ink-primary); color:var(--bg-canvas);
   }
 
+  /* ── Top-Level 2-Space Desk Bar (Tech Archive | Insight & Thoughts) ── */
+  .space-bar{
+    padding:20px 0 18px;
+    border-bottom:1px solid var(--border-hairline);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px 24px;
+    flex-wrap:wrap;
+  }
+  .space-switcher{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:4px;
+    border-radius:var(--radius-full);
+    background:var(--bg-pill);
+  }
+  .space-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    background:transparent;
+    color:var(--ink-secondary);
+    padding:8px 18px;
+    border-radius:var(--radius-full);
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease;
+  }
+  .space-btn:hover{ color:var(--ink-primary); }
+  .space-btn.active{
+    background:var(--ink-primary);
+    color:var(--bg-canvas);
+  }
+  .space-count{
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:600;
+    padding:1px 7px;
+    border-radius:var(--radius-full);
+    background:rgba(20,20,19,.08);
+    color:var(--ink-muted);
+  }
+  .space-btn.active .space-count{
+    background:rgba(250,249,245,.18);
+    color:var(--bg-canvas);
+  }
+  .space-context{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:13.5px;
+    color:var(--ink-muted);
+  }
+  .space-desc{
+    margin:0;
+    color:var(--ink-secondary);
+    font-weight:500;
+  }
+  .space-nudge{
+    border:none;
+    background:none;
+    padding:0;
+    color:var(--clay);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    transition:opacity .15s ease;
+  }
+  .space-nudge:hover{ opacity:.78; text-decoration:underline; text-underline-offset:3px; }
+
+  /* Featured compact layout when a space has fewer than 4 articles */
+  .featured-grid.is-single{
+    grid-template-columns:minmax(0, 760px);
+    justify-content:center;
+  }
+  .featured-grid.is-single .feat-col-center{ grid-column:1 / -1; }
+  .featured-grid.is-pair{
+    grid-template-columns:repeat(12, minmax(0, 1fr));
+  }
+  .featured-grid.is-pair .feat-col-center{ grid-column:span 7; }
+  .featured-grid.is-pair .feat-col-right{ grid-column:span 5; }
+
+  /* YouTube indicator badge on media thumbnail */
+  .feat-yt-badge{
+    position:absolute;
+    left:12px;
+    bottom:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 9px;
+    border-radius:var(--radius-xs);
+    background:rgba(20,20,19,.82);
+    color:#faf9f5;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.04em;
+    backdrop-filter:blur(4px);
+  }
+  .feat-yt-dot{
+    width:6px; height:6px; border-radius:50%; background:#e5484d;
+  }
+  .ed-empty-space{
+    display:none;
+    padding:64px 24px;
+    text-align:center;
+    border-bottom:1px solid var(--border-hairline);
+    color:var(--ink-muted);
+  }
+  .ed-empty-space.show{ display:block; }
+  .ed-empty-space strong{
+    display:block;
+    font-size:17px;
+    color:var(--ink-primary);
+    margin-bottom:8px;
+  }
+  .ed-empty-space p{
+    margin:0 auto 20px;
+    max-width:48ch;
+    font-size:14px;
+    line-height:1.7;
+  }
+  .ed-empty-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:9px 18px;
+    border-radius:var(--radius-full);
+    background:var(--ink-primary);
+    color:var(--bg-canvas);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+  }
+  .ed-empty-cta:hover{ opacity:.88; }
+  .modal-thumb-link{
+    display:block;
+    position:relative;
+    width:100%;
+    height:100%;
+    text-decoration:none;
+  }
+  .modal-thumb-yt-pill{
+    position:absolute;
+    right:14px;
+    bottom:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 12px;
+    border-radius:var(--radius-full);
+    background:rgba(20,20,19,.86);
+    color:#faf9f5;
+    font-size:12px;
+    font-weight:600;
+  }
+
   /* ── 12-Column Asymmetrical Featured Grid (Left 3 | Center 6 | Right 3) ── */
   .featured-section{
     padding:28px 0 64px;
@@ -1042,7 +1210,14 @@
     .topbar-brand{ position:static; }
     .topbar-links{ gap:14px; flex-wrap:wrap; }
     .ed-container{ padding:0 20px; }
-    .featured-grid{ grid-template-columns:1fr; gap:0; }
+    .space-bar{ padding:16px 0; }
+    .space-switcher{ width:100%; }
+    .space-btn{ flex:1; justify-content:center; padding:8px 12px; font-size:13px; }
+    .featured-grid,
+    .featured-grid.is-single,
+    .featured-grid.is-pair{ grid-template-columns:1fr; gap:0; }
+    .featured-grid.is-pair .feat-col-center,
+    .featured-grid.is-pair .feat-col-right{ grid-column:1 / -1; }
     .feat-col-center{ margin-bottom:24px; }
     .feat-col-left .feat-card:first-child,
     .feat-col-right .feat-card:first-child{ border-top:1px solid var(--border-hairline); padding-top:16px; }
@@ -1103,9 +1278,27 @@
         <div class="ed-eyebrow-right">
           <span class="ed-eyebrow-stat" id="eyebrowStat">Loading…</span>
           <button type="button" class="ed-why-btn" id="openWhyTop">Why SSD?</button>
-          <a class="ed-write-link" href="https://github.com/jjunstone/SSD/issues/new" target="_blank" rel="noopener">새 글 ↗</a>
+          <a class="ed-write-link" id="topWriteLink" href="https://github.com/jjunstone/SSD/issues/new" target="_blank" rel="noopener">새 글 ↗</a>
         </div>
       </div>
+
+      <!-- Top-Level Space Switcher (Tech Archive vs Insight & Thoughts) -->
+      <nav class="space-bar" aria-label="아카이브 공간 전환">
+        <div class="space-switcher" id="spaceSwitcher" role="tablist" aria-label="공간 선택">
+          <button type="button" class="space-btn active" data-space="TECH" role="tab" aria-selected="true">
+            <span>Tech Archive</span>
+            <span class="space-count" id="spaceCountTech">0</span>
+          </button>
+          <button type="button" class="space-btn" data-space="INSIGHT" role="tab" aria-selected="false">
+            <span>Insight &amp; Thoughts</span>
+            <span class="space-count" id="spaceCountInsight">0</span>
+          </button>
+        </div>
+        <div class="space-context">
+          <p class="space-desc" id="spaceDesc">인프라 · 보안 · 데이터베이스 · AI 아키텍처 기술 리딩 노트</p>
+          <button type="button" class="space-nudge" id="spaceNudge">생각 · 유튜브 기록 보기 →</button>
+        </div>
+      </nav>
 
       <!-- Featured 3-Column Asymmetrical Newspaper Grid -->
       <section class="featured-section" aria-label="최신 아티클 하이라이트">
@@ -1114,17 +1307,21 @@
           <strong id="notesErrorTitle">아티클을 불러오지 못했습니다.</strong>
           <span id="notesErrorMsg"></span>
         </div>
+        <div class="ed-empty-space" id="spaceEmpty">
+          <strong id="spaceEmptyTitle">아직 이 공간에 기록된 글이 없습니다.</strong>
+          <p id="spaceEmptyDesc">유튜브 링크와 짧은 생각만 이슈로 던져 두면 자동으로 정리되어 이곳에 쌓입니다.</p>
+          <a class="ed-empty-cta" id="spaceEmptyCta" href="https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=insight,raw" target="_blank" rel="noopener">첫 생각 기록하기 ↗</a>
+        </div>
         <div class="featured-grid" id="featuredGrid" hidden></div>
       </section>
 
       <!-- All Articles Editorial Ledger -->
       <section class="ledger-section" id="all-articles" aria-label="전체 아티클 목록">
         <div class="ledger-head">
-          <h1 class="ledger-title">All articles</h1>
-          <div class="seg-tabs" id="segTabs" role="tablist" aria-label="아티클 구분">
-            <button type="button" class="seg-tab active" data-group="ALL" role="tab" aria-selected="true">All</button>
-            <button type="button" class="seg-tab" data-group="TECH" role="tab" aria-selected="false">Tech</button>
-            <button type="button" class="seg-tab" data-group="INSIGHT" role="tab" aria-selected="false">Insight</button>
+          <h1 class="ledger-title" id="ledgerTitle">Tech articles</h1>
+          <div class="seg-tabs" id="spaceQuickTabs" aria-label="공간 빠른 전환">
+            <button type="button" class="seg-tab active" data-space="TECH">Tech</button>
+            <button type="button" class="seg-tab" data-space="INSIGHT">Insight</button>
           </div>
         </div>
 
@@ -1233,6 +1430,7 @@
           <p>요즘은 <strong>머릿속이 RAM처럼</strong> 느껴집니다.</p>
           <p>관심이 생겨 찾아보고, 공부하고, 이해했던 내용도 시간이 지나면 금방 휘발됩니다. 분명히 시간을 들여 알아봤던 내용인데, 나중에 다시 필요해지면 어디서 봤는지조차 기억나지 않을 때가 많았습니다.</p>
           <p>그래서 전원이 꺼져도 남는 저장장치처럼, 한 번 찾아본 내용을 다시 처음부터 찾지 않도록 <strong>필요할 때 언제든 꺼내 볼 수 있는 나만의 SSD</strong>를 만들었습니다.</p>
+          <p>기술 아키텍처와 트러블슈팅은 <strong>Tech Archive</strong>에, 유튜브·축구·일상에서 건져 올린 개인적인 사유와 암묵지는 <strong>Insight &amp; Thoughts</strong>에 공간을 분리해 함께 쌓고 있습니다.</p>
         </div>
         <div class="why-quote-box">Things I don't want to forget.</div>
 
@@ -1274,12 +1472,18 @@
           <span id="modalDate"></span>
         </div>
         <div class="modal-actions">
+          <a class="modal-btn" id="modalYoutubeLink" href="#" target="_blank" rel="noopener" hidden>YouTube ↗</a>
           <a class="modal-btn" id="modalGithubLink" href="#" target="_blank" rel="noopener">GitHub 원문 ↗</a>
           <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">✕</button>
         </div>
       </div>
       <div class="modal-scroll" id="modalScroll">
-        <div class="modal-thumb" id="modalThumb" hidden><img id="modalThumbImg" src="" alt=""></div>
+        <div class="modal-thumb" id="modalThumb" hidden>
+          <a class="modal-thumb-link" id="modalThumbLink" href="#" target="_blank" rel="noopener">
+            <img id="modalThumbImg" src="" alt="">
+            <span class="modal-thumb-yt-pill" id="modalThumbYtPill" hidden>▶ YouTube 원본 보기 ↗</span>
+          </a>
+        </div>
         <h2 class="modal-title" id="modalTitle"></h2>
         <div class="modal-tags" id="modalTags"></div>
         <div class="markdown-body" id="modalBody"></div>
@@ -1294,17 +1498,59 @@
   <script>
   (function(){
     var API_URL = "https://api.github.com/repos/jjunstone/SSD/issues?state=all&per_page=100";
-    var INSIGHT_WORDS = ["insight", "etc", "생각", "일상", "유튜브", "독서", "축구", "경제", "부동산"];
+    var INSIGHT_WORDS = ["insight", "thoughts", "etc", "생각", "암묵지", "일상", "유튜브", "youtube", "독서", "축구", "football", "soccer", "경제", "부동산", "회고", "메모"];
+    var EXPLICIT_INSIGHT_LABELS = ["insight", "space:insight", "thoughts", "암묵지"];
+    var EXPLICIT_TECH_LABELS = ["space:tech"];
+    var HIDDEN_META_LABELS = ["raw", "enriched", "auto-enrich", "space:insight", "space:tech"];
+    var ROUTING_ONLY_LABELS = ["insight", "space:insight", "space:tech", "raw", "enriched", "auto-enrich"];
     var PAGE_STEP = 12;
 
+    var SPACE_META = {
+      TECH: {
+        desc: "인프라 · 보안 · 데이터베이스 · AI 아키텍처 기술 리딩 노트",
+        nudge: "생각 · 유튜브 기록 보기 →",
+        nudgeTarget: "INSIGHT",
+        ledgerTitle: "Tech articles",
+        writeUrl: "https://github.com/jjunstone/SSD/issues/new",
+        writeLabel: "새 글 ↗",
+        emptyTitle: "아직 Tech Archive에 등록된 글이 없습니다.",
+        emptyDesc: "기술 아티클 요약이나 아키텍처 트러블슈팅 노트를 GitHub Issue로 기록해 보세요.",
+        emptyCta: "첫 기술 글 작성하기 ↗"
+      },
+      INSIGHT: {
+        desc: "유튜브 · 축구 · 일상에서 건져 올린 생각과 암묵지의 기록",
+        nudge: "← 기술 아카이브(Tech) 보기",
+        nudgeTarget: "TECH",
+        ledgerTitle: "Insight & thoughts",
+        writeUrl: "https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=insight,raw",
+        writeLabel: "새 생각 ↗",
+        emptyTitle: "아직 Insight & Thoughts에 기록된 글이 없습니다.",
+        emptyDesc: "핸드폰에서 유튜브 링크와 짧은 생각만 이슈로 던져 두면 자동으로 요약·정리되어 이곳에 쌓입니다.",
+        emptyCta: "첫 생각 기록하기 ↗"
+      }
+    };
+
     var eyebrowStat = document.getElementById("eyebrowStat");
+    var topWriteLink = document.getElementById("topWriteLink");
+    var spaceSwitcher = document.getElementById("spaceSwitcher");
+    var spaceQuickTabs = document.getElementById("spaceQuickTabs");
+    var spaceCountTech = document.getElementById("spaceCountTech");
+    var spaceCountInsight = document.getElementById("spaceCountInsight");
+    var spaceDesc = document.getElementById("spaceDesc");
+    var spaceNudge = document.getElementById("spaceNudge");
+    var spaceEmpty = document.getElementById("spaceEmpty");
+    var spaceEmptyTitle = document.getElementById("spaceEmptyTitle");
+    var spaceEmptyDesc = document.getElementById("spaceEmptyDesc");
+    var spaceEmptyCta = document.getElementById("spaceEmptyCta");
+    var ledgerSection = document.getElementById("all-articles");
+    var ledgerTitle = document.getElementById("ledgerTitle");
+
     var loadingEl = document.getElementById("notesLoading");
     var errorEl = document.getElementById("notesError");
     var errorTitleEl = document.getElementById("notesErrorTitle");
     var errorMsgEl = document.getElementById("notesErrorMsg");
     var featuredGrid = document.getElementById("featuredGrid");
 
-    var segTabs = document.getElementById("segTabs");
     var countEl = document.getElementById("notesCount");
     var activeFilterPill = document.getElementById("activeFilterPill");
     var filterBtn = document.getElementById("filterBtn");
@@ -1321,11 +1567,14 @@
     var modalIssueNum = document.getElementById("modalIssueNum");
     var modalDate = document.getElementById("modalDate");
     var modalThumb = document.getElementById("modalThumb");
+    var modalThumbLink = document.getElementById("modalThumbLink");
     var modalThumbImg = document.getElementById("modalThumbImg");
+    var modalThumbYtPill = document.getElementById("modalThumbYtPill");
     var modalTitle = document.getElementById("modalTitle");
     var modalTags = document.getElementById("modalTags");
     var modalBody = document.getElementById("modalBody");
     var modalScroll = document.getElementById("modalScroll");
+    var modalYoutubeLink = document.getElementById("modalYoutubeLink");
     var modalGithubLink = document.getElementById("modalGithubLink");
     var modalCloseBtn = document.getElementById("modalCloseBtn");
     var prevNoteBtn = document.getElementById("prevNoteBtn");
@@ -1337,14 +1586,36 @@
     var whyCloseBtn = document.getElementById("whyCloseBtn");
 
     var allNotes = [];
+    var spaceNotes = [];
     var filteredNotes = [];
-    var activeGroup = "ALL";     // ALL | TECH | INSIGHT
-    var activeLabel = "ALL";     // ALL | label name
-    var sortMode = "mixed";      // mixed | recent | oldest | title
+    var activeSpace = detectInitialSpace(); // TECH | INSIGHT
+    var activeLabel = "ALL";                // ALL | label name
+    var sortMode = "mixed";                 // mixed | recent | oldest | title
     var visibleLimit = PAGE_STEP;
     var expandedIssueNum = null;
     var currentModalList = [];
     var currentModalIndex = -1;
+
+    function detectInitialSpace(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qSpace = String(params.get("space") || "").toLowerCase();
+        var hash = String(window.location.hash || "").replace(/^#/, "").toLowerCase();
+        if (qSpace === "insight" || qSpace === "thoughts" || hash === "insight" || hash === "thoughts") {
+          return "INSIGHT";
+        }
+      } catch (_) {}
+      return "TECH";
+    }
+
+    function syncSpaceUrl(space){
+      try {
+        if (!window.history || !window.history.replaceState) return;
+        var base = window.location.pathname + window.location.search.replace(/([?&])space=[^&]*&?/i, "$1").replace(/[?&]$/, "");
+        var nextUrl = space === "INSIGHT" ? base + "#insight" : base;
+        window.history.replaceState(null, "", nextUrl);
+      } catch (_) {}
+    }
 
     function formatDateShort(iso){
       if (!iso) return "";
@@ -1359,6 +1630,14 @@
       return String(iso).slice(0, 10).split("-").join(".");
     }
 
+    function isHiddenMetaLabel(name){
+      return HIDDEN_META_LABELS.indexOf(String(name || "").toLowerCase()) !== -1;
+    }
+
+    function isRoutingOnlyLabel(name){
+      return ROUTING_ONLY_LABELS.indexOf(String(name || "").toLowerCase()) !== -1;
+    }
+
     function isInsightLabel(name){
       var lower = String(name || "").toLowerCase();
       for (var i = 0; i < INSIGHT_WORDS.length; i++) {
@@ -1369,30 +1648,77 @@
 
     function classifyNote(note){
       if (!note.labels || !note.labels.length) return "TECH";
-      var hasInsight = note.labels.some(function(l){ return isInsightLabel(l.name); });
-      var hasTech = note.labels.some(function(l){ return !isInsightLabel(l.name); });
+      var names = note.labels.map(function(l){ return String(l.name || "").toLowerCase(); });
+      for (var i = 0; i < names.length; i++) {
+        if (EXPLICIT_TECH_LABELS.indexOf(names[i]) !== -1) return "TECH";
+      }
+      for (var j = 0; j < names.length; j++) {
+        if (EXPLICIT_INSIGHT_LABELS.indexOf(names[j]) !== -1) return "INSIGHT";
+      }
+      var visible = names.filter(function(n){ return !isHiddenMetaLabel(n); });
+      if (!visible.length) return "TECH";
+      var hasInsight = visible.some(isInsightLabel);
+      var hasTech = visible.some(function(n){ return !isInsightLabel(n); });
       if (hasInsight && !hasTech) return "INSIGHT";
       return "TECH";
     }
 
+    function visibleLabels(note){
+      if (!note.labels || !note.labels.length) return [];
+      return note.labels.filter(function(l){ return !isHiddenMetaLabel(l.name); });
+    }
+
     function primaryCategory(note){
-      if (note.labels && note.labels.length) return note.labels[0].name;
-      return "Archive";
+      var labels = visibleLabels(note);
+      for (var i = 0; i < labels.length; i++) {
+        if (!isRoutingOnlyLabel(labels[i].name)) return labels[i].name;
+      }
+      if (labels.length) return labels[0].name;
+      return classifyNote(note) === "INSIGHT" ? "Insight" : "Archive";
     }
 
     function cleanTitleText(t){
       var s = String(t || "");
+      s = s.replace(/^\[(메모|유튜브|생각|insight)\]\s*/i, "");
       if (s.indexOf("질문:") === 0) return s.slice(3).trim();
       return s.trim();
     }
 
-    function extractThumbnail(body){
+    function extractYoutubeInfo(body){
+      var s = String(body || "");
+      var m = s.match(/https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?(?:[^)\s"']*?&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (!m) return null;
+      return {
+        id: m[1],
+        url: "https://www.youtube.com/watch?v=" + m[1],
+        thumbMax: "https://i.ytimg.com/vi/" + m[1] + "/maxresdefault.jpg",
+        thumbFallback: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg"
+      };
+    }
+
+    function extractThumbnail(body, ytInfo){
       var s = String(body || "");
       var md = s.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/);
       if (md) return md[1];
       var html = s.match(/<img[^>]+src=["']([^"']+)["']/i);
       if (html) return html[1];
+      if (ytInfo) return ytInfo.thumbMax;
       return null;
+    }
+
+    function applySmartImageFallback(img, note, onAllFailed){
+      img.addEventListener("load", function(){
+        if (note.youtube && img.src.indexOf("maxresdefault.jpg") !== -1 && img.naturalWidth <= 120) {
+          img.src = note.youtube.thumbFallback;
+        }
+      });
+      img.addEventListener("error", function(){
+        if (note.youtube && img.src !== note.youtube.thumbFallback) {
+          img.src = note.youtube.thumbFallback;
+          return;
+        }
+        if (typeof onAllFailed === "function") onAllFailed();
+      });
     }
 
     function stripThumbnailMarkup(body){
@@ -1688,11 +2014,17 @@
           img.alt = "";
           img.loading = opts.isHero ? "eager" : "lazy";
           img.referrerPolicy = "no-referrer";
-          img.onerror = function(){
+          applySmartImageFallback(img, note, function(){
             media.innerHTML = "";
             media.appendChild(buildEditorialArtwork(note));
-          };
+          });
           media.appendChild(img);
+          if (note.youtube) {
+            var ytBadge = document.createElement("span");
+            ytBadge.className = "feat-yt-badge";
+            ytBadge.innerHTML = '<span class="feat-yt-dot"></span>YOUTUBE';
+            media.appendChild(ytBadge);
+          }
         } else {
           media.appendChild(buildEditorialArtwork(note));
         }
@@ -1712,8 +2044,8 @@
       }
 
       function openThis(){
-        var idx = allNotes.indexOf(note);
-        openModalFromList(allNotes, idx >= 0 ? idx : 0);
+        var idx = spaceNotes.indexOf(note);
+        openModalFromList(spaceNotes, idx >= 0 ? idx : 0);
       }
       card.addEventListener("click", openThis);
       card.addEventListener("keydown", function(e){
@@ -1726,7 +2058,10 @@
     }
 
     function getThemeForNote(note){
-      var text = (primaryCategory(note) + " " + (note.labels || []).map(function(l){ return l.name; }).join(" ") + " " + note.title).toLowerCase();
+      if (classifyNote(note) === "INSIGHT") {
+        return { kind: "insight", bg: "#ebd4cf", accent: "#b06d62", swatch: "#c27c70" };
+      }
+      var text = (primaryCategory(note) + " " + visibleLabels(note).map(function(l){ return l.name; }).join(" ") + " " + note.title).toLowerCase();
       if (/sec|보안|iam|zero|auth|dlp|siem|방화벽|권한|접근/.test(text)) {
         return { kind: "security", bg: "#e6b89c", accent: "#c6613f", swatch: "#c6613f" };
       }
@@ -1854,16 +2189,69 @@
       return mixed;
     }
 
+    function updateSpaceChrome(){
+      var meta = SPACE_META[activeSpace] || SPACE_META.TECH;
+      spaceDesc.textContent = meta.desc;
+      spaceNudge.textContent = meta.nudge;
+      ledgerTitle.textContent = meta.ledgerTitle;
+      topWriteLink.href = meta.writeUrl;
+      topWriteLink.textContent = meta.writeLabel;
+      spaceEmptyTitle.textContent = meta.emptyTitle;
+      spaceEmptyDesc.textContent = meta.emptyDesc;
+      spaceEmptyCta.href = meta.writeUrl;
+      spaceEmptyCta.textContent = meta.emptyCta;
+
+      var topBtns = spaceSwitcher.querySelectorAll(".space-btn");
+      for (var i = 0; i < topBtns.length; i++) {
+        var isActive = topBtns[i].getAttribute("data-space") === activeSpace;
+        topBtns[i].classList.toggle("active", isActive);
+        topBtns[i].setAttribute("aria-selected", isActive ? "true" : "false");
+      }
+      var quickBtns = spaceQuickTabs.querySelectorAll(".seg-tab");
+      for (var j = 0; j < quickBtns.length; j++) {
+        var qActive = quickBtns[j].getAttribute("data-space") === activeSpace;
+        quickBtns[j].classList.toggle("active", qActive);
+      }
+    }
+
+    function setActiveSpace(nextSpace, opts){
+      var normalized = nextSpace === "INSIGHT" ? "INSIGHT" : "TECH";
+      activeSpace = normalized;
+      activeLabel = "ALL";
+      visibleLimit = PAGE_STEP;
+      expandedIssueNum = null;
+      searchInput.value = "";
+      spaceNotes = allNotes.filter(function(n){ return classifyNote(n) === activeSpace; });
+      updateSpaceChrome();
+      updateFilterIndicators();
+      renderFeatured();
+      renderFilterPopover();
+      renderLedger();
+      if (!opts || opts.syncUrl !== false) {
+        syncSpaceUrl(activeSpace);
+      }
+      if (opts && opts.scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
     function renderFeatured(){
       featuredGrid.innerHTML = "";
-      if (!allNotes.length) {
+      featuredGrid.classList.remove("is-single", "is-pair");
+
+      if (!spaceNotes.length) {
         featuredGrid.hidden = true;
+        spaceEmpty.classList.add("show");
+        ledgerSection.hidden = true;
         return;
       }
+
+      spaceEmpty.classList.remove("show");
+      ledgerSection.hidden = false;
       featuredGrid.hidden = false;
 
-      // Pick a sector-balanced sequence, keeping the original GitHub dates on each note.
-      var displayNotes = getSectorMixedNotes(allNotes);
+      // Pick a sector-balanced sequence inside the active space only.
+      var displayNotes = getSectorMixedNotes(spaceNotes);
       var heroIdx = 0;
       for (var i = 0; i < Math.min(displayNotes.length, 10); i++) {
         if (displayNotes[i].thumbnail) { heroIdx = i; break; }
@@ -1872,6 +2260,29 @@
       var rest = [];
       for (var j = 0; j < displayNotes.length && rest.length < 5; j++) {
         if (j !== heroIdx) rest.push(displayNotes[j]);
+      }
+
+      if (rest.length === 0) {
+        featuredGrid.classList.add("is-single");
+        var onlyCenter = document.createElement("div");
+        onlyCenter.className = "feat-col-center";
+        onlyCenter.appendChild(buildFeaturedCard(heroNote, { isHero: true, showMedia: true, showSummary: true }));
+        featuredGrid.appendChild(onlyCenter);
+        return;
+      }
+
+      if (rest.length <= 2) {
+        featuredGrid.classList.add("is-pair");
+        var pairCenter = document.createElement("div");
+        pairCenter.className = "feat-col-center";
+        pairCenter.appendChild(buildFeaturedCard(heroNote, { isHero: true, showMedia: true, showSummary: true }));
+        var pairRight = document.createElement("div");
+        pairRight.className = "feat-col-right";
+        pairRight.appendChild(buildFeaturedCard(rest[0], { isHero: false, showMedia: true, showSummary: false }));
+        if (rest[1]) pairRight.appendChild(buildFeaturedCard(rest[1], { isHero: false, showMedia: false, showSummary: true }));
+        featuredGrid.appendChild(pairCenter);
+        featuredGrid.appendChild(pairRight);
+        return;
       }
 
       var colLeft = document.createElement("div");
@@ -1900,18 +2311,23 @@
 
     function renderFilterPopover(){
       var counts = {};
-      for (var i = 0; i < allNotes.length; i++) {
-        var labels = allNotes[i].labels;
+      for (var i = 0; i < spaceNotes.length; i++) {
+        var labels = visibleLabels(spaceNotes[i]);
         for (var j = 0; j < labels.length; j++) {
           var name = labels[j].name;
+          if (isRoutingOnlyLabel(name)) continue;
           counts[name] = (counts[name] || 0) + 1;
         }
       }
       var keys = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; });
-      eyebrowStat.textContent = allNotes.length + " ARTICLES · " + keys.length + " CATEGORIES";
+      var techCount = allNotes.filter(function(n){ return classifyNote(n) === "TECH"; }).length;
+      var insightCount = allNotes.length - techCount;
+      spaceCountTech.textContent = String(techCount);
+      spaceCountInsight.textContent = String(insightCount);
+      eyebrowStat.textContent = "TECH " + techCount + " · INSIGHT " + insightCount;
 
       filterPopover.innerHTML = "";
-      filterPopover.appendChild(createFilterOption("All categories", allNotes.length, "ALL"));
+      filterPopover.appendChild(createFilterOption("All categories", spaceNotes.length, "ALL"));
       for (var k = 0; k < keys.length; k++) {
         filterPopover.appendChild(createFilterOption(keys[k], counts[keys[k]], keys[k]));
       }
@@ -1961,22 +2377,23 @@
     }
 
     function findRelatedNotes(targetNote){
-      var targetLabels = targetNote.labels.map(function(l){ return l.name; });
+      var targetLabels = visibleLabels(targetNote).map(function(l){ return l.name; });
       var scored = [];
-      for (var i = 0; i < allNotes.length; i++) {
-        var cand = allNotes[i];
+      for (var i = 0; i < spaceNotes.length; i++) {
+        var cand = spaceNotes[i];
         if (cand.number === targetNote.number) continue;
         var overlap = 0;
-        for (var j = 0; j < cand.labels.length; j++) {
-          if (targetLabels.indexOf(cand.labels[j].name) !== -1) overlap++;
+        var candLabels = visibleLabels(cand);
+        for (var j = 0; j < candLabels.length; j++) {
+          if (targetLabels.indexOf(candLabels[j].name) !== -1) overlap++;
         }
         if (overlap > 0) scored.push({ note: cand, score: overlap });
       }
       scored.sort(function(a, b){ return b.score - a.score; });
       var result = scored.slice(0, 3).map(function(x){ return x.note; });
       if (result.length < 3) {
-        for (var k = 0; k < allNotes.length && result.length < 3; k++) {
-          var fallback = allNotes[k];
+        for (var k = 0; k < spaceNotes.length && result.length < 3; k++) {
+          var fallback = spaceNotes[k];
           if (fallback.number !== targetNote.number && result.indexOf(fallback) === -1) {
             result.push(fallback);
           }
@@ -1989,15 +2406,15 @@
       var q = searchInput.value.trim().toLowerCase();
       filteredNotes = [];
 
-      for (var i = 0; i < allNotes.length; i++) {
-        var n = allNotes[i];
-        if (activeGroup !== "ALL" && classifyNote(n) !== activeGroup) continue;
+      for (var i = 0; i < spaceNotes.length; i++) {
+        var n = spaceNotes[i];
+        var visLabels = visibleLabels(n);
         if (activeLabel !== "ALL") {
-          var hasLabel = n.labels.some(function(l){ return l.name === activeLabel; });
+          var hasLabel = visLabels.some(function(l){ return l.name === activeLabel; });
           if (!hasLabel) continue;
         }
         if (q) {
-          var labelStr = n.labels.map(function(l){ return l.name; }).join(" ");
+          var labelStr = visLabels.map(function(l){ return l.name; }).join(" ");
           var haystack = (n.title + " " + n.body + " " + labelStr).toLowerCase();
           if (haystack.indexOf(q) === -1) continue;
         }
@@ -2070,7 +2487,8 @@
       catBtn.textContent = catName;
       catBtn.addEventListener("click", function(e){
         e.stopPropagation();
-        if (note.labels && note.labels.length) {
+        var visLabels = visibleLabels(note).filter(function(l){ return !isRoutingOnlyLabel(l.name); });
+        if (visLabels.length) {
           activeLabel = catName;
           visibleLimit = PAGE_STEP;
           expandedIssueNum = null;
@@ -2138,10 +2556,11 @@
 
         var tagsWrap = document.createElement("div");
         tagsWrap.className = "expand-tags";
-        for (var t = 0; t < note.labels.length; t++) {
+        var noteVisLabels = visibleLabels(note);
+        for (var t = 0; t < noteVisLabels.length; t++) {
           var tag = document.createElement("span");
           tag.className = "ed-tag";
-          tag.textContent = "#" + note.labels[t].name;
+          tag.textContent = "#" + noteVisLabels[t].name;
           tagsWrap.appendChild(tag);
         }
         actions.appendChild(tagsWrap);
@@ -2170,8 +2589,8 @@
             rBtn.appendChild(b);
             rBtn.appendChild(sp);
             rBtn.addEventListener("click", function(){
-              var aIdx = allNotes.indexOf(relNote);
-              openModalFromList(allNotes, aIdx >= 0 ? aIdx : 0);
+              var aIdx = spaceNotes.indexOf(relNote);
+              openModalFromList(spaceNotes, aIdx >= 0 ? aIdx : 0);
             });
             relList.appendChild(rBtn);
           })(related[r]);
@@ -2200,19 +2619,45 @@
       modalTitle.textContent = cleanTitleText(n.title);
       modalGithubLink.href = n.url;
 
+      if (n.youtube) {
+        modalYoutubeLink.href = n.youtube.url;
+        modalYoutubeLink.hidden = false;
+      } else {
+        modalYoutubeLink.href = "#";
+        modalYoutubeLink.hidden = true;
+      }
+
       if (n.thumbnail) {
+        modalThumbImg.onload = function(){
+          if (n.youtube && modalThumbImg.src.indexOf("maxresdefault.jpg") !== -1 && modalThumbImg.naturalWidth <= 120) {
+            modalThumbImg.src = n.youtube.thumbFallback;
+          }
+        };
+        modalThumbImg.onerror = function(){
+          if (n.youtube && modalThumbImg.src !== n.youtube.thumbFallback) {
+            modalThumbImg.src = n.youtube.thumbFallback;
+          } else {
+            modalThumb.hidden = true;
+          }
+        };
         modalThumbImg.src = n.thumbnail;
+        modalThumbLink.href = n.youtube ? n.youtube.url : n.url;
+        modalThumbYtPill.hidden = !n.youtube;
         modalThumb.hidden = false;
       } else {
+        modalThumbImg.onload = null;
+        modalThumbImg.onerror = null;
         modalThumbImg.src = "";
+        modalThumbYtPill.hidden = true;
         modalThumb.hidden = true;
       }
 
       modalTags.innerHTML = "";
-      for (var i = 0; i < n.labels.length; i++) {
+      var modalVisLabels = visibleLabels(n);
+      for (var i = 0; i < modalVisLabels.length; i++) {
         var chip = document.createElement("span");
         chip.className = "ed-tag";
-        chip.textContent = "#" + n.labels[i].name;
+        chip.textContent = "#" + modalVisLabels[i].name;
         modalTags.appendChild(chip);
       }
 
@@ -2246,19 +2691,28 @@
       if (e.target === whyModal) closeWhyModal();
     });
 
-    segTabs.addEventListener("click", function(e){
+    spaceSwitcher.addEventListener("click", function(e){
+      var btn = e.target.closest(".space-btn");
+      if (!btn) return;
+      setActiveSpace(btn.getAttribute("data-space"));
+    });
+
+    spaceQuickTabs.addEventListener("click", function(e){
       var btn = e.target.closest(".seg-tab");
       if (!btn) return;
-      activeGroup = btn.getAttribute("data-group") || "ALL";
-      visibleLimit = PAGE_STEP;
-      expandedIssueNum = null;
-      var tabs = segTabs.querySelectorAll(".seg-tab");
-      for (var i = 0; i < tabs.length; i++) {
-        var isActive = tabs[i] === btn;
-        tabs[i].classList.toggle("active", isActive);
-        tabs[i].setAttribute("aria-selected", isActive ? "true" : "false");
+      setActiveSpace(btn.getAttribute("data-space"), { scrollToTop: true });
+    });
+
+    spaceNudge.addEventListener("click", function(){
+      var meta = SPACE_META[activeSpace] || SPACE_META.TECH;
+      setActiveSpace(meta.nudgeTarget);
+    });
+
+    window.addEventListener("hashchange", function(){
+      var detected = detectInitialSpace();
+      if (detected !== activeSpace) {
+        setActiveSpace(detected, { syncUrl: false });
       }
-      renderLedger();
     });
 
     filterBtn.addEventListener("click", function(e){
@@ -2321,6 +2775,8 @@
       if (currentModalIndex < currentModalList.length - 1) openModalFromList(currentModalList, currentModalIndex + 1);
     });
 
+    updateSpaceChrome();
+
     fetch(API_URL)
       .then(function(res){
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -2333,20 +2789,20 @@
           var item = list[i];
           if (item.pull_request) continue;
           var rawBody = item.body || "";
+          var ytInfo = extractYoutubeInfo(rawBody);
           allNotes.push({
             number: item.number,
             title: item.title || "",
             body: stripThumbnailMarkup(rawBody),
-            thumbnail: extractThumbnail(rawBody),
+            thumbnail: extractThumbnail(rawBody, ytInfo),
+            youtube: ytInfo,
             url: item.html_url || "",
             labels: Array.isArray(item.labels) ? item.labels : [],
             createdAt: item.created_at || ""
           });
         }
         loadingEl.hidden = true;
-        renderFeatured();
-        renderFilterPopover();
-        renderLedger();
+        setActiveSpace(activeSpace, { syncUrl: false });
       })
       .catch(function(err){
         loadingEl.hidden = true;
