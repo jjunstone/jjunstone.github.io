@@ -1290,7 +1290,7 @@
             <span class="space-count" id="spaceCountTech">0</span>
           </button>
           <button type="button" class="space-btn" data-space="INSIGHT" role="tab" aria-selected="false">
-            <span>Insight &amp; Thoughts</span>
+            <span>Thoughts</span>
             <span class="space-count" id="spaceCountInsight">0</span>
           </button>
         </div>
@@ -1310,7 +1310,7 @@
         <div class="ed-empty-space" id="spaceEmpty">
           <strong id="spaceEmptyTitle">아직 이 공간에 기록된 글이 없습니다.</strong>
           <p id="spaceEmptyDesc">유튜브 링크와 짧은 생각만 이슈로 던져 두면 자동으로 정리되어 이곳에 쌓입니다.</p>
-          <a class="ed-empty-cta" id="spaceEmptyCta" href="https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=insight,raw" target="_blank" rel="noopener">첫 생각 기록하기 ↗</a>
+          <a class="ed-empty-cta" id="spaceEmptyCta" href="https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=thoughts,raw" target="_blank" rel="noopener">첫 생각 기록하기 ↗</a>
         </div>
         <div class="featured-grid" id="featuredGrid" hidden></div>
       </section>
@@ -1321,7 +1321,7 @@
           <h1 class="ledger-title" id="ledgerTitle">Tech articles</h1>
           <div class="seg-tabs" id="spaceQuickTabs" aria-label="공간 빠른 전환">
             <button type="button" class="seg-tab active" data-space="TECH">Tech</button>
-            <button type="button" class="seg-tab" data-space="INSIGHT">Insight</button>
+            <button type="button" class="seg-tab" data-space="INSIGHT">Thoughts</button>
           </div>
         </div>
 
@@ -1430,7 +1430,7 @@
           <p>요즘은 <strong>머릿속이 RAM처럼</strong> 느껴집니다.</p>
           <p>관심이 생겨 찾아보고, 공부하고, 이해했던 내용도 시간이 지나면 금방 휘발됩니다. 분명히 시간을 들여 알아봤던 내용인데, 나중에 다시 필요해지면 어디서 봤는지조차 기억나지 않을 때가 많았습니다.</p>
           <p>그래서 전원이 꺼져도 남는 저장장치처럼, 한 번 찾아본 내용을 다시 처음부터 찾지 않도록 <strong>필요할 때 언제든 꺼내 볼 수 있는 나만의 SSD</strong>를 만들었습니다.</p>
-          <p>기술 아키텍처와 트러블슈팅은 <strong>Tech Archive</strong>에, 유튜브·축구·일상에서 건져 올린 개인적인 사유와 암묵지는 <strong>Insight &amp; Thoughts</strong>에 공간을 분리해 함께 쌓고 있습니다.</p>
+          <p>기술 아키텍처와 트러블슈팅은 <strong>Tech Archive</strong>에, 유튜브·축구·일상에서 건져 올린 개인적인 사유와 암묵지는 <strong>Thoughts</strong>에 공간을 분리해 함께 쌓고 있습니다.</p>
         </div>
         <div class="why-quote-box">Things I don't want to forget.</div>
 
@@ -1498,17 +1498,17 @@
   <script>
   (function(){
     var API_URL = "https://api.github.com/repos/jjunstone/SSD/issues?state=all&per_page=100";
-    var INSIGHT_WORDS = ["insight", "thoughts", "etc", "생각", "암묵지", "일상", "유튜브", "youtube", "독서", "축구", "football", "soccer", "경제", "부동산", "회고", "메모"];
-    var EXPLICIT_INSIGHT_LABELS = ["insight", "space:insight", "thoughts", "암묵지"];
+    var INSIGHT_WORDS = ["thoughts", "etc", "생각", "암묵지", "일상", "유튜브", "youtube", "독서", "축구", "football", "soccer", "경제", "부동산", "회고", "메모"];
+    var EXPLICIT_INSIGHT_LABELS = ["thoughts", "space:thoughts", "space:insight", "personal", "암묵지"];
     var EXPLICIT_TECH_LABELS = ["space:tech"];
-    var HIDDEN_META_LABELS = ["raw", "enriched", "auto-enrich", "space:insight", "space:tech"];
-    var ROUTING_ONLY_LABELS = ["insight", "space:insight", "space:tech", "raw", "enriched", "auto-enrich"];
+    var HIDDEN_META_LABELS = ["raw", "enriched", "auto-enrich", "thoughts", "space:thoughts", "space:insight", "space:tech"];
+    var ROUTING_ONLY_LABELS = ["thoughts", "space:thoughts", "space:insight", "space:tech", "personal", "raw", "enriched", "auto-enrich"];
     var PAGE_STEP = 12;
 
     var SPACE_META = {
       TECH: {
         desc: "인프라 · 보안 · 데이터베이스 · AI 아키텍처 기술 리딩 노트",
-        nudge: "생각 · 유튜브 기록 보기 →",
+        nudge: "유튜브 · 축구 · 생각 기록(Thoughts) 보기 →",
         nudgeTarget: "INSIGHT",
         ledgerTitle: "Tech articles",
         writeUrl: "https://github.com/jjunstone/SSD/issues/new",
@@ -1519,12 +1519,12 @@
       },
       INSIGHT: {
         desc: "유튜브 · 축구 · 일상에서 건져 올린 생각과 암묵지의 기록",
-        nudge: "← 기술 아카이브(Tech) 보기",
+        nudge: "← 기술 아카이브(Tech Archive) 보기",
         nudgeTarget: "TECH",
-        ledgerTitle: "Insight & thoughts",
-        writeUrl: "https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=insight,raw",
+        ledgerTitle: "Thoughts & clips",
+        writeUrl: "https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=thoughts,raw",
         writeLabel: "새 생각 ↗",
-        emptyTitle: "아직 Insight & Thoughts에 기록된 글이 없습니다.",
+        emptyTitle: "아직 Thoughts에 기록된 글이 없습니다.",
         emptyDesc: "핸드폰에서 유튜브 링크와 짧은 생각만 이슈로 던져 두면 자동으로 요약·정리되어 이곳에 쌓입니다.",
         emptyCta: "첫 생각 기록하기 ↗"
       }
@@ -1612,7 +1612,7 @@
       try {
         if (!window.history || !window.history.replaceState) return;
         var base = window.location.pathname + window.location.search.replace(/([?&])space=[^&]*&?/i, "$1").replace(/[?&]$/, "");
-        var nextUrl = space === "INSIGHT" ? base + "#insight" : base;
+        var nextUrl = space === "INSIGHT" ? base + "#thoughts" : base;
         window.history.replaceState(null, "", nextUrl);
       } catch (_) {}
     }
@@ -1674,12 +1674,12 @@
         if (!isRoutingOnlyLabel(labels[i].name)) return labels[i].name;
       }
       if (labels.length) return labels[0].name;
-      return classifyNote(note) === "INSIGHT" ? "Insight" : "Archive";
+      return classifyNote(note) === "INSIGHT" ? "Thoughts" : "Archive";
     }
 
     function cleanTitleText(t){
       var s = String(t || "");
-      s = s.replace(/^\[(메모|유튜브|생각|insight)\]\s*/i, "");
+      s = s.replace(/^\[(메모|유튜브|생각|insight|thoughts)\]\s*/i, "");
       if (s.indexOf("질문:") === 0) return s.slice(3).trim();
       return s.trim();
     }
@@ -2324,7 +2324,7 @@
       var insightCount = allNotes.length - techCount;
       spaceCountTech.textContent = String(techCount);
       spaceCountInsight.textContent = String(insightCount);
-      eyebrowStat.textContent = "TECH " + techCount + " · INSIGHT " + insightCount;
+      eyebrowStat.textContent = "TECH " + techCount + " · THOUGHTS " + insightCount;
 
       filterPopover.innerHTML = "";
       filterPopover.appendChild(createFilterOption("All categories", spaceNotes.length, "ALL"));
