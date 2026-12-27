@@ -588,9 +588,9 @@ const projects = [
     priority: 11,
     domain: 'Application Architecture',
     status: 'In Progress',
-    title: 'Classic ASP 현대화 설계',
-    tags: ['.NET 10 LTS', 'C#', 'Dapper', 'SQL Server', 'IIS', 'Classic ASP'],
-    desc: '사내 인트라넷 Classic ASP 125개 파일과 33개 web.config를 전수 분석하고, .NET 10 LTS 기반 마스터 아키텍처(ADR 10건 · 7대 보안 강화) 및 사전 설계 합의를 완료해 파일럿 전환을 준비 중입니다.',
+    title: 'Classic ASP 보안 현대화',
+    tags: ['.NET 10 LTS', 'Razor Pages', 'Entra ID', 'C#', 'Dapper', 'SQL Server', 'IIS', 'Classic ASP'],
+    desc: '사내 인트라넷 Classic ASP 125개 파일·33개 web.config를 전수 분석하고, .NET 10 LTS(Razor Pages)·Entra ID 보안 그룹 기반 RBAC으로 전체 설계를 고도화하는 한편 자산 관리 CRUD 데모 모듈을 완성해 사내 테스트 IIS에서 검증 중입니다.',
     icon: 'security'
   },
   {
@@ -1224,77 +1224,78 @@ beginDialog:
 projectDocuments[9] = [
   mkDoc(9, '01', [
     { type: 'metaTable', rows: [
-      ['문서명', 'Classic ASP 레거시 보안 현대화 — 마스터 설계서 (v2.1)'],
+      ['문서명', 'Classic ASP 레거시 보안 현대화 — 마스터 설계 및 파일럿 검증서 (v2.2)'],
       ['프로젝트명', '사내 인트라넷 Classic ASP 보안 현대화'],
       ['문서번호', 'APP-SEC-009'],
-      ['프로젝트 상태', 'In Progress (Stage 0 · 사전 설계 및 1차 합의 완료, 파일럿 착수 준비)'],
-      ['목표 기술 스택', 'ASP.NET Core 10 (LTS) · C# · Razor Pages · Minimal APIs · Dapper · IIS · SQL Server'],
-      ['전수 조사 범위', 'ASP 125개 · web.config 33개 전수 분류 (핵심 업무/API 50개 코드 감사 완료)'],
+      ['프로젝트 상태', 'In Progress (전체 설계 고도화 병행 · 자산 관리 CRUD 데모 사내 테스트 IIS 검증 중)'],
+      ['목표 기술 스택', 'ASP.NET Core 10 (LTS) · C# · Razor Pages · Entra ID (OIDC · 보안 그룹 RBAC) · Minimal APIs · Dapper · IIS · SQL Server'],
+      ['전수 조사 · 파일럿', 'ASP 125개 · web.config 33개 전수 분류 완료 / 자산 관리 CRUD 데모 1종 구현 · Entra ID 연동 테스트 IIS 검증 중'],
     ]},
-    { type: 'text', content: '전 직원이 사용하는 사내 Classic ASP(VBScript) 인트라넷을 **보안 강화**와 **기술 스택 최신화(.NET 10 LTS / C#)**를 목표로 단계적 무중단 전환하는 현대화 프로젝트입니다. 현재 전체 파일 인벤토리 분류, 핵심 50개 파일 코드 분석, 7대 보안 강화 설계, 10대 아키텍처 의사결정(ADR) 및 사전 설계 합의까지 완료된 **Stage 0 단계**이며, 실제 C# 코드 전환과 운영 배포는 테스트 DB 확정 후 파일럿부터 착수합니다.' },
+    { type: 'text', content: '전 직원이 사용하는 사내 Classic ASP(VBScript) 인트라넷을 **보안 강화**와 **기술 스택 최신화(.NET 10 LTS / C# / Razor Pages)**를 목표로 단계적 무중단 전환하는 현대화 프로젝트입니다. 전체 125개 파일·33개 web.config 분석과 1차 마스터 설계를 완료한 데 이어, 인증 체계를 **Microsoft Entra ID(OIDC · 보안 그룹 기반 RBAC)**로 전환 설계하고 **자산 관리 CRUD 데모 모듈 1종을 Razor Pages로 구현해 사내 테스트 IIS에서 통합 검증 중**입니다.' },
     { type: 'heading', text: '추진 배경' },
-    { type: 'text', content: '오래된 Classic ASP 기반 사내 시스템은 유지보수성과 보안 통제 측면에서 구조적 개선 수요가 누적되어 있었습니다. 다만 오랜 기간 쌓인 사내 운영 규칙과 자산·대여·권한 관리 흐름이 코드 전반에 녹아 있어 단순 문법 변환이나 일괄 재개발로는 업무 연속성을 보장할 수 없었습니다. 따라서 기존 동작을 100% 이해한 뒤, 현대적인 보안 통제 기준을 내재화하면서 안전하게 전환하는 **점진적 현대화(Strangler Fig)** 전략을 먼저 수립했습니다.' },
+    { type: 'text', content: '오래된 Classic ASP 기반 사내 시스템은 유지보수성과 보안 통제 측면에서 구조적 개선 수요가 누적되어 있었습니다. 다만 오랜 기간 쌓인 사내 운영 규칙과 자산·대여·권한 관리 흐름이 코드 전반에 녹아 있어 단순 문법 변환이나 일괄 재개발로는 업무 연속성을 보장할 수 없었습니다. 따라서 기존 동작을 100% 이해한 뒤, 현대적인 보안 통제와 Entra ID 기반 인증·인가 체계를 내재화하면서 안전하게 전환하는 **점진적 현대화(Strangler Fig)** 전략을 수립하고 파일럿 데모로 먼저 검증하고 있습니다.' },
     { type: 'heading', text: '현황 및 문제점' },
-    { type: 'flow', steps: ['Classic ASP 125개 · 분산 web.config 33개 (AS-IS)', '레거시 스택 유지보수 한계 · 분산 권한 관리 · 인코딩 혼재 (과제)', '보안 아키텍처 표준화 · .NET 10 LTS 전환 · 병행 배포/원복 체계 (목표)'] },
-    { type: 'heading', text: '현재 완료된 사전 조사 및 설계 범위' },
+    { type: 'flow', steps: ['Classic ASP 125개 · 분산 web.config 33개 (AS-IS)', '레거시 스택 유지보수 한계 · 분산 권한 관리 · 인코딩 혼재 (과제)', '.NET 10 LTS(Razor Pages) · Entra ID 보안 그룹 RBAC · 데모 파일럿 검증 (진행 중)'] },
+    { type: 'heading', text: '현재 완료된 조사·설계 및 데모 파일럿 범위' },
     { type: 'list', items: [
       '사내 인트라넷 전체 **Classic ASP 125개 파일** 및 폴더별 **web.config 33개** 전수 인벤토리 분류 완료',
       '1차 파일럿 대상 **자산 관리 화면 8개**(단독 조회형 3개 · 복합 CRUD형 5개) 및 **운영 API 42개** 코드 구조 분석 완료',
-      '레거시 전환 시 적용할 **7대 보안 아키텍처 개선 과제**와 미사용·중복 추정 파일 정리 후보 목록 도출',
-      '아키텍처 마스터 설계서(Blueprint v2.1), Stage 0~5 작업 절차(Workflow), 125개 파일 진척표(Tracker), 미확인 이슈(Open Questions 6건) 관리 체계 구축 및 사전 설계 핵심 항목 합의 완료',
+      '인증·권한 체계를 **Microsoft Entra ID(OIDC) + Entra ID 보안 그룹 기반 RBAC**으로 전환하는 아키텍처 설계 반영 (ADR 11건 · 7대 보안 강화)',
+      '**Razor Pages 기반 자산 관리 CRUD 데모 모듈 1종**을 구현 완료하고, Entra ID 로그인 및 보안 그룹 권한 제어를 연동해 **사내 테스트 IIS 환경에서 통합 테스트 진행 중**',
     ]},
   ]),
   mkDoc(9, '02', [
-    { type: 'heading', text: '목표 및 개선 경계선 (팀장 1차 합의)' },
-    { type: 'text', content: '프로젝트 목표인 **보안 강화 + 런타임·언어 최신화**에 정확히 집중하기 위해 개선 경계선을 명확히 그었습니다. 보안·안정성 항목은 신규 구조에서 필수 개선하되, **1차 전환에서는 기존 UI(HTML/CSS/JS)·비즈니스 동작·DB 스키마·삭제 정책·AJAX 응답 포맷을 100% 호환 유지**해 리팩터링 버그 혼입을 원천 차단합니다.' },
-    { type: 'heading', text: '확정된 핵심 설계 결정 요약 (ADR 10건)' },
-    { type: 'table', headers: ['결정 영역', '확정 내용 (v2.1)', '핵심 근거'], rows: [
-      ['운영 환경', '기존 Windows + IIS + SQL Server 내부망 유지', '사내 AD/Windows 통합 인증 및 기존 인프라와의 운영 마찰 최소화'],
+    { type: 'heading', text: '목표 및 개선 경계선' },
+    { type: 'text', content: '프로젝트 목표인 **보안 강화 + 런타임·인증 체계 최신화**에 정확히 집중하기 위해 개선 경계선을 명확히 그었습니다. 보안·인증(Entra ID)·안정성 항목은 신규 구조에서 필수 개선하되, **1차 전환에서는 기존 UI(HTML/CSS/JS)·비즈니스 동작·DB 스키마·삭제 정책·AJAX 응답 포맷을 100% 호환 유지**해 리팩터링 버그 혼입을 원천 차단합니다.' },
+    { type: 'heading', text: '핵심 설계 결정 요약 (ADR 11건)' },
+    { type: 'table', headers: ['결정 영역', '확정 내용 (v2.2)', '핵심 근거'], rows: [
+      ['운영 · 호스팅 환경', '기존 Windows + IIS + SQL Server 내부망 기반 병행 배포', '기존 사내 인프라 및 Classic ASP와의 Strangler Fig 병행 운영 마찰 최소화'],
       ['기술 스택', 'ASP.NET Core 10 (LTS) + Razor Pages + Minimal APIs + Dapper', '.NET 9(STS)은 2026-11-10 지원 종료 → 2028-11-14까지 지원되는 LTS 채택 필수'],
-      ['화면 · 인코딩', '기존 HTML / CSS / JS 최대한 유지, UTF-8 전면 통일', '사용자 혼란 0, 불필요한 SPA 재개발 배제, 기존 EUC-KR/UTF-8 혼재 해소'],
-      ['앱 구성', '단일 통합 앱(Modular Monolith) + 경로별 AD 권한 정책 분리', '공통 유틸·정적 리소스·전역 보안 정책 일괄 강제 및 1인 유지보수 최적화'],
-      ['개발 · 테스트 DB', '핵심 테이블 스키마 + 테스트 데이터 별도 추출(합의 완료)', '운영 DB 직접 조작 사고 원천 방지, 안전한 CRUD 회귀 테스트 환경 확보'],
-      ['인증 · 인가', 'Default Deny 정책 + AD 그룹/계정 설정 파일 분리 + #if DEBUG 이중 잠금', '33개 web.config 통합 관리, 권한 변경 시 재빌드 불필요, 개발 시뮬레이션 배포 차단'],
+      ['인증 · 인가 체계', 'Microsoft Entra ID (OIDC) + Entra ID 보안 그룹 기반 RBAC', '기존 Windows 인증의 도메인 PC 종속성 해소, M365 SSO·MFA·조건부 액세스 일원화 및 33개 web.config 통합'],
+      ['화면 · 인코딩', 'Razor Pages 기반 기존 HTML / CSS / JS 최대한 유지, UTF-8 전면 통일', '사용자 혼란 0, 불필요한 SPA 재개발 배제, 기존 EUC-KR/UTF-8 혼재 해소'],
+      ['앱 구성', '단일 통합 앱(Modular Monolith) + 경로별 Entra 보안 그룹 정책 분리', '공통 유틸·정적 리소스·전역 보안 정책 일괄 강제 및 1인 유지보수 최적화'],
+      ['개발 · 테스트 DB', '운영 DB와 격리된 테스트 DB + 사내 테스트 IIS 연동 검증', '운영 DB 직접 조작 사고 원천 방지, 안전한 CRUD 데모 회귀 테스트 환경 확보'],
+      ['접근 통제 기본값', 'FallbackPolicy(Default Deny) + 앱 할당 보안 그룹 필터링 + #if DEBUG 이중 잠금', '미지정 경로 차단, Group Overage 토큰 크기 제한 예방, 로컬 시뮬레이션 운영 빌드 차단'],
       ['URL · 전환 방식', '신규 깔끔한 URL 기본 + 기존 .asp 호환/리다이렉트, 별도 경로/포트 병행 검증', '기존 사내 즐겨찾기·미전환 링크 보존 및 장애 시 신속한 원복 경로 확보'],
-      ['공용화 범위', '공통 유틸 5종(Db · User · AuditLog · Mail · ConfigCode) + 설정 통합', '하드코딩 이메일·메일 프로필·공통 코드 조회·DB 연결 일괄 공용화'],
-      ['형상관리 · 배포', '로컬 Git 1인 버전 관리 + 모듈 단위 팀장 검수 후 수동 배포', '시크릿 파일 .gitignore 제외, 파일별 검증 커밋으로 이력·롤백 안전망 확보'],
-      ['개선 경계선', '보안 필수 개선 + 1차 비즈니스·DB·삭제 방식 100% 호환 유지', '범위 팽창(Scope Creep) 방지 및 기존 ASP 대비 결과 일치 검증 용이성 확보'],
+      ['공용화 범위', '공통 유틸 5종(Db · User · AuditLog · Mail · ConfigCode) + 설정 통합', 'Entra ID 클레임 기반 주체 식별, 메일·공통 코드·DB 연결 일괄 공용화'],
+      ['형상관리 · 배포', '로컬 Git 1인 버전 관리 + 모듈 단위 검수 후 테스트 IIS → 운영 단계 배포', '시크릿 파일 .gitignore 제외, 파일별 검증 커밋으로 이력·롤백 안전망 확보'],
+      ['개선 경계선', '보안·인증 필수 개선 + 1차 비즈니스·DB·삭제 방식 100% 호환 유지', '범위 팽창(Scope Creep) 방지 및 기존 ASP 대비 결과 일치 검증 용이성 확보'],
     ]},
     { type: 'heading', text: '비기능 요구사항 (NFR)' },
     { type: 'list', items: [
-      '신뢰 경계(Trust Boundary) 재확립: 클라이언트 폼에서 넘어온 작성자 ID·IP 값을 신뢰하지 않고 서버 인증 주체에서 직접 추출',
-      '최소 권한(Least Privilege): 인증된 사용자라도 경로·모듈별 명시적 AD 권한 정책이 없으면 운영 API 호출을 기본 차단',
-      '운영 연속성: 운영 시스템을 덮어쓰지 않고 병행 검증을 거쳐 승인된 모듈부터 전환하며, 백업 기반 원복 절차를 실측 검증',
+      '신뢰 경계(Trust Boundary) 재확립: 클라이언트 폼에서 넘어온 작성자 ID·IP 값을 신뢰하지 않고 서버 측 Entra ID 인증 클레임과 Remote IP에서 직접 추출',
+      '최소 권한(Least Privilege): Entra ID로 인증된 사용자라도 경로·모듈별 명시적 Entra ID 보안 그룹 정책이 없으면 화면·API 호출을 기본 차단(Default Deny)',
+      '운영 연속성: 운영 시스템을 덮어쓰지 않고 사내 테스트 IIS 병행 검증을 거쳐 승인된 모듈부터 전환하며, 백업 기반 원복 절차를 실측 검증',
     ]},
   ]),
   mkDoc(9, '03', [
     { type: 'heading', text: 'End-to-End 요청 및 보안 통제 흐름 (TO-BE)' },
     { type: 'architecture', image: '../etc/Images/Classic_ASP_Modernization.svg' },
-    { type: 'flow', steps: ['Browser (UTF-8 · CSRF 토큰)', 'IIS (Windows Auth · URL Rewrite)', 'Middleware (보안 헤더 · 전역 예외)', 'Authorization Policy (Default Deny · AD 그룹)', 'Razor Pages / Minimal APIs', 'Common 5종 (Dapper @param · AuditLog)', 'SQL Server (테스트/운영 분리)'] },
+    { type: 'flow', steps: ['Browser (UTF-8 · CSRF 토큰)', 'Microsoft Entra ID (OIDC · SSO · MFA)', 'IIS (URL Rewrite · 사내 테스트/병행 라우팅)', 'Middleware (보안 헤더 · 전역 예외)', 'Authorization Policy (Default Deny · Entra 보안 그룹)', 'Razor Pages / Minimal APIs', 'Common 5종 (Dapper @param · AuditLog)', 'SQL Server (테스트/운영 분리)'] },
     { type: 'heading', text: '단일 통합 앱 4폴더 구조 (Modular Monolith)' },
     { type: 'code', code: `IntranetApp/
 ├── .gitignore                   # appsettings.Development/Production.json, bin/, obj/, publish/ 제외
-├── Program.cs                   # Windows 인증, Default Deny 정책, 보안 헤더, .asp 호환 리다이렉트
-├── appsettings.json             # 공통 기본 설정 (비밀번호·운영 수신자 제외)
-├── Common/                      # ★ 1회 단단하게 구축하는 공통 기반 5종
+├── Program.cs                   # Microsoft.Identity.Web(Entra ID OIDC), Default Deny, 보안 그룹 RBAC, 보안 헤더
+├── appsettings.json             # 공통 기본 설정 (ClientSecret·DB 비밀번호·운영 수신자 제외)
+├── Common/                      # ★ 전 모듈이 공유하는 공통 기반 5종
 │   ├── DbHelper.cs              # SQL Server 연결 팩토리 (레거시 평문 연결 파일 대체)
-│   ├── UserHelper.cs            # Windows 인증 ID & 실제 Remote IP 서버 측 추출
+│   ├── UserHelper.cs            # Entra ID 인증 클레임(UPN/ObjectId) & 실제 Remote IP 서버 측 추출
 │   ├── AuditLogHelper.cs        # 감사 로그 테이블 기록 공용 함수
 │   ├── MailHelper.cs            # SQL Server DBMail 저장 프로시저 파라미터 호출 공용화
 │   └── ConfigCodeHelper.cs      # 공통 코드 테이블 조회 공용화
 ├── Pages/                       # 기존 화면(.asp → .cshtml + .cshtml.cs, Razor Pages)
 │   ├── Shared/                  # 공통 레이아웃 및 모달 컴포넌트
-│   ├── Admin/                   # Phase 2 파일럿(자산 관리) 및 Phase 3 팀 내부 관리 도구
-│   └── SelfService/             # Phase 4 전사 타 부서 셀프서비스 화면
-├── Endpoints/                   # 기존 AJAX 운영 엔드포인트 41개 대체 (Minimal APIs)
-└── wwwroot/                     # 기존 정적 리소스(CSS · JS · 이미지 · 폰트) 그대로 이식`, caption: '기존 Classic ASP 파일 구조와 1:1 매핑되면서 공통 보안·DB·감사 기반을 중앙 통제하는 4폴더 구조 (경로·도메인 일반화).' },
+│   ├── Admin/                   # ★ 자산 관리 CRUD 데모 구현 완료(사내 테스트 IIS 검증 중) · 내부 관리 도구
+│   └── SelfService/             # 전사 타 부서 셀프서비스 확산 대상 화면
+├── Endpoints/                   # 기존 AJAX 운영 엔드포인트 41개 단계적 대체 (Minimal APIs)
+└── wwwroot/                     # 기존 정적 리소스(CSS · JS · 이미지 · 폰트) 그대로 이식`, caption: '기존 Classic ASP 파일 구조와 1:1 매핑되면서 Entra ID 인증·공통 보안·DB·감사 기반을 중앙 통제하는 4폴더 구조 (경로·도메인 일반화).' },
     { type: 'heading', text: '전환 시 적용하는 7대 보안 아키텍처 강화 설계' },
     { type: 'table', headers: ['보안 영역', '레거시 구조적 개선 목표', 'ASP.NET Core 10 해결 설계 (TO-BE)'], rows: [
       ['① 쿼리 보안 (SQLi 차단)', '레거시 동적 문자열 쿼리 패턴의 구조적 제거', 'Dapper @param 파라미터 바인딩 100% 강제 (동적 정렬·연산자는 화이트리스트 switch만 허용)'],
-      ['② 설정·시크릿 분리', '애플리케이션 코드와 DB 접속·환경 설정의 물리적 분리', 'appsettings.Production.json 또는 IIS 환경변수로 분리하고 .gitignore로 저장소 유출 차단'],
-      ['③ 신뢰 경계 (Trust Boundary)', '클라이언트 요청 값에 의존하지 않는 서버 측 주체 식별 확립', '서버 측 UserHelper가 Windows 인증 계정(User.Identity.Name)과 실제 Remote IP 직접 추출'],
+      ['② 설정·시크릿 분리', '애플리케이션 코드와 DB·Entra ID 설정의 물리적 분리', 'appsettings.Production.json 또는 IIS 환경변수로 분리하고 .gitignore로 저장소 유출 차단'],
+      ['③ 신뢰 경계 (Trust Boundary)', '클라이언트 요청 값에 의존하지 않는 서버 측 주체 식별 확립', '서버 측 UserHelper가 Entra ID OIDC 인증 클레임(UPN/ObjectId)과 실제 Remote IP 직접 추출'],
       ['④ 웹 방어 (XSS·CSRF·헤더)', '출력 인코딩·요청 위조 방지·보안 헤더의 프레임워크 일괄 통제', 'Razor 자동 HTML 인코딩(XSS) + Anti-Forgery 토큰(CSRF) + 전역 보안 헤더 미들웨어(CSP 등)'],
-      ['⑤ 권한 정책 통합 (Default Deny)', '33개 폴더에 분산된 web.config 규칙의 중앙화 및 최소 권한 적용', 'FallbackPolicy(Default Deny) + 경로별 명시적 AD 그룹 정책([Authorize(Policy)]) 일괄 적용'],
+      ['⑤ 권한 정책 통합 (Default Deny)', '33개 폴더에 분산된 web.config 규칙의 중앙화 및 최소 권한 적용', 'FallbackPolicy(Default Deny) + 경로별 Entra ID 보안 그룹 정책([Authorize(Policy)]) 일괄 적용 · 앱 할당 그룹 필터링으로 Group Overage 방지'],
       ['⑥ 알림 설정 외부화', '코드 내 고정 수신처 대신 환경별 알림 설정 일원화', '모든 알림 수신처를 설정 파일의 Notifications 섹션으로 분리해 개발/운영 전환 용이화'],
       ['⑦ 감사 추적 · 예외 은닉', '쓰기 작업 감사 로그 일관성 확보 및 내부 시스템 오류 은닉', '모든 쓰기·메일 작업에서 AuditLogHelper 일관 호출 + 전역 예외 핸들러로 내부 오류 은닉'],
     ]},
@@ -1302,56 +1303,56 @@ projectDocuments[9] = [
     { type: 'text', content: '로컬 개발 PC에서 권한별 화면을 테스트하기 위한 가상 사용자 시뮬레이션 기능은 **#if DEBUG 전처리기와 IsDevelopment() 환경 체크의 이중 조건**으로 감싸, 운영용 Release 빌드(dotnet publish) 산출물에는 해당 코드 자체가 포함되지 않도록 설계했습니다.' },
   ]),
   mkDoc(9, '04', [
-    { type: 'text', content: '현재 프로젝트는 **Stage 0(사전 설계 및 착수 준비)** 상태이며 실제 C# 전환 파일은 아직 **0 / 125개**입니다. 구현 단계에서 품질 편차와 운영 사고를 막기 위해 파일럿 착수 순서와 AI 보조 개발 검증 게이트를 사전에 명문화했습니다.' },
-    { type: 'heading', text: '단계별 전환 및 파일럿 검증 계획' },
-    { type: 'table', headers: ['단계', '대상 범위', '핵심 검증 포인트'], rows: [
-      ['Stage 0 · 착수 준비 (진행 중)', '.NET 10 SDK 설치, 테스트 DB 추출, IIS/AD 권한 매트릭스·폐기 후보 확정', '운영 DB와 분리된 테스트 환경(핵심 9개 테이블 + 더미 데이터) 확보'],
-      ['Stage 1 · 공통 기반', 'IntranetApp 골조, Git·.gitignore, Common 헬퍼 5종, 전역 보안 미들웨어', 'Windows 인증 · Default Deny · DB 연결 · 보안 헤더 기본 동작 검증'],
-      ['Stage 2 · 스모크 테스트', '자산 관리 단독 조회형 화면 1종 (약 370~400줄 규모)', '외부 API 의존 없이 IIS 병행 배포 → 인증 → DB 조회 End-to-End 1회 관통'],
-      ['Stage 3 · CRUD 파일럿', '복합 CRUD 화면(약 2,100줄 규모) + 연관 API 6종 및 잔여 자산 화면', '조회·등록·수정·삭제·중복검사·감사로그를 기존 ASP 결과와 1:1 대조'],
-      ['Stage 4~5 · 확산 및 컷오버', '팀 내부 관리 도구(75개) → 전사 셀프서비스(29개) → 구버전 단계적 종료', '모듈별 팀장 검수·병행 배포 및 백업 기반 원복 절차 실측 검증'],
+    { type: 'text', content: '현재 프로젝트는 **전체 확산 설계 고도화와 파일럿 데모 검증을 병행**하는 단계입니다. **Razor Pages + Entra ID(보안 그룹 RBAC) + Dapper** 기반으로 **자산 관리 CRUD 데모 모듈 1종을 완성해 사내 테스트 IIS에 배포하고 통합 테스트 중**이며, 전체 125개 파일의 운영 전환은 데모 검증 결과와 설계 고도화를 반영해 단계적으로 추진합니다.' },
+    { type: 'heading', text: '단계별 전환 및 파일럿 검증 현황' },
+    { type: 'table', headers: ['단계', '대상 범위', '핵심 검증 포인트 및 현황'], rows: [
+      ['Stage 0 · 전수 분석·설계 (완료 / 고도화 병행)', 'ASP 125개·web.config 33개 분류, 테스트 DB·SDK 확보, Entra ID 전환 설계 반영', '전수 분석 및 1차 합의 완료 · 전체 모듈용 Entra ID 보안 그룹 매트릭스 고도화 병행'],
+      ['Stage 1~2 · 공통 기반 & Entra ID 연동 (데모 적용)', 'IntranetApp 골조, Common 5종, Entra ID(OIDC) 로그인·보안 그룹 RBAC, 전역 보안 미들웨어', 'Entra ID 로그인 → 보안 그룹 클레임 인가(Default Deny) → DB 조회 End-to-End 동작 확인'],
+      ['Stage 3 · 자산 관리 CRUD 데모 (사내 테스트 IIS 검증 중)', 'Razor Pages 기반 자산 관리 CRUD 모듈 1종 완성 및 사내 테스트 IIS 배포', 'Entra ID 로그인·보안 그룹별 접근통제·조회/등록/수정/삭제·감사로그 동작을 기존 ASP와 대조 테스트 중'],
+      ['Stage 4~5 · 확산 및 운영 컷오버 (예정)', '팀 내부 관리 도구(75개) → 전사 셀프서비스(29개) → 구버전 단계적 종료', '모듈별 검수·병행 배포 및 백업 기반 원복 절차 실측 검증 후 운영 전환'],
     ]},
     { type: 'heading', text: 'AI 보조 개발 통제 프로세스 (AI Engineering Harness)' },
-    { type: 'flow', steps: ['레거시 코드·SQL 분석', 'Blueprint 규칙 기반 C# 변환', '보안·신뢰경계 리뷰', '빌드 및 기존 ASP 결과 대조', '엔지니어 최종 검수 · 파일 단위 Git 커밋'] },
+    { type: 'flow', steps: ['레거시 코드·SQL 분석', 'Blueprint 규칙 기반 Razor Pages/C# 변환', '보안·Entra ID 권한 리뷰', '테스트 IIS 배포 및 기존 ASP 결과 대조', '엔지니어 최종 검수 · 파일 단위 Git 커밋'] },
     { type: 'checklist', items: [
       '모든 SQL 쿼리에 Dapper 파라미터 바인딩(@param) · 동적 정렬 화이트리스트 적용 및 VARCHAR 컬럼 조회 시 DbString(IsAnsi = true)으로 NVARCHAR 암시적 형변환(Index Scan 강등) 방지 확인',
-      '외부 API 연동 시 IHttpClientFactory 사용으로 소켓 고갈(TIME_WAIT) 방지 및 클라이언트 폼의 사용자 ID·IP 입력 제거(서버 측 UserHelper 추출) 확인',
-      '모든 쓰기·메일 작업의 AuditLogHelper 호출 및 엔드포인트별 [Authorize(Policy)] 적용 확인',
-      '접속 정보·알림 수신처·서버 환경값의 설정 파일 분리 확인',
-      '빌드 통과, 조회·필터·CRUD 회귀 검증, 기존 ASP 결과 일치 확인 후 파일 단위 Git 커밋',
+      '외부 API 연동 시 IHttpClientFactory 사용으로 소켓 고갈(TIME_WAIT) 방지 및 클라이언트 폼의 사용자 ID·IP 입력 제거(서버 측 Entra ID 클레임 UserHelper 추출) 확인',
+      '모든 쓰기·메일 작업의 AuditLogHelper 호출 및 페이지·엔드포인트별 Entra ID 보안 그룹 [Authorize(Policy)] 적용 확인',
+      'DB 접속 정보·Entra ID ClientSecret·알림 수신처·그룹 ID 매핑의 설정 파일/환경변수 분리 확인',
+      '빌드 통과, 테스트 IIS 내 Entra ID 로그인·CRUD 회귀 검증, 기존 ASP 결과 일치 확인 후 파일 단위 Git 커밋',
     ]},
-    { type: 'heading', text: '로컬 개발 환경 점검 결과' },
-    { type: 'text', content: '사전 점검에서 개발 PC의 기존 **.NET 9 SDK**와 **로컬 Git** 환경을 확인했습니다. 런타임 정책 확정(.NET 10 LTS)에 따라 **.NET 10 SDK 추가 설치**와 사전 합의된 **테스트 DB 스키마·더미 데이터 추출**을 Stage 1 착수의 선행 조건으로 관리하고 있습니다.' },
+    { type: 'heading', text: '테스트 환경 및 데모 배포 구성' },
+    { type: 'text', content: '**.NET 10 LTS SDK** 개발 환경과 운영 DB에서 분리된 테스트 DB 구성을 마친 뒤, **자산 관리 CRUD 데모 모듈을 사내 테스트 IIS에 배포**해 실제 브라우저 환경에서 Entra ID OIDC 로그인, 보안 그룹 기반 메뉴·기능 접근통제, CRUD 및 감사 로그 적재까지 통합 테스트하고 있습니다.' },
   ]),
   mkDoc(9, '05', [
     { type: 'heading', text: '주요 아키텍처 의사결정 (ADR)' },
     { type: 'decision', qid: 'ADR-001', question: '왜 로컬에 이미 설치된 .NET 9 대신 .NET 10 (LTS)을 확정했는가?', alternative: '개발 PC에 설치된 .NET 9(STS) SDK를 그대로 사용해 즉시 구현에 착수', chosen: '.NET 10 (LTS, 2028-11-14 공식 지원) 채택', reason: '.NET 9은 2026-11-10 지원이 종료되는 STS 버전이므로, 보안 강화를 목적으로 하는 신규 전환에서 지원 종료 런타임을 채택하는 리스크를 사전에 차단하기 위함' },
     { type: 'decision', qid: 'ADR-002', question: '왜 ORM(EF Core) 대신 Dapper를 데이터 접근 계층으로 선택했는가?', alternative: 'Entity Framework Core로 기존 레거시 테이블 전체를 엔티티 모델링', chosen: 'Dapper + Microsoft.Data.SqlClient', reason: '수십 개 레거시 테이블의 역설계 비용을 피하고, 기존 다중 결과셋(QueryMultipleAsync) 및 조건부 쿼리 패턴과 호환되면서도 @param 바인딩으로 SQL Injection을 100% 차단하기 위함' },
-    { type: 'decision', qid: 'ADR-003', question: '왜 Node.js/Python 백엔드나 React/Vue SPA 재개발을 배제했는가?', alternative: '백엔드를 Node.js/Python으로 전환하거나 프론트엔드를 SPA로 전면 재구축', chosen: 'ASP.NET Core + 기존 HTML/CSS/JS 유지', reason: '기존 Windows·IIS·AD 통합 인증(33개 web.config)과의 연계 마찰을 최소화하고, 프로젝트 핵심 목표(보안 강화 + 언어 최신화) 대비 과투자와 현업 사용자 혼란을 방지하기 위함' },
-    { type: 'decision', qid: 'ADR-004', question: '왜 모듈별 다중 앱이나 일괄 교체가 아닌 단일 앱 + Strangler Fig인가?', alternative: '기능별 개별 웹 앱 분리 또는 전체 125개 파일 일괄 빅뱅(Big-Bang) 전환', chosen: '단일 통합 앱(Modular Monolith) + IIS URL Rewrite / ARR(L7) 경로별 Strangler Fig 병행 점진 전환', reason: '공통 유틸 5종·정적 리소스·전역 보안 정책을 한 곳에서 일괄 강제해 1인 유지보수 복잡도를 낮추고, 장애 시 URL 라우팅 전환만으로 기존 ASP로 즉시 복구할 수 있는 안전망을 확보하기 위함' },
-    { type: 'heading', text: '사전 분석에서 도출한 오픈 이슈 (Stage 0 추적 중)' },
+    { type: 'decision', qid: 'ADR-003', question: '왜 Node.js/Python 백엔드나 React/Vue SPA 재개발 대신 Razor Pages를 택했는가?', alternative: '백엔드를 Node.js/Python으로 전환하거나 프론트엔드를 SPA로 전면 재구축', chosen: 'ASP.NET Core Razor Pages + 기존 HTML/CSS/JS 유지', reason: '기존 Classic ASP 페이지 구조(.asp → .cshtml + .cshtml.cs)와 1:1 대응되어 전환 공수와 현업 사용자 혼란을 최소화하면서도, 서버 측 렌더링·자동 XSS 인코딩·CSRF 토큰 방어를 프레임워크 차원에서 기본 제공받기 위함' },
+    { type: 'decision', qid: 'ADR-004', question: '왜 모듈별 다중 앱이나 일괄 교체가 아닌 단일 앱 + Strangler Fig인가?', alternative: '기능별 개별 웹 앱 분리 또는 전체 125개 파일 일괄 빅뱅(Big-Bang) 전환', chosen: '단일 통합 앱(Modular Monolith) + IIS 병행 점진 전환', reason: '공통 유틸 5종·정적 리소스·전역 보안 정책을 한 곳에서 일괄 강제해 1인 유지보수 복잡도를 낮추고, 장애 시 기존 ASP로 즉시 복구할 수 있는 안전망을 확보하기 위함' },
+    { type: 'decision', qid: 'ADR-005', question: '왜 초기 IIS Windows 통합 인증에서 Microsoft Entra ID(OIDC) + 보안 그룹 RBAC으로 전환했는가?', alternative: '기존 IIS Windows 통합 인증(Kerberos/NTLM)과 온프레미스 AD 그룹만 그대로 유지', chosen: 'Microsoft Entra ID (OIDC / Microsoft.Identity.Web) + Entra ID 보안 그룹 기반 RBAC', reason: '사내 도메인 조인 PC에만 종속되는 Windows 인증의 한계를 해소하고, 전사 M365 SSO·MFA·조건부 액세스(Conditional Access) 정책으로 인증 보안을 일원화하며 향후 클라우드 확장 시 인증 재설계 비용을 없애기 위함 (앱 할당 보안 그룹 필터링으로 JWT Group Overage 토큰 크기 제한도 함께 대응)' },
+    { type: 'heading', text: '설계 고도화 · 파일럿 과정에서 추적 중인 오픈 이슈' },
     { type: 'issue', problem: '전체 125개 파일 중 구버전·백업 추정 파일과 폴더 간 중복 추정 파일이 혼재해 불필요한 전환 공수와 혼선 위험이 존재함', resolution: 'PowerShell 전체 참조 스캔 및 IIS 접속 로그 대조를 통해 실사용 여부를 확인한 뒤, 검토 승인을 거쳐 미사용 파일은 폐기([SKIP])로 확정할 계획' },
-    { type: 'issue', problem: '일부 화면의 불필요한 외부 스크립트 잔존 여부와 알림 수신처 설정 분리가 전환 전에 정비될 필요가 있었음', resolution: '오픈 이슈(Open Questions)로 등록해 외부 스크립트 정리 방향을 협의하고, 운영 알림 수신처는 공용 메일 그룹 기준 설정 파일로 일괄 이관하도록 설계 반영' },
-    { type: 'issue', problem: '33개 폴더별 web.config 권한 규칙의 전체 매트릭스와 운영 DB와 격리된 테스트 DB 구성이 구현 착수 전 선행되어야 함', resolution: '핵심 테이블 스키마·테스트 데이터 분리 추출 및 IIS 권한 설정 정리에 합의했으며, 확보 즉시 Stage 1 공통 기반 구축으로 진입 예정' },
+    { type: 'issue', problem: '기존 Classic ASP(Windows 인증)와 신규 .NET 10(Entra ID OIDC)을 Strangler Fig로 병행 운영하는 과도기 동안 인증 세션과 사용자 식별자 정합성 유지가 필요함', resolution: '전환 모듈 단위로 진입 경로를 분리해 독립 세션을 유지하고, DB 감사 로그·작성자 식별은 Entra ID 클레임과 사내 공통 사용자 ID 매핑으로 일관성을 맞추도록 데모에서 검증 중' },
+    { type: 'issue', problem: '33개 폴더별 web.config 권한 규칙을 Entra ID 보안 그룹 체계로 재매핑하고, 사용자 소속 그룹 과다 시 발생하는 토큰 크기 제한(Group Overage)을 예방해야 함', resolution: '자산 관리 CRUD 데모에서 Entra ID 보안 그룹 기반 RBAC 동작을 우선 검증 중이며, 앱에 할당된 보안 그룹만 클레임에 발행하도록 구성해 전 모듈 확산 기준을 정비하고 있음' },
   ]),
   mkDoc(9, '06', [
-    { type: 'heading', text: '현재까지의 진척 현황 (Stage 0 기준)' },
+    { type: 'heading', text: '현재까지의 진척 현황 (데모 파일럿 테스트 중)' },
     { type: 'metric', items: [
       { value: '125개 · 33개', label: 'Classic ASP 파일 및 폴더별 web.config 전수 분류 완료' },
-      { value: '50개 코드 분석', label: '파일럿 자산 관리 8개 · 운영 API 42개 구조 분석 완료' },
-      { value: '7대 보안 · 10대 ADR', label: '보안 아키텍처 강화 설계 및 사전 설계 합의 완료' },
-      { value: 'Stage 0 (0 / 125)', label: '구현 착수 전 — .NET 10 SDK·테스트 DB 준비 완료 후 파일럿 진입' },
+      { value: 'CRUD 데모 1종', label: 'Razor Pages 자산 관리 CRUD 구현 · 사내 테스트 IIS 검증 중' },
+      { value: 'Entra ID 연동', label: 'OIDC 로그인 · 보안 그룹 RBAC 데모 적용 및 확산 설계 중' },
+      { value: '7대 보안 · 11대 ADR', label: '보안 아키텍처 강화 설계 및 단계적 전환 기준 정립' },
     ]},
     { type: 'heading', text: '향후 검증 및 성과 측정 계획' },
-    { type: 'text', content: '설계 완료와 운영 환경 검증 완료를 명확히 구분해 관리합니다. Stage 2~5 진행에 따라 아래 항목의 **실측 수치**를 확보해 문서를 갱신할 예정입니다.' },
+    { type: 'text', content: '데모 테스트 완료 범위와 운영 환경 확산 완료 범위를 명확히 구분해 관리합니다. 사내 테스트 IIS 데모 검증을 마친 뒤 Stage 4~5 진행에 따라 아래 항목의 **운영 실측 수치**를 확보해 문서를 갱신할 예정입니다.' },
     { type: 'list', items: [
       '전환·검증 지표: 모듈별 전환 완료 파일 수, 기존 ASP 대비 조회·CRUD 회귀 테스트 통과율',
-      '보안 검증 지표: 7대 보안 강화 항목 적용률 및 비인가 접근 차단 부정 테스트 통과 결과',
+      '인증·보안 검증 지표: Entra ID 보안 그룹별 비인가 접근 차단(Default Deny) 부정 테스트 및 7대 보안 강화 항목 적용률',
       '운영 안정성 지표: IIS 병행 배포 소요 시간 및 백업 기반 구버전 롤백 실측 소요 시간 (설계 목표 1분 내 원복 검증)',
-      '클라우드 확장 검토: 온프레미스 현대화 구조(Windows Auth · SQL Server · DBMail)를 기반으로 향후 Azure IaaS / PaaS(App Service · Entra ID · Key Vault) 전환 시 대안 아키텍처 비교 정리 병행',
+      '클라우드 확장 검토: 이미 반영한 Entra ID 인증 기반 위에 향후 Azure App Service · Key Vault 등 PaaS 전환 시 대안 아키텍처 비교 정리 병행',
     ]},
-    { type: 'heading', text: '회고 (사전 설계 단계)' },
-    { type: 'retro', content: '코드를 한 줄도 바꾸기 전에 125개 파일과 33개 권한 설정을 전수 조사하고, **.NET 9 지원 종료(EOL) 리스크와 신뢰 경계(Trust Boundary) 설계 기준, 중복·미사용 파일 정리 방향까지 먼저 구조화한 과정**이 레거시 현대화에서 가장 중요한 아키텍처 작업임을 체감했습니다. AI를 단순 코드 생성 도구가 아니라 Blueprint·Workflow·검증 게이트 안에서 통제되는 엔지니어링 체계로 엮어, 파일럿부터 실제 운영 전환과 롤백 검증까지 책임지고 완주할 계획입니다.' },
+    { type: 'heading', text: '회고 (설계 고도화 · 데모 파일럿 단계)' },
+    { type: 'retro', content: '코드를 바로 뜯어고치지 않고 125개 파일과 33개 권한 설정을 먼저 전수 조사한 덕분에, 설계 중간에 **인증 체계를 Windows Auth에서 Entra ID(OIDC · 보안 그룹 RBAC)로 격상**하는 요구가 들어왔을 때도 Common 5종과 Middleware 경계 안에서 깔끔하게 수용할 수 있었습니다. 특히 설계서에 그치지 않고 **Razor Pages + Entra ID 기반 자산 관리 CRUD 데모 모듈을 직접 구현해 사내 테스트 IIS에 올려 검증**하면서, 실제 인증 클레임 매핑과 레거시 호환성 이슈를 확산 전에 조기에 잡아낼 수 있다는 확신을 얻었습니다.' },
   ]),
 ];
 projectDocuments[6] = [
@@ -2381,7 +2382,7 @@ const CATEGORY_PROJECT_LINKS = {
   infra: [
     { id: 12, reason: 'SIEM 플랫폼 전환과 로그 분석 자동화를 운영한 경험입니다.' },
     { id: 1, reason: '공용 PC 전용 AD Forest를 신규 구축하고 중앙관리한 경험입니다.' },
-    { id: 9, reason: 'Classic ASP 125개 파일의 .NET 10 LTS 보안 현대화 아키텍처를 설계한 경험입니다.' },
+    { id: 9, reason: 'Classic ASP 125개 파일의 .NET 10 LTS(Razor Pages)·Entra ID 보안 현대화 설계 및 자산 관리 CRUD 데모를 구축한 경험입니다.' },
     { id: 4, reason: 'Windows Server 보안 점검을 자동화 체계로 구축한 경험입니다.' },
   ],
   dx: [
