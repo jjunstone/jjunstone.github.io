@@ -147,16 +147,6 @@
     text-transform:uppercase; color:var(--ink-muted);
     margin-right:6px;
   }
-  .ed-why-btn{
-    display:inline-flex; align-items:center; gap:5px;
-    padding:5px 12px; border-radius:var(--radius-full);
-    background:transparent; border:1px solid var(--border-primary);
-    color:var(--ink-primary); font-size:12.5px; font-weight:600;
-    cursor:pointer; transition:background .18s ease, color .18s ease, border-color .18s ease;
-  }
-  .ed-why-btn:hover{
-    background:var(--bg-pill); border-color:var(--ink-primary);
-  }
   .ed-write-link{
     display:inline-flex; align-items:center; gap:5px;
     padding:5px 12px; border-radius:var(--radius-full);
@@ -1263,7 +1253,6 @@
         </div>
         <div class="ed-eyebrow-right">
           <span class="ed-eyebrow-stat" id="eyebrowStat">Loading…</span>
-          <button type="button" class="ed-why-btn" id="openWhyTop">Why SSD?</button>
           <a class="ed-write-link" id="topWriteLink" href="https://github.com/jjunstone/SSD/issues/new" target="_blank" rel="noopener">새 글 ↗</a>
         </div>
       </div>
@@ -1561,7 +1550,6 @@
     var nextNoteBtn = document.getElementById("nextNoteBtn");
 
     var whyModal = document.getElementById("whyModal");
-    var openWhyTop = document.getElementById("openWhyTop");
     var openWhyBottom = document.getElementById("openWhyBottom");
     var whyCloseBtn = document.getElementById("whyCloseBtn");
 
@@ -2663,7 +2651,6 @@
       document.body.classList.remove("modal-open");
     }
 
-    openWhyTop.addEventListener("click", openWhyModal);
     openWhyBottom.addEventListener("click", openWhyModal);
     whyCloseBtn.addEventListener("click", closeWhyModal);
     whyModal.addEventListener("click", function(e){
