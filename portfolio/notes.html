@@ -229,24 +229,10 @@
   }
   .space-desc{
     margin:0;
-    color:var(--ink-secondary);
+    color:var(--ink-muted);
+    font-size:13.5px;
     font-weight:500;
   }
-  .space-nudge{
-    border:none;
-    background:none;
-    padding:0;
-    color:var(--clay);
-    font-size:13px;
-    font-weight:600;
-    cursor:pointer;
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    transition:opacity .15s ease;
-  }
-  .space-nudge:hover{ opacity:.78; text-decoration:underline; text-underline-offset:3px; }
 
   /* Featured compact layout when a space has fewer than 4 articles */
   .featured-grid.is-single{
@@ -1282,21 +1268,20 @@
         </div>
       </div>
 
-      <!-- Top-Level Space Switcher (Tech Archive vs Insight & Thoughts) -->
+      <!-- Top-Level Space Switcher (기술 블로그 | 일상 블로그) -->
       <nav class="space-bar" aria-label="아카이브 공간 전환">
         <div class="space-switcher" id="spaceSwitcher" role="tablist" aria-label="공간 선택">
           <button type="button" class="space-btn active" data-space="TECH" role="tab" aria-selected="true">
-            <span>Tech Archive</span>
+            <span>기술 블로그</span>
             <span class="space-count" id="spaceCountTech">0</span>
           </button>
           <button type="button" class="space-btn" data-space="INSIGHT" role="tab" aria-selected="false">
-            <span>Thoughts</span>
+            <span>일상 블로그</span>
             <span class="space-count" id="spaceCountInsight">0</span>
           </button>
         </div>
         <div class="space-context">
-          <p class="space-desc" id="spaceDesc">인프라 · 보안 · 데이터베이스 · AI 아키텍처 기술 리딩 노트</p>
-          <button type="button" class="space-nudge" id="spaceNudge">생각 · 유튜브 기록 보기 →</button>
+          <p class="space-desc" id="spaceDesc">기술 리딩 노트</p>
         </div>
       </nav>
 
@@ -1318,10 +1303,10 @@
       <!-- All Articles Editorial Ledger -->
       <section class="ledger-section" id="all-articles" aria-label="전체 아티클 목록">
         <div class="ledger-head">
-          <h1 class="ledger-title" id="ledgerTitle">Tech articles</h1>
+          <h1 class="ledger-title" id="ledgerTitle">기술 블로그</h1>
           <div class="seg-tabs" id="spaceQuickTabs" aria-label="공간 빠른 전환">
-            <button type="button" class="seg-tab active" data-space="TECH">Tech</button>
-            <button type="button" class="seg-tab" data-space="INSIGHT">Thoughts</button>
+            <button type="button" class="seg-tab active" data-space="TECH">기술 블로그</button>
+            <button type="button" class="seg-tab" data-space="INSIGHT">일상 블로그</button>
           </div>
         </div>
 
@@ -1430,7 +1415,7 @@
           <p>요즘은 <strong>머릿속이 RAM처럼</strong> 느껴집니다.</p>
           <p>관심이 생겨 찾아보고, 공부하고, 이해했던 내용도 시간이 지나면 금방 휘발됩니다. 분명히 시간을 들여 알아봤던 내용인데, 나중에 다시 필요해지면 어디서 봤는지조차 기억나지 않을 때가 많았습니다.</p>
           <p>그래서 전원이 꺼져도 남는 저장장치처럼, 한 번 찾아본 내용을 다시 처음부터 찾지 않도록 <strong>필요할 때 언제든 꺼내 볼 수 있는 나만의 SSD</strong>를 만들었습니다.</p>
-          <p>기술 아키텍처와 트러블슈팅은 <strong>Tech Archive</strong>에, 유튜브·축구·일상에서 건져 올린 개인적인 사유와 암묵지는 <strong>Thoughts</strong>에 공간을 분리해 함께 쌓고 있습니다.</p>
+          <p>기술 리딩 노트는 <strong>기술 블로그</strong>에, 일상의 생각과 암묵지의 기록은 <strong>일상 블로그</strong>에 공간을 나누어 쌓고 있습니다.</p>
         </div>
         <div class="why-quote-box">Things I don't want to forget.</div>
 
@@ -1507,26 +1492,22 @@
 
     var SPACE_META = {
       TECH: {
-        desc: "인프라 · 보안 · 데이터베이스 · AI 아키텍처 기술 리딩 노트",
-        nudge: "유튜브 · 축구 · 생각 기록(Thoughts) 보기 →",
-        nudgeTarget: "INSIGHT",
-        ledgerTitle: "Tech articles",
+        desc: "기술 리딩 노트",
+        ledgerTitle: "기술 블로그",
         writeUrl: "https://github.com/jjunstone/SSD/issues/new",
         writeLabel: "새 글 ↗",
-        emptyTitle: "아직 Tech Archive에 등록된 글이 없습니다.",
-        emptyDesc: "기술 아티클 요약이나 아키텍처 트러블슈팅 노트를 GitHub Issue로 기록해 보세요.",
-        emptyCta: "첫 기술 글 작성하기 ↗"
+        emptyTitle: "아직 기술 블로그에 등록된 글이 없습니다.",
+        emptyDesc: "기술 아티클 요약이나 아키텍처 노트를 GitHub Issue로 기록해 보세요.",
+        emptyCta: "새 글 쓰기 ↗"
       },
       INSIGHT: {
-        desc: "유튜브 · 축구 · 일상에서 건져 올린 생각과 암묵지의 기록",
-        nudge: "← 기술 아카이브(Tech Archive) 보기",
-        nudgeTarget: "TECH",
-        ledgerTitle: "Thoughts & clips",
+        desc: "암묵지의 기록",
+        ledgerTitle: "일상 블로그",
         writeUrl: "https://github.com/jjunstone/SSD/issues/new?template=insight-capture.yml&labels=thoughts,raw",
-        writeLabel: "새 생각 ↗",
-        emptyTitle: "아직 Thoughts에 기록된 글이 없습니다.",
-        emptyDesc: "핸드폰에서 유튜브 링크와 짧은 생각만 이슈로 던져 두면 자동으로 요약·정리되어 이곳에 쌓입니다.",
-        emptyCta: "첫 생각 기록하기 ↗"
+        writeLabel: "새 글 ↗",
+        emptyTitle: "아직 일상 블로그에 기록된 글이 없습니다.",
+        emptyDesc: "유튜브 링크와 짧은 생각만 이슈로 남기면 자동으로 정리되어 이곳에 쌓입니다.",
+        emptyCta: "새 글 쓰기 ↗"
       }
     };
 
@@ -1537,7 +1518,6 @@
     var spaceCountTech = document.getElementById("spaceCountTech");
     var spaceCountInsight = document.getElementById("spaceCountInsight");
     var spaceDesc = document.getElementById("spaceDesc");
-    var spaceNudge = document.getElementById("spaceNudge");
     var spaceEmpty = document.getElementById("spaceEmpty");
     var spaceEmptyTitle = document.getElementById("spaceEmptyTitle");
     var spaceEmptyDesc = document.getElementById("spaceEmptyDesc");
@@ -2192,7 +2172,6 @@
     function updateSpaceChrome(){
       var meta = SPACE_META[activeSpace] || SPACE_META.TECH;
       spaceDesc.textContent = meta.desc;
-      spaceNudge.textContent = meta.nudge;
       ledgerTitle.textContent = meta.ledgerTitle;
       topWriteLink.href = meta.writeUrl;
       topWriteLink.textContent = meta.writeLabel;
@@ -2324,7 +2303,7 @@
       var insightCount = allNotes.length - techCount;
       spaceCountTech.textContent = String(techCount);
       spaceCountInsight.textContent = String(insightCount);
-      eyebrowStat.textContent = "TECH " + techCount + " · THOUGHTS " + insightCount;
+      eyebrowStat.textContent = "TECH " + techCount + " · LIFE " + insightCount;
 
       filterPopover.innerHTML = "";
       filterPopover.appendChild(createFilterOption("All categories", spaceNotes.length, "ALL"));
@@ -2701,11 +2680,6 @@
       var btn = e.target.closest(".seg-tab");
       if (!btn) return;
       setActiveSpace(btn.getAttribute("data-space"), { scrollToTop: true });
-    });
-
-    spaceNudge.addEventListener("click", function(){
-      var meta = SPACE_META[activeSpace] || SPACE_META.TECH;
-      setActiveSpace(meta.nudgeTarget);
     });
 
     window.addEventListener("hashchange", function(){
