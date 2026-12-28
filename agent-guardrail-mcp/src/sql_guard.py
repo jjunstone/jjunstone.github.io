@@ -15,18 +15,21 @@ FORBIDDEN_SQL_TOKENS = re.compile(
     r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|REPLACE|TRUNCATE|CREATE|ATTACH|DETACH|VACUUM|REINDEX|PRAGMA)\b",
     re.IGNORECASE,
 )
+SINGLE_QUOTED_LITERAL_RE = re.compile(r"'(?:''|[^'])*'")
 
 
 def assert_read_only_sql(sql: str) -> None:
     """Validate that a SQL statement is strictly a single SELECT / WITH read query."""
-    cleaned = re.sub(r"--[^\n]*", "", sql).strip()
-    cleaned = re.sub(r"/\*.*?\*/", "", cleaned, flags=re.DOTALL).strip()
+    # Strip SQL comments first, then mask single-quoted string literals so valid
+    # search values like '%update%' or 'delete requested' do not trigger false positives.
+    no_comments = re.sub(r"--[^\n]*", "", sql)
+    no_comments = re.sub(r"/\*.*?\*/", "", no_comments, flags=re.DOTALL).strip()
 
-    if not cleaned:
+    if not no_comments:
         raise ValueError("Empty SQL statement is not permitted")
 
-    # Block stacked queries (semicolon followed by another statement)
-    stripped_trailing = cleaned.rstrip(";").strip()
+    masked = SINGLE_QUOTED_LITERAL_RE.sub("''", no_comments).strip()
+    stripped_trailing = masked.rstrip(";").strip()
     if ";" in stripped_trailing:
         raise ValueError("Multiple stacked SQL statements are blocked")
 

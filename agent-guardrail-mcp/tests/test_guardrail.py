@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import sqlite3
 import unittest
 
-from src import db, guardrail
+from src import db, guardrail, sql_guard
 
 
 class GuardrailEngineTests(unittest.TestCase):
@@ -100,6 +101,42 @@ class GuardrailEngineTests(unittest.TestCase):
         self.assertEqual(res.decision_outcome, "AUTO_ANSWER")
         self.assertFalse(res.can_auto_mutate)
         self.assertEqual(res.order_snapshot["order_id"], "ORD-2026-0105")
+
+
+class SqlGuardBoundaryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.conn = db.get_connection(":memory:")
+        db.init_db(self.conn, seed=True)
+
+    def tearDown(self) -> None:
+        self.conn.close()
+
+    def test_allows_keywords_inside_single_quoted_string_literals(self) -> None:
+        # Legitimate read query searching text containing SQL keywords or semicolons
+        sql_guard.assert_read_only_sql(
+            "SELECT rule_id FROM policy_rules WHERE rule_summary LIKE '%update%' AND domain != 'delete;drop'"
+        )
+        sql_guard.assert_read_only_sql(
+            "WITH filtered AS (SELECT * FROM policy_rules WHERE domain = 'it''s update') SELECT * FROM filtered;"
+        )
+
+    def test_blocks_stacked_and_cte_mutating_statements(self) -> None:
+        with self.assertRaises(ValueError):
+            sql_guard.assert_read_only_sql("SELECT 1; DELETE FROM policy_rules")
+        with self.assertRaises(ValueError):
+            sql_guard.assert_read_only_sql("WITH x AS (SELECT 1) UPDATE policy_rules SET active = 0")
+
+    def test_blocks_comment_obfuscated_mutations(self) -> None:
+        with self.assertRaises(ValueError):
+            sql_guard.assert_read_only_sql("/* read */ DROP TABLE policy_rules")
+
+    def test_read_only_guard_blocks_write_and_restores_pragma_on_error(self) -> None:
+        self.assertEqual(self.conn.execute("PRAGMA query_only").fetchone()[0], 0)
+        with self.assertRaises(sqlite3.OperationalError):
+            with sql_guard.read_only_guard(self.conn):
+                self.conn.execute("DELETE FROM policy_rules")
+        # Context manager must restore original PRAGMA even after OperationalError
+        self.assertEqual(self.conn.execute("PRAGMA query_only").fetchone()[0], 0)
 
 
 if __name__ == "__main__":

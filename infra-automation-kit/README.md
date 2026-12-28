@@ -22,7 +22,7 @@ infra-automation-kit/
 │   ├── baseline_prev.json           # 전일 보안 점검 스냅샷(샘플)
 │   └── baseline_curr.json           # 당일 보안 점검 스냅샷(Drift 포함 샘플)
 └── tests/
-    └── Run-InfraTests.ps1           # Windows PowerShell 5.1 / pwsh 7 호환 자동화 테스트 (12건)
+    └── Run-InfraTests.ps1           # Windows PowerShell 5.1 / pwsh 7 호환 자동화 테스트 (15건)
 ```
 
 ---
@@ -32,10 +32,10 @@ infra-automation-kit/
 1. **AD 그룹 단일 축(SSOT) & 멱등성 (`Invoke-AdAccessSync.ps1`)**
    - 상태 모델: `REQUESTED -> APPROVED -> APPLIED -> REVOKED` (반려 `REJECTED`, 실패 재시도 `FAILED_RETRY`)
    - 단주기 반영(`-Mode Apply`)과 야간 만료 회수(`-Mode RevokeExpired`)를 분리해 시작일/종료일이 다른 정책(USB DLP · 방화벽 · 보안 솔루션)을 동일 파이프라인으로 처리합니다.
-   - 이미 AD 그룹에 속한 계정을 재적용하지 않으며, 건별 예외가 발생해도 나머지 배치 처리를 중단하지 않고 재시도 카운트와 감사 로그를 남깁니다.
-2. **전일 대비 설정 변경 탐지 (`Invoke-IsoBaselineAudit.ps1`)**
+   - 이미 AD 그룹에 속한 계정을 재적용하지 않으며, 동일 `(사용자, AD 그룹)`에 유효한 연장 요청이 겹쳐 있으면 만료 배치에서 조기 회수를 차단(`SKIP_ACTIVE_OVERLAP`)합니다. 건별 예외가 발생해도 나머지 배치를 중단하지 않고 재시도 카운트와 감사 로그를 남깁니다.
+2. **전일 대비 설정 변경 & 수집 누락 탐지 (`Invoke-IsoBaselineAudit.ps1`)**
    - 계정·서비스·패치·로그·보안 5대 영역 점검 결과를 SIEM(Logpresso 등) 적재용 표준 JSON으로 출력합니다.
-   - 전일 스냅샷과 당일 스냅샷을 대조해 `PASS -> FAIL`(회귀, Regression)과 `FAIL -> PASS`(개선, Recovery)만 추출해 알람 노이즈를 줄입니다.
+   - 전일 스냅샷과 당일 스냅샷을 대조해 `PASS -> FAIL`(회귀), `FAIL -> PASS`(개선)뿐 아니라 에이전트 장애 등으로 사라진 항목(`MISSING_CONTROL`)까지 분리 탐지해 알림 누락을 방지합니다.
 3. **MSSQL 3-Table 분리 & 최소 권한 (`sql/`)**
    - 신청 이력, 정책 마스터, 사용자-정책 매핑을 분리하고 필터링 복합 인덱스로 단주기 배치 조회 부하를 줄였습니다.
 

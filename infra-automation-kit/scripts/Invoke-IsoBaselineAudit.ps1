@@ -42,12 +42,13 @@ foreach ($item in @($curr.checks)) {
     $currMap[$key] = $item
 }
 
-$regressions = New-Object System.Collections.ArrayList
-$recoveries  = New-Object System.Collections.ArrayList
-$valueDrifts = New-Object System.Collections.ArrayList
-$unchanged   = 0
-$passCount   = 0
-$failCount   = 0
+$regressions     = New-Object System.Collections.ArrayList
+$recoveries      = New-Object System.Collections.ArrayList
+$valueDrifts     = New-Object System.Collections.ArrayList
+$missingControls = New-Object System.Collections.ArrayList
+$unchanged       = 0
+$passCount       = 0
+$failCount       = 0
 
 foreach ($key in ($currMap.Keys | Sort-Object)) {
     $c = $currMap[$key]
@@ -110,6 +111,23 @@ foreach ($key in ($currMap.Keys | Sort-Object)) {
     }
 }
 
+# Detect controls/hosts that disappeared since the previous snapshot (collection outage / agent failure)
+foreach ($key in ($prevMap.Keys | Sort-Object)) {
+    if (-not $currMap.ContainsKey($key)) {
+        $p = $prevMap[$key]
+        [void]$missingControls.Add([ordered]@{
+            host       = $p.host
+            control_id = $p.control_id
+            domain     = $p.domain
+            title      = $p.title
+            drift_type = 'MISSING_CONTROL'
+            prev_state = $p.status
+            curr_state = 'MISSING'
+            prev_value = $p.observed_value
+        })
+    }
+}
+
 $total = $passCount + $failCount
 $complianceRate = if ($total -gt 0) { [math]::Round(($passCount / $total) * 100, 1) } else { 0.0 }
 
@@ -125,12 +143,14 @@ $report = [ordered]@{
         regression_count = $regressions.Count
         recovery_count   = $recoveries.Count
         value_drift_cnt  = $valueDrifts.Count
+        missing_count    = $missingControls.Count
         unchanged_count  = $unchanged
-        alert_required   = ($regressions.Count -gt 0)
+        alert_required   = ($regressions.Count -gt 0 -or $missingControls.Count -gt 0)
     }
     regressions      = $regressions
     recoveries       = $recoveries
     value_drifts     = $valueDrifts
+    missing_controls = $missingControls
 }
 
 if ($ReportOutputPath) {

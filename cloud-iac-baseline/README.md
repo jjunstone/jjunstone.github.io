@@ -16,7 +16,7 @@ cloud-iac-baseline/
 │   │   ├── main.tf
 │   │   ├── variables.tf
 │   │   └── outputs.tf
-│   └── security/                # Log Analytics · Key Vault (RBAC · Purge Protection) · Storage (TLS 1.2 · Public 차단)
+│   └── security/                # Log Analytics · Key Vault (RBAC · Purge Protection) · Storage (TLS 1.2 · Public 차단) · Diagnostic Settings
 │       ├── main.tf
 │       ├── variables.tf
 │       └── outputs.tf
@@ -28,8 +28,8 @@ cloud-iac-baseline/
 │       ├── outputs.tf
 │       └── backend.tf.example
 ├── policy/
-│   ├── terraform_guardrails.rego       # OPA/Conftest 보안 가드레일 5종
-│   └── terraform_guardrails_test.rego  # Rego 단위 테스트 (5건)
+│   ├── terraform_guardrails.rego       # OPA/Conftest 보안 가드레일 7종 (복수 배열·포트 범위·단독 NSG 규칙 포함)
+│   └── terraform_guardrails_test.rego  # Rego 단위 테스트 (9건)
 ├── samples/
 │   ├── plan_secure.json         # 모든 정책을 통과하는 Terraform Plan JSON 샘플
 │   └── plan_insecure.json       # SSH 22 개방 · Public Storage · 필수 태그 누락 등 위반 샘플
@@ -43,10 +43,12 @@ cloud-iac-baseline/
 
 | 규칙 ID | 차단 대상 | 목적 |
 |---|---|---|
-| `NET-001` | NSG에서 인터넷(`*` / `0.0.0.0/0` / `Internet`) 출발 `22(SSH)` 또는 `3389(RDP)` 허용 | 관리 포트 외부 노출 원천 차단 |
+| `NET-001` | NSG(인라인 및 단독 `azurerm_network_security_rule`)에서 인터넷(`*` / `0.0.0.0/0` / `Internet`) 출발 `22(SSH)`·`3389(RDP)` 허용 (단수·복수 배열·포트 범위 포함) | 관리 포트 외부 노출 및 규칙 우회 차단 |
 | `STG-001` | Storage Account `allow_nested_items_to_be_public = true` 또는 `https_traffic_only_enabled = false` | 비인가 퍼블릭 Blob 및 평문 통신 차단 |
 | `STG-002` | Storage Account `min_tls_version != "TLS1_2"` | 구버전 TLS 프로토콜 차단 |
+| `STG-003` | Storage Account `public_network_access_enabled != false` | 감사 스토리지 공용 네트워크 접근 차단 |
 | `KV-001` | Key Vault `purge_protection_enabled = false` 또는 `rbac_authorization_enabled = false` | 시크릿 영구 삭제 및 레거시 Access Policy 차단 |
+| `KV-002` | Key Vault `public_network_access_enabled != false` | 키 볼트 공용 네트워크 접근 차단 |
 | `GOV-001` | 필수 거버넌스 태그(`environment`, `owner`, `cost_center`) 누락 | 비용·책임 추적 공백 방지 |
 
 ---

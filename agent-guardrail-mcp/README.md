@@ -56,7 +56,7 @@ agent-guardrail-mcp/
 │   └── demo.py                       # 원클릭 End-to-End CLI 데모
 ├── reports/
 │   └── daily_ops_report.md           # `python -m src.report` 자동 생성 리포트 산출물
-└── tests/                            # 20건 자동화 테스트 (GitHub Actions CI 연동)
+└── tests/                            # 24건 자동화 테스트 (GitHub Actions CI 연동)
     ├── test_guardrail.py
     ├── test_compliance.py
     ├── test_analytics.py
@@ -90,7 +90,7 @@ agent-guardrail-mcp/
 ```bash
 cd agent-guardrail-mcp
 
-# 1. 전체 단위·컴플라이언스·SQL Guard·MCP 프로토콜 테스트 (20 tests)
+# 1. 전체 단위·컴플라이언스·SQL Guard·MCP 프로토콜 테스트 (24 tests)
 python -m unittest discover -s tests -v
 
 # 2. CS 가드레일 + Compliance 1차 자동 검수 + SLA Pareto 데모 실행

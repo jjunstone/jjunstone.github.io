@@ -101,15 +101,37 @@ if ($raw.PSObject.Properties['initial_ad_groups'] -and $null -ne $raw.initial_ad
 
 $auditEvents = New-Object System.Collections.ArrayList
 $summary = [ordered]@{
-    Mode               = $Mode
-    Provider           = $Provider
-    DryRun             = [bool]$DryRun
-    ReferenceUtc       = $ReferenceUtc.ToString('o')
-    Applied            = 0
-    SkippedIdempotent  = 0
-    Revoked            = 0
-    SkippedNotEligible = 0
-    Failed             = 0
+    Mode                 = $Mode
+    Provider             = $Provider
+    DryRun               = [bool]$DryRun
+    ReferenceUtc         = $ReferenceUtc.ToString('o')
+    Applied              = 0
+    SkippedIdempotent    = 0
+    SkippedActiveOverlap = 0
+    Revoked              = 0
+    SkippedNotEligible   = 0
+    Failed               = 0
+}
+
+function Test-HasOtherActiveGrant {
+    param(
+        [object[]]$AllRequests,
+        [string]$ExcludeRequestId,
+        [string]$UserId,
+        [string]$GroupName,
+        [datetime]$NowUtc
+    )
+    foreach ($other in $AllRequests) {
+        if ([string]$other.request_id -eq $ExcludeRequestId) { continue }
+        if (-not [string]::Equals([string]$other.user_id, $UserId, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+        if (-not [string]::Equals([string]$other.target_ad_group, $GroupName, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+        if ([string]$other.state -ne 'APPLIED') { continue }
+        $otherExp = [datetime]::Parse([string]$other.expires_at_utc, $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
+        if ($otherExp -gt $NowUtc) {
+            return $true
+        }
+    }
+    return $false
 }
 
 foreach ($req in $requests) {
@@ -144,33 +166,41 @@ foreach ($req in $requests) {
             }
         } catch {
             $retries++
-            if (-not $req.PSObject.Properties['retry_count']) {
-                $req | Add-Member -NotePropertyName retry_count -NotePropertyValue $retries
-            } else {
-                $req.retry_count = $retries
-            }
             $nextState = if ($retries -ge $MaxRetries) { 'DEAD_LETTER' } else { 'FAILED_RETRY' }
-            $req.state = $nextState
+            if (-not $DryRun) {
+                if (-not $req.PSObject.Properties['retry_count']) {
+                    $req | Add-Member -NotePropertyName retry_count -NotePropertyValue $retries
+                } else {
+                    $req.retry_count = $retries
+                }
+                $req.state = $nextState
+            }
             $summary.Failed++
             [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'ERROR'; from = $state; to = $nextState; error = $_.Exception.Message })
         }
         continue
     }
 
-    # Phase 2: Revoke expired APPLIED grants
+    # Phase 2: Revoke expired APPLIED grants (overlap-safe: preserve membership if another active grant exists)
     if (($Mode -eq 'RevokeExpired' -or $Mode -eq 'All') -and $state -eq 'APPLIED') {
         if ($expUtc -le $ReferenceUtc) {
             try {
-                $members = Get-GroupMembers -GroupName $group -MockGroups $mockGroups
-                if ($members.Contains($userId)) {
-                    Remove-GroupMemberSafe -GroupName $group -UserId $userId -MockGroups $mockGroups
+                if (Test-HasOtherActiveGrant -AllRequests $requests -ExcludeRequestId $reqId -UserId $userId -GroupName $group -NowUtc $ReferenceUtc) {
                     if (-not $DryRun) { $req.state = 'REVOKED' }
-                    $summary.Revoked++
-                    [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'REMOVE_AD_MEMBER'; from = 'APPLIED'; to = 'REVOKED' })
+                    $summary.SkippedActiveOverlap++
+                    [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'SKIP_ACTIVE_OVERLAP'; from = 'APPLIED'; to = 'REVOKED' })
                 } else {
-                    if (-not $DryRun) { $req.state = 'REVOKED' }
-                    $summary.SkippedIdempotent++
-                    [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'NOOP_ALREADY_REMOVED'; from = 'APPLIED'; to = 'REVOKED' })
+                    $members = Get-GroupMembers -GroupName $group -MockGroups $mockGroups
+                    if ($members.Contains($userId)) {
+                        Remove-GroupMemberSafe -GroupName $group -UserId $userId -MockGroups $mockGroups
+                        if (-not $DryRun) { $req.state = 'REVOKED' }
+                        $summary.Revoked++
+                        [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'REMOVE_AD_MEMBER'; from = 'APPLIED'; to = 'REVOKED' })
+                    } else {
+                        if (-not $DryRun) { $req.state = 'REVOKED' }
+                        $summary.SkippedIdempotent++
+                        [void]$auditEvents.Add([ordered]@{ request_id = $reqId; user_id = $userId; group = $group; action = 'NOOP_ALREADY_REMOVED'; from = 'APPLIED'; to = 'REVOKED' })
+                    }
                 }
             } catch {
                 $summary.Failed++

@@ -30,9 +30,9 @@ jjunstone.github.io/
 │   ├── Images/                 # 프로젝트 아키텍처 다이어그램 SVG 및 OG 이미지
 │   └── files/resume.html       # A4 인쇄/PDF용 경력기술서 · 이력서
 │
-├── infra-automation-kit/       # [실행 코드] 실무 패턴 익명화 PowerShell(AD SSOT · ISO Drift) · MSSQL DDL · 테스트 12건
-├── cloud-iac-baseline/         # [실행 코드] AzureRM Terraform 모듈 · OPA(Rego) 정책 게이트 · 단위 테스트
-├── agent-guardrail-mcp/        # [실행 코드] Python · SQLite 9-Table · Read-Only SQL Guard · MCP 서버 · 테스트 20건
+├── infra-automation-kit/       # [실행 코드] 실무 패턴 익명화 PowerShell(AD SSOT · ISO Drift) · MSSQL DDL · 테스트 15건
+├── cloud-iac-baseline/         # [실행 코드] AzureRM Terraform 모듈(Diagnostic Settings) · OPA 7종 정책 게이트 · 9 Rego + 5 Python 테스트
+├── agent-guardrail-mcp/        # [실행 코드] Python · SQLite 9-Table · Read-Only SQL Guard · MCP 서버 · 테스트 24건
 └── .github/workflows/          # GitHub Actions 자동 검증 워크플로우 (PowerShell · Terraform · OPA · Python)
 ```
 
@@ -44,17 +44,17 @@ jjunstone.github.io/
 
 | 패키지 | 주요 내용 | 검증 범위 |
 |---|---|---|
-| [`infra-automation-kit/`](./infra-automation-kit/README.md) | AD 5-State 멱등성 동기화, ISO 27001 전일 대비 Drift 탐지, MSSQL 3-Table·Audit DDL | PowerShell 테스트 12건 (`windows-latest` CI) |
-| [`cloud-iac-baseline/`](./cloud-iac-baseline/README.md) | AzureRM 네트워크·보안 Terraform 모듈, SSH/Public Blob/태그 차단 OPA(Rego) 게이트 | `terraform validate` · `opa test` · `conftest` (`ubuntu-latest` CI) |
-| [`agent-guardrail-mcp/`](./agent-guardrail-mcp/README.md) | 4단계 CS 가드레일, `PRAGMA query_only` 이중 SQL 방어, Compliance 1차 검수·Pareto SQL | Python/MCP 테스트 20건 (`ubuntu-latest` CI) |
+| [`infra-automation-kit/`](./infra-automation-kit/README.md) | AD 5-State 멱등성·연장 중복 회수 방지, ISO 27001 Drift·수집 누락 탐지, MSSQL 3-Table·Audit DDL | PowerShell 테스트 15건 (`windows-latest` CI) |
+| [`cloud-iac-baseline/`](./cloud-iac-baseline/README.md) | AzureRM 네트워크·보안·Diagnostic Settings Terraform 모듈, NSG 우회·공용 접근·태그 차단 OPA 7종 게이트 | `terraform validate` · `opa test` (9건) · `conftest` · Python 5건 (`ubuntu-latest` CI) |
+| [`agent-guardrail-mcp/`](./agent-guardrail-mcp/README.md) | 4단계 CS 가드레일, 리터럴 마스킹 + `PRAGMA query_only` 이중 SQL 방어, Compliance 1차 검수·Pareto SQL | Python/MCP 테스트 24건 (`ubuntu-latest` CI) |
 
 ```bash
-# 1. PowerShell 인프라 자동화 테스트 (12 tests)
+# 1. PowerShell 인프라 자동화 테스트 (15 tests)
 powershell -NoProfile -ExecutionPolicy Bypass -File ./infra-automation-kit/tests/Run-InfraTests.ps1
 
 # 2. IaC · OPA 기준선 무결성 테스트
 python -m unittest discover -s cloud-iac-baseline/tests -v
 
-# 3. MCP 가드레일 · SQL 방어 테스트 (20 tests)
+# 3. MCP 가드레일 · SQL 방어 테스트 (24 tests)
 cd agent-guardrail-mcp && python -m unittest discover -s tests -v
 ```

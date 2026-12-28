@@ -76,6 +76,42 @@ $dryReq2 = $outDry.requests | Where-Object { $_.request_id -eq 'REQ-1002' }
 $dryReq3 = $outDry.requests | Where-Object { $_.request_id -eq 'REQ-1003' }
 Assert-True ($dryReq1.state -eq 'APPROVED' -and $dryReq2.state -eq 'APPROVED' -and $dryReq3.state -eq 'APPLIED' -and (-not ($outDry.ad_groups.'GRP-USB-DLP-EXEMPT' -contains 'user.new'))) "T12: DryRun makes zero mutations to request states or AD groups"
 
+# 7. Overlapping renewal grant must NOT revoke AD membership when another active grant exists
+$tmpOverlap = Join-Path ([System.IO.Path]::GetTempPath()) "infra_kit_overlap_$([guid]::NewGuid().ToString('N')).json"
+try {
+    $overlapPayload = [ordered]@{
+        initial_ad_groups = [ordered]@{ 'GRP-USB-DLP-EXEMPT' = @('user.renewed') }
+        requests = @(
+            [ordered]@{ request_id = 'REQ-OLD'; user_id = 'user.renewed'; target_ad_group = 'GRP-USB-DLP-EXEMPT'; state = 'APPLIED'; expires_at_utc = '2026-12-01T00:00:00Z' },
+            [ordered]@{ request_id = 'REQ-EXT'; user_id = 'user.renewed'; target_ad_group = 'GRP-USB-DLP-EXEMPT'; state = 'APPLIED'; expires_at_utc = '2026-12-20T00:00:00Z' }
+        )
+    }
+    $overlapPayload | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $tmpOverlap -Encoding UTF8
+    $outOv = (& $adScript -InputPath $tmpOverlap -Mode RevokeExpired -Provider Mock -ReferenceUtc $refUtc) | ConvertFrom-Json
+    $oldReq = $outOv.requests | Where-Object { $_.request_id -eq 'REQ-OLD' }
+    $extReq = $outOv.requests | Where-Object { $_.request_id -eq 'REQ-EXT' }
+    Assert-True ($outOv.summary.SkippedActiveOverlap -eq 1 -and $outOv.summary.Revoked -eq 0 -and $oldReq.state -eq 'REVOKED' -and $extReq.state -eq 'APPLIED' -and ($outOv.ad_groups.'GRP-USB-DLP-EXEMPT' -contains 'user.renewed')) "T13: Overlapping active renewal prevents premature AD group removal"
+} finally {
+    if (Test-Path -LiteralPath $tmpOverlap) { Remove-Item -LiteralPath $tmpOverlap -Force }
+}
+
+# 8. DryRun must remain immutable even when an AD error occurs
+$outDryErr = (& $adScript -InputPath $sampleReq -Mode All -Provider Mock -ReferenceUtc $refUtc -DryRun -SimulateFailUser 'user.new') | ConvertFrom-Json
+$dryErrReq1 = $outDryErr.requests | Where-Object { $_.request_id -eq 'REQ-1001' }
+Assert-True ($outDryErr.summary.Failed -eq 1 -and $dryErrReq1.state -eq 'APPROVED') "T14: DryRun does not mutate request state on simulated AD failure"
+
+# 9. ISO missing-control detection (silent agent / collection outage)
+$tmpCurrMiss = Join-Path ([System.IO.Path]::GetTempPath()) "infra_kit_missing_$([guid]::NewGuid().ToString('N')).json"
+try {
+    $prevObj = Get-Content -LiteralPath $prevSnap -Raw -Encoding UTF8 | ConvertFrom-Json
+    $subsetChecks = @($prevObj.checks | Select-Object -Skip 1)
+    [ordered]@{ snapshot_date = '2026-12-04'; checks = $subsetChecks } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $tmpCurrMiss -Encoding UTF8
+    $missDrift = (& $isoScript -PreviousSnapshot $prevSnap -CurrentSnapshot $tmpCurrMiss) | ConvertFrom-Json
+    Assert-True ($missDrift.summary.missing_count -eq 1 -and $missDrift.summary.regression_count -eq 0 -and $missDrift.summary.alert_required -eq $true) "T15: ISO drift engine detects missing/unreported controls and raises alert"
+} finally {
+    if (Test-Path -LiteralPath $tmpCurrMiss) { Remove-Item -LiteralPath $tmpCurrMiss -Force }
+}
+
 Write-Host ""
 Write-Host "Summary: $passed passed, $failed failed"
 if ($failed -gt 0) { exit 1 }

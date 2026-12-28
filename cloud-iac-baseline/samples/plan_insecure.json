@@ -18,8 +18,28 @@
               "access": "Allow",
               "source_address_prefix": "0.0.0.0/0",
               "destination_port_range": "22"
+            },
+            {
+              "name": "AllowPortRangeBypass",
+              "direction": "Inbound",
+              "access": "Allow",
+              "source_address_prefixes": ["10.0.0.0/8", "Internet"],
+              "destination_port_ranges": ["443", "20-25"]
             }
           ]
+        }
+      }
+    },
+    {
+      "address": "module.network.azurerm_network_security_rule.rdp_standalone",
+      "type": "azurerm_network_security_rule",
+      "change": {
+        "after": {
+          "name": "AllowRdpStandalone",
+          "direction": "Inbound",
+          "access": "Allow",
+          "source_address_prefix": "*",
+          "destination_port_range": "3380-3395"
         }
       }
     },
@@ -31,6 +51,7 @@
           "https_traffic_only_enabled": false,
           "min_tls_version": "TLS1_0",
           "allow_nested_items_to_be_public": true,
+          "public_network_access_enabled": true,
           "tags": {
             "environment": "prod"
           }
@@ -44,6 +65,7 @@
         "after": {
           "purge_protection_enabled": false,
           "rbac_authorization_enabled": false,
+          "public_network_access_enabled": true,
           "tags": {
             "environment": "prod",
             "owner": "infra-security",

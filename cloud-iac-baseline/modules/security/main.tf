@@ -32,3 +32,28 @@ resource "azurerm_key_vault" "main" {
   public_network_access_enabled = false
   tags                          = var.tags
 }
+
+resource "azurerm_monitor_diagnostic_setting" "key_vault" {
+  name                       = "diag-kv-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_key_vault.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.central.id
+
+  enabled_log {
+    category = "AuditEvent"
+  }
+
+  enabled_metric {
+    category = "AllMetrics"
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "storage" {
+  name                       = "diag-st-${var.project_name}-${var.environment}"
+  target_resource_id         = azurerm_storage_account.audit.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.central.id
+
+  enabled_metric {
+    category = "AllMetrics"
+  }
+}
+
