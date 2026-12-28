@@ -613,6 +613,7 @@
     background-position:right 9px center;
   }
   .life-sort-select::-ms-expand{ display:none; }
+  .life-sort-select::picker-icon{ display:none; }
   .life-view-toggle{
     display:inline-flex;
     align-items:center;
@@ -1428,6 +1429,7 @@
     background-position:right 10px center;
   }
   .ctrl-select::-ms-expand{ display:none; }
+  .ctrl-select::picker-icon{ display:none; }
   .ctrl-select:hover{ border-color:var(--border-primary); }
 
   .search-wrap{
@@ -4376,13 +4378,27 @@
       if (currentModalIndex < currentModalList.length - 1) openModalFromList(currentModalList, currentModalIndex + 1);
     });
 
+    function fetchAllIssues(page, acc){
+      var p = page || 1;
+      var collected = acc || [];
+      return fetch(API_URL + "&page=" + p)
+        .then(function(res){
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function(data){
+          var batch = Array.isArray(data) ? data : [];
+          var merged = collected.concat(batch);
+          if (batch.length === 100 && p < 5) {
+            return fetchAllIssues(p + 1, merged);
+          }
+          return merged;
+        });
+    }
+
     updateSpaceChrome();
 
-    fetch(API_URL)
-      .then(function(res){
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    fetchAllIssues(1, [])
       .then(function(data){
         var list = Array.isArray(data) ? data : [];
         allNotes = [];
