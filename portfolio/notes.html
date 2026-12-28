@@ -310,43 +310,424 @@
     color:var(--ink-secondary);
   }
 
-  /* ── Life Blog Human Editorial Feed Cards ── */
-  .ledger-list.is-life-feed{
+  /* ── Life Blog Digital Garden Layout (Sticky Sidebar + 2-Col Magazine Grid / List) ── */
+  .life-garden{
+    display:grid;
+    grid-template-columns:258px minmax(0, 1fr);
+    gap:38px;
+    padding:34px 0 88px;
+    align-items:start;
+  }
+  .life-sidebar{
+    position:sticky;
+    top:86px;
     display:flex;
     flex-direction:column;
     gap:16px;
   }
-  .life-card{
+  .life-side-panel{
+    background:#fffdf9;
+    border:1px solid #e7ded0;
+    border-radius:14px;
+    padding:20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .life-side-head{
+    padding-bottom:14px;
+    border-bottom:1px solid #efe7da;
+  }
+  .life-side-kicker{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#a8563a;
+    margin-bottom:4px;
+  }
+  .life-side-title{
+    margin:0 0 4px;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.025em;
+    color:var(--ink-primary);
+  }
+  .life-side-sub{
+    margin:0;
+    font-size:12.5px;
+    color:var(--ink-muted);
+  }
+  .life-type-tabs{
     display:grid;
-    grid-template-columns:minmax(0, 1fr) 224px;
-    gap:24px;
+    grid-template-columns:repeat(3, 1fr);
+    gap:3px;
+    padding:3px;
+    border-radius:9px;
+    background:#f1e9dc;
+  }
+  .life-type-btn{
+    border:none;
+    background:transparent;
+    color:var(--ink-secondary);
+    padding:6px 4px;
+    border-radius:7px;
+    font-size:12.2px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .16s ease, color .16s ease;
+  }
+  .life-type-btn:hover{ color:var(--ink-primary); }
+  .life-type-btn.active{
+    background:#ffffff;
+    color:var(--clay);
+    font-weight:700;
+    box-shadow:0 1px 3px rgba(20,20,19,.08);
+  }
+  .life-nav-block{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .life-nav-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--ink-fade);
+    padding:0 8px;
+    margin:0 0 2px;
+  }
+  .life-nav-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .life-nav-btn{
+    width:100%;
+    display:flex;
     align-items:center;
-    padding:22px 26px;
+    justify-content:space-between;
+    gap:8px;
+    padding:7px 10px;
+    border:none;
+    border-radius:8px;
+    background:transparent;
+    color:var(--ink-secondary);
+    font-size:13.2px;
+    font-weight:500;
+    text-align:left;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .life-nav-btn:hover{
+    background:#f4ece0;
+    color:var(--ink-primary);
+  }
+  .life-nav-btn.active{
+    background:#f4e2d8;
+    color:#8f3c20;
+    font-weight:700;
+  }
+  .life-nav-count{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-fade);
+    font-weight:600;
+  }
+  .life-nav-btn.active .life-nav-count{
+    color:#9c4527;
+  }
+  .life-random-card{
+    background:#f4ebe0;
+    border:1px solid #e4d5c0;
+    border-radius:14px;
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .life-random-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .life-random-kicker{
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#9c4d32;
+  }
+  .life-random-refresh{
+    border:none;
+    background:rgba(255,255,255,.72);
+    color:var(--ink-secondary);
+    padding:3px 9px;
+    border-radius:var(--radius-full);
+    font-size:11.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .life-random-refresh:hover{
+    background:var(--clay);
+    color:#fffaf5;
+  }
+  .life-random-body{
+    border:none;
+    background:transparent;
+    padding:0;
+    text-align:left;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .life-random-title{
+    font-size:13.8px;
+    font-weight:700;
+    line-height:1.42;
+    color:var(--ink-primary);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .life-random-body:hover .life-random-title{ color:var(--clay); }
+  .life-random-quote{
+    font-size:12.2px;
+    line-height:1.55;
+    color:var(--ink-muted);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .life-random-meta{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:#9c6f59;
+    margin-top:2px;
+  }
+
+  /* ── Life Main Area (Toolbar + 2-Col Magazine Cards / Compact List) ── */
+  .life-main{
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .life-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px 16px;
+    flex-wrap:wrap;
+    padding-bottom:14px;
+    border-bottom:1px solid #e7ded0;
+  }
+  .life-toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .life-result-count{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-primary);
+  }
+  .life-active-chips{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .life-active-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border:none;
+    background:#f2dfd5;
+    color:#8c3c21;
+    padding:3px 10px;
+    border-radius:var(--radius-full);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .life-active-chip:hover{
+    background:var(--clay);
+    color:#fffaf5;
+  }
+  .life-toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .life-search-wrap{
+    position:relative;
+    width:220px;
+  }
+  .life-search-wrap input{
+    width:100%;
+    height:34px;
+    padding:0 32px 0 11px;
+    background:#fffdf9;
+    border:1px solid #e2d8c8;
+    border-radius:7px;
+    color:var(--ink-primary);
+    font-size:13px;
+  }
+  .life-search-wrap input::placeholder{ color:var(--ink-fade); }
+  .life-search-wrap input:focus{
+    background:#ffffff;
+    border-color:#c6a98e;
+    outline:none;
+  }
+  .life-sort-select{
+    height:34px;
+    padding:0 30px 0 11px;
+    background-color:#fffdf9;
+    border:1px solid #e2d8c8;
+    border-radius:7px;
+    color:var(--ink-primary);
+    font-size:12.8px;
+    font-weight:500;
+    line-height:1.2;
+    cursor:pointer;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%235e5d59' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 9px center;
+  }
+  .life-sort-select::-ms-expand{ display:none; }
+  .life-view-toggle{
+    display:inline-flex;
+    align-items:center;
+    padding:2px;
+    background:#efe7da;
+    border-radius:7px;
+    gap:2px;
+  }
+  .life-view-btn{
+    border:none;
+    background:transparent;
+    color:var(--ink-muted);
+    height:30px;
+    padding:0 10px;
+    border-radius:5px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .life-view-btn:hover{ color:var(--ink-primary); }
+  .life-view-btn.active{
+    background:#ffffff;
+    color:var(--ink-primary);
+    box-shadow:0 1px 2px rgba(20,20,19,.08);
+  }
+
+  /* 2-Column Magazine Grid Cards */
+  .life-cards{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .life-cards.is-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:22px;
+  }
+  .life-grid-card{
+    display:flex;
+    flex-direction:column;
     background:#ffffff;
     border:1px solid #e7ded0;
-    border-radius:12px;
+    border-radius:14px;
+    overflow:hidden;
     cursor:pointer;
-    transition:border-color .18s ease, box-shadow .2s ease, transform .18s ease;
+    transition:border-color .18s ease, box-shadow .22s ease, transform .2s ease;
   }
-  .life-card.no-thumb{
-    grid-template-columns:minmax(0, 1fr);
+  .life-grid-card:hover{
+    border-color:#c9b49a;
+    box-shadow:0 12px 28px rgba(102,68,45,.08);
+    transform:translateY(-2px);
   }
-  .life-card:hover{
-    border-color:#c9b8a1;
-    box-shadow:0 8px 24px rgba(102,68,45,.06);
-    transform:translateY(-1px);
+  .life-grid-cover{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    background:#f2e9dc;
+    border-bottom:1px solid rgba(20,20,19,.05);
   }
-  .life-card-main{
+  .life-grid-cover img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .life-grid-card:hover .life-grid-cover img{ transform:scale(1.035); }
+  .life-quote-cover{
+    width:100%;
+    height:100%;
+    padding:22px 24px;
+    background:linear-gradient(145deg, #f6ede0 0%, #efe2d1 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .life-quote-cover-mark{
+    font-family:Georgia, serif;
+    font-size:34px;
+    line-height:1;
+    color:#c6613f;
+    opacity:.65;
+  }
+  .life-quote-cover-text{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.6;
+    color:var(--ink-primary);
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .life-quote-cover-badge{
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:#9c573c;
+  }
+  .life-grid-body{
+    padding:18px 20px 20px;
     display:flex;
     flex-direction:column;
     gap:9px;
-    min-width:0;
+    flex:1;
   }
   .life-card-meta{
     display:flex;
     align-items:center;
-    gap:8px;
-    font-size:12.5px;
+    gap:7px;
+    font-size:12px;
     color:var(--ink-muted);
     flex-wrap:wrap;
   }
@@ -362,18 +743,20 @@
   }
   .life-card-title{
     margin:0;
-    font-size:18.5px;
+    font-size:17.5px;
     font-weight:700;
-    line-height:1.4;
+    line-height:1.42;
     letter-spacing:-.02em;
     color:var(--ink-primary);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
   }
   .life-card-quote{
-    margin:2px 0 0;
-    padding-left:12px;
-    border-left:2.5px solid #d9a08a;
-    font-size:14.2px;
-    line-height:1.65;
+    margin:0;
+    font-size:13.6px;
+    line-height:1.62;
     color:var(--ink-secondary);
     display:-webkit-box;
     -webkit-line-clamp:2;
@@ -382,24 +765,94 @@
   }
   .life-card-tags{
     display:flex;
-    gap:6px;
+    gap:5px;
     flex-wrap:wrap;
-    margin-top:2px;
+    margin-top:auto;
+    padding-top:6px;
   }
-  .life-card-thumb{
+
+  /* Compact List View (Inside Right Column) */
+  .life-cards.is-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .life-list-card{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 196px;
+    gap:20px;
+    align-items:center;
+    padding:18px 20px;
+    background:#ffffff;
+    border:1px solid #e7ded0;
+    border-radius:12px;
+    cursor:pointer;
+    transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .life-list-card.no-thumb{
+    grid-template-columns:minmax(0, 1fr);
+  }
+  .life-list-card:hover{
+    border-color:#c9b49a;
+    box-shadow:0 8px 20px rgba(102,68,45,.06);
+    transform:translateY(-1px);
+  }
+  .life-list-main{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-width:0;
+  }
+  .life-list-card .life-card-quote{
+    padding-left:10px;
+    border-left:2px solid #d9a08a;
+  }
+  .life-list-thumb{
     position:relative;
     width:100%;
     aspect-ratio:16 / 9;
     border-radius:8px;
     overflow:hidden;
-    background:#f2ebe0;
-    border:1px solid rgba(20,20,19,.06);
+    background:#f2e9dc;
   }
-  .life-card-thumb img{
+  .life-list-thumb img{
     width:100%; height:100%; object-fit:cover; display:block;
     transition:transform .4s cubic-bezier(.22,1,.36,1);
   }
-  .life-card:hover .life-card-thumb img{ transform:scale(1.03); }
+  .life-list-card:hover .life-list-thumb img{ transform:scale(1.03); }
+  .life-empty-box{
+    display:none;
+    padding:56px 24px;
+    text-align:center;
+    background:#f5eee3;
+    border:1px solid #e5d9c7;
+    border-radius:12px;
+    color:var(--ink-muted);
+  }
+  .life-empty-box.show{ display:block; }
+  .life-empty-box strong{
+    display:block;
+    font-size:16px;
+    color:var(--ink-primary);
+    margin-bottom:8px;
+  }
+  .life-empty-box p{
+    margin:0 auto 14px;
+    font-size:13.8px;
+    line-height:1.65;
+    max-width:42ch;
+  }
+  .life-reset-btn{
+    border:none;
+    background:var(--clay);
+    color:#fffaf5;
+    padding:7px 16px;
+    border-radius:var(--radius-full);
+    font-size:12.5px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .life-reset-btn:hover{ opacity:.9; }
 
   /* ── Life Modal Dedicated Callouts, Compact YouTube Banner & Chapter Timeline ── */
   .modal-yt-card{
@@ -1510,6 +1963,24 @@
   /* ── Responsive ── */
   @media (max-width:1100px){
     .ed-container{ padding:0 36px; }
+    .life-garden{
+      grid-template-columns:1fr;
+      gap:24px;
+      padding:24px 0 72px;
+    }
+    .life-sidebar{ position:static; }
+    .life-nav-list{
+      flex-direction:row;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .life-nav-btn{
+      width:auto;
+      padding:6px 12px;
+      background:#f5efe4;
+      border-radius:var(--radius-full);
+      font-size:12.5px;
+    }
     .featured-grid{ grid-template-columns:1fr 1fr; }
     .feat-col-center{ grid-column:1 / -1; order:-1; }
     .feat-col-left{ grid-column:span 1; }
@@ -1535,12 +2006,15 @@
     .ed-masthead-meta{ justify-content:flex-start; }
     .space-switcher{ width:100%; }
     .space-btn{ flex:1; justify-content:center; padding:8px 12px; font-size:13.5px; }
-    .life-card{
+    .life-cards.is-grid{ grid-template-columns:1fr; gap:16px; }
+    .life-list-card{
       grid-template-columns:1fr;
       gap:14px;
-      padding:18px;
+      padding:16px;
     }
-    .life-card-thumb{ order:-1; }
+    .life-list-thumb{ order:-1; }
+    .life-toolbar-right{ width:100%; }
+    .life-search-wrap{ flex:1; min-width:160px; }
     .featured-grid,
     .featured-grid.is-single,
     .featured-grid.is-pair{ grid-template-columns:1fr; gap:0; }
@@ -1692,6 +2166,86 @@
 
         <div class="ledger-more-wrap" id="toggleMoreWrap" hidden>
           <button type="button" class="ledger-more-btn" id="toggleMoreBtn">더 보기 ↓</button>
+        </div>
+      </section>
+
+      <!-- Life Blog Digital Garden Workspace (Sticky Sidebar + 2-Col Magazine Grid / List) -->
+      <section class="life-garden" id="lifeGarden" aria-label="일상 블로그 서재" hidden>
+        <aside class="life-sidebar" aria-label="일상 블로그 카테고리 및 아카이브">
+          <div class="life-side-panel">
+            <div class="life-side-head">
+              <span class="life-side-kicker">PERSONAL ARCHIVE</span>
+              <h1 class="life-side-title">일상 블로그</h1>
+              <p class="life-side-sub" id="lifeSideSub">암묵지의 기록 · 총 0편</p>
+            </div>
+
+            <div class="life-type-tabs" id="lifeTypeTabs" role="tablist" aria-label="기록 형식 필터">
+              <button type="button" class="life-type-btn active" data-type="ALL" role="tab" aria-selected="true">전체</button>
+              <button type="button" class="life-type-btn" data-type="YOUTUBE" role="tab" aria-selected="false">유튜브</button>
+              <button type="button" class="life-type-btn" data-type="NOTE" role="tab" aria-selected="false">메모</button>
+            </div>
+
+            <div class="life-nav-block">
+              <p class="life-nav-label">주제별 모아보기</p>
+              <ul class="life-nav-list" id="lifeTopicList"></ul>
+            </div>
+
+            <div class="life-nav-block" id="lifeMonthBlock">
+              <p class="life-nav-label">월별 기록</p>
+              <ul class="life-nav-list" id="lifeMonthList"></ul>
+            </div>
+          </div>
+
+          <div class="life-random-card" id="lifeRandomCard" hidden>
+            <div class="life-random-top">
+              <span class="life-random-kicker">기억 꺼내기</span>
+              <button type="button" class="life-random-refresh" id="lifeRandomRefresh">↻ 다시 뽑기</button>
+            </div>
+            <button type="button" class="life-random-body" id="lifeRandomOpen">
+              <span class="life-random-title" id="lifeRandomTitle"></span>
+              <span class="life-random-quote" id="lifeRandomQuote"></span>
+              <span class="life-random-meta" id="lifeRandomMeta"></span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="life-main">
+          <div class="life-toolbar">
+            <div class="life-toolbar-left">
+              <span class="life-result-count" id="lifeResultCount">총 0편</span>
+              <div class="life-active-chips" id="lifeActiveChips"></div>
+            </div>
+            <div class="life-toolbar-right">
+              <div class="life-search-wrap">
+                <input id="lifeSearch" type="text" placeholder="제목 · 내용 검색…" aria-label="일상 글 검색">
+                <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <select class="life-sort-select" id="lifeSortSelect" aria-label="일상 글 정렬">
+                <option value="recent">최신순</option>
+                <option value="oldest">오래된순</option>
+                <option value="title">가나다순</option>
+              </select>
+              <div class="life-view-toggle" id="lifeViewToggle" role="group" aria-label="보기 방식">
+                <button type="button" class="life-view-btn active" data-view="grid" aria-pressed="true">⊞ 카드</button>
+                <button type="button" class="life-view-btn" data-view="list" aria-pressed="false">☰ 리스트</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="life-empty-box" id="lifeEmptyBox">
+            <strong id="lifeEmptyTitle">조건에 맞는 기록이 없습니다.</strong>
+            <p id="lifeEmptyDesc">필터나 검색어를 초기화해 보세요.</p>
+            <button type="button" class="life-reset-btn" id="lifeResetBtn">필터 초기화</button>
+          </div>
+
+          <ul class="life-cards is-grid" id="lifeCards"></ul>
+
+          <div class="ledger-more-wrap" id="lifeMoreWrap" hidden>
+            <button type="button" class="ledger-more-btn" id="lifeMoreBtn">더 보기 ↓</button>
+          </div>
         </div>
       </section>
     </div>
@@ -1888,6 +2442,31 @@
     var quickTopicChips = document.getElementById("quickTopicChips");
     var ledgerHeaderRow = document.getElementById("ledgerHeaderRow");
 
+    var lifeGarden = document.getElementById("lifeGarden");
+    var lifeSideSub = document.getElementById("lifeSideSub");
+    var lifeTypeTabs = document.getElementById("lifeTypeTabs");
+    var lifeTopicList = document.getElementById("lifeTopicList");
+    var lifeMonthBlock = document.getElementById("lifeMonthBlock");
+    var lifeMonthList = document.getElementById("lifeMonthList");
+    var lifeRandomCard = document.getElementById("lifeRandomCard");
+    var lifeRandomRefresh = document.getElementById("lifeRandomRefresh");
+    var lifeRandomOpen = document.getElementById("lifeRandomOpen");
+    var lifeRandomTitle = document.getElementById("lifeRandomTitle");
+    var lifeRandomQuote = document.getElementById("lifeRandomQuote");
+    var lifeRandomMeta = document.getElementById("lifeRandomMeta");
+    var lifeResultCount = document.getElementById("lifeResultCount");
+    var lifeActiveChips = document.getElementById("lifeActiveChips");
+    var lifeSearch = document.getElementById("lifeSearch");
+    var lifeSortSelect = document.getElementById("lifeSortSelect");
+    var lifeViewToggle = document.getElementById("lifeViewToggle");
+    var lifeEmptyBox = document.getElementById("lifeEmptyBox");
+    var lifeEmptyTitle = document.getElementById("lifeEmptyTitle");
+    var lifeEmptyDesc = document.getElementById("lifeEmptyDesc");
+    var lifeResetBtn = document.getElementById("lifeResetBtn");
+    var lifeCards = document.getElementById("lifeCards");
+    var lifeMoreWrap = document.getElementById("lifeMoreWrap");
+    var lifeMoreBtn = document.getElementById("lifeMoreBtn");
+
     var loadingEl = document.getElementById("notesLoading");
     var errorEl = document.getElementById("notesError");
     var errorTitleEl = document.getElementById("notesErrorTitle");
@@ -1943,6 +2522,16 @@
     var currentModalList = [];
     var currentModalIndex = -1;
 
+    // Dedicated state for Life Blog Digital Garden
+    var lifeType = "ALL";                   // ALL | YOUTUBE | NOTE
+    var lifeTopic = "ALL";                  // ALL | topic label
+    var lifeMonth = "ALL";                  // ALL | YYYY.MM
+    var lifeSort = "recent";                // recent | oldest | title
+    var lifeView = "grid";                  // grid | list
+    var lifeLimit = PAGE_STEP;
+    var lifeFiltered = [];
+    var lifeRandomNote = null;
+
     function detectInitialSpace(){
       try {
         var params = new URLSearchParams(window.location.search);
@@ -1972,6 +2561,21 @@
     function formatDateDot(iso){
       if (!iso) return "";
       return String(iso).slice(0, 10).split("-").join(".");
+    }
+
+    function formatMonthKey(iso){
+      if (!iso) return "";
+      return String(iso).slice(0, 7).split("-").join(".");
+    }
+
+    function primaryTopicForLife(note){
+      var labels = visibleLabels(note).filter(function(l){ return !isRoutingOnlyLabel(l.name); });
+      for (var i = 0; i < labels.length; i++) {
+        var low = labels[i].name.toLowerCase();
+        if (low !== "유튜브" && low !== "youtube") return labels[i].name;
+      }
+      if (labels.length) return labels[0].name;
+      return note.youtube ? "유튜브" : "일상";
     }
 
     function extractTriggerQuote(body){
@@ -2571,6 +3175,13 @@
       }
     }
 
+    function updateSpaceCounts(){
+      var techCount = allNotes.filter(function(n){ return classifyNote(n) === "TECH"; }).length;
+      var insightCount = allNotes.length - techCount;
+      spaceCountTech.textContent = String(techCount);
+      spaceCountInsight.textContent = String(insightCount);
+    }
+
     function setActiveSpace(nextSpace, opts){
       var normalized = nextSpace === "INSIGHT" ? "INSIGHT" : "TECH";
       activeSpace = normalized;
@@ -2580,10 +3191,29 @@
       searchInput.value = "";
       spaceNotes = allNotes.filter(function(n){ return classifyNote(n) === activeSpace; });
       updateSpaceChrome();
-      updateFilterIndicators();
-      renderFeatured();
-      renderFilterPopover();
-      renderLedger();
+      updateSpaceCounts();
+
+      if (activeSpace === "INSIGHT") {
+        featuredSection.hidden = true;
+        ledgerSection.hidden = true;
+        lifeGarden.hidden = false;
+        lifeType = "ALL";
+        lifeTopic = "ALL";
+        lifeMonth = "ALL";
+        lifeLimit = PAGE_STEP;
+        lifeSearch.value = "";
+        syncLifeTypeTabs();
+        renderLifeSidebar();
+        pickRandomLifeNote(false);
+        renderLifeCards();
+      } else {
+        lifeGarden.hidden = true;
+        updateFilterIndicators();
+        renderFeatured();
+        renderFilterPopover();
+        renderLedger();
+      }
+
       if (!opts || opts.syncUrl !== false) {
         syncSpaceUrl(activeSpace);
       }
@@ -2824,21 +3454,19 @@
 
       countEl.textContent = "총 " + filteredNotes.length + "편";
       ledgerEl.innerHTML = "";
-
-      var isLife = activeSpace === "INSIGHT";
-      ledgerEl.classList.toggle("is-life-feed", isLife);
-      ledgerHeaderRow.hidden = isLife;
+      ledgerHeaderRow.hidden = false;
 
       if (!filteredNotes.length) {
         emptyEl.classList.add("show");
         toggleMoreWrap.hidden = true;
+        toggleMoreBtn.textContent = "";
         return;
       }
       emptyEl.classList.remove("show");
 
       var slice = filteredNotes.slice(0, visibleLimit);
       for (var idx = 0; idx < slice.length; idx++) {
-        ledgerEl.appendChild(isLife ? buildLifeCard(slice[idx], idx) : buildLedgerItem(slice[idx], idx));
+        ledgerEl.appendChild(buildLedgerItem(slice[idx], idx));
       }
 
       if (filteredNotes.length > PAGE_STEP) {
@@ -2854,14 +3482,249 @@
       }
     }
 
-    function buildLifeCard(note, idx){
+    function syncLifeTypeTabs(){
+      var btns = lifeTypeTabs.querySelectorAll(".life-type-btn");
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-type") === lifeType;
+        btns[i].classList.toggle("active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+    }
+
+    function syncLifeViewToggle(){
+      var btns = lifeViewToggle.querySelectorAll(".life-view-btn");
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-view") === lifeView;
+        btns[i].classList.toggle("active", on);
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+
+    function createSideNavItem(label, count, isActive, onClick){
       var li = document.createElement("li");
-      li.className = "life-card" + (note.thumbnail ? "" : " no-thumb");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "life-nav-btn" + (isActive ? " active" : "");
+      var nameSpan = document.createElement("span");
+      nameSpan.textContent = label;
+      var cntSpan = document.createElement("span");
+      cntSpan.className = "life-nav-count";
+      cntSpan.textContent = String(count);
+      btn.appendChild(nameSpan);
+      btn.appendChild(cntSpan);
+      btn.addEventListener("click", onClick);
+      li.appendChild(btn);
+      return li;
+    }
+
+    function renderLifeSidebar(){
+      lifeSideSub.textContent = "암묵지의 기록 · 총 " + spaceNotes.length + "편";
+
+      // 1. Topic list (exclude meta/routing & "유튜브" since format tab handles YouTube)
+      var topicCounts = {};
+      var monthCounts = {};
+      for (var i = 0; i < spaceNotes.length; i++) {
+        var note = spaceNotes[i];
+        var labels = visibleLabels(note);
+        for (var j = 0; j < labels.length; j++) {
+          var nm = labels[j].name;
+          var low = nm.toLowerCase();
+          if (isRoutingOnlyLabel(nm) || low === "유튜브" || low === "youtube") continue;
+          topicCounts[nm] = (topicCounts[nm] || 0) + 1;
+        }
+        var mk = formatMonthKey(note.createdAt);
+        if (mk) monthCounts[mk] = (monthCounts[mk] || 0) + 1;
+      }
+
+      var topicKeys = Object.keys(topicCounts).sort(function(a, b){ return topicCounts[b] - topicCounts[a]; });
+      lifeTopicList.innerHTML = "";
+      lifeTopicList.appendChild(createSideNavItem("전체 주제", spaceNotes.length, lifeTopic === "ALL", function(){
+        lifeTopic = "ALL";
+        lifeLimit = PAGE_STEP;
+        renderLifeSidebar();
+        renderLifeCards();
+      }));
+      for (var t = 0; t < topicKeys.length; t++) {
+        (function(key){
+          lifeTopicList.appendChild(createSideNavItem(key, topicCounts[key], lifeTopic === key, function(){
+            lifeTopic = (lifeTopic === key) ? "ALL" : key;
+            lifeLimit = PAGE_STEP;
+            renderLifeSidebar();
+            renderLifeCards();
+          }));
+        })(topicKeys[t]);
+      }
+
+      // 2. Monthly archive list
+      var monthKeys = Object.keys(monthCounts).sort(function(a, b){ return b.localeCompare(a); });
+      lifeMonthList.innerHTML = "";
+      if (!monthKeys.length) {
+        lifeMonthBlock.hidden = true;
+      } else {
+        lifeMonthBlock.hidden = false;
+        lifeMonthList.appendChild(createSideNavItem("전체 기간", spaceNotes.length, lifeMonth === "ALL", function(){
+          lifeMonth = "ALL";
+          lifeLimit = PAGE_STEP;
+          renderLifeSidebar();
+          renderLifeCards();
+        }));
+        for (var m = 0; m < monthKeys.length; m++) {
+          (function(mk){
+            lifeMonthList.appendChild(createSideNavItem(mk, monthCounts[mk], lifeMonth === mk, function(){
+              lifeMonth = (lifeMonth === mk) ? "ALL" : mk;
+              lifeLimit = PAGE_STEP;
+              renderLifeSidebar();
+              renderLifeCards();
+            }));
+          })(monthKeys[m]);
+        }
+      }
+    }
+
+    function pickRandomLifeNote(avoidCurrent){
+      if (!spaceNotes.length) {
+        lifeRandomNote = null;
+        lifeRandomCard.hidden = true;
+        return;
+      }
+      var pool = spaceNotes;
+      if (avoidCurrent && lifeRandomNote && spaceNotes.length > 1) {
+        pool = spaceNotes.filter(function(n){ return n.number !== lifeRandomNote.number; });
+      }
+      lifeRandomNote = pool[Math.floor(Math.random() * pool.length)];
+      lifeRandomTitle.textContent = cleanTitleText(lifeRandomNote.title);
+      lifeRandomQuote.textContent = extractTriggerQuote(lifeRandomNote.body);
+      lifeRandomMeta.textContent = primaryTopicForLife(lifeRandomNote) + " · " + formatDateShort(lifeRandomNote.createdAt);
+      lifeRandomCard.hidden = false;
+    }
+
+    function renderLifeActiveChips(query){
+      lifeActiveChips.innerHTML = "";
+      function addChip(label, onClear){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "life-active-chip";
+        btn.textContent = label + " ×";
+        btn.addEventListener("click", onClear);
+        lifeActiveChips.appendChild(btn);
+      }
+      if (lifeType === "YOUTUBE") {
+        addChip("유튜브", function(){ lifeType = "ALL"; lifeLimit = PAGE_STEP; syncLifeTypeTabs(); renderLifeCards(); });
+      } else if (lifeType === "NOTE") {
+        addChip("메모", function(){ lifeType = "ALL"; lifeLimit = PAGE_STEP; syncLifeTypeTabs(); renderLifeCards(); });
+      }
+      if (lifeTopic !== "ALL") {
+        addChip("#" + lifeTopic, function(){ lifeTopic = "ALL"; lifeLimit = PAGE_STEP; renderLifeSidebar(); renderLifeCards(); });
+      }
+      if (lifeMonth !== "ALL") {
+        addChip(lifeMonth, function(){ lifeMonth = "ALL"; lifeLimit = PAGE_STEP; renderLifeSidebar(); renderLifeCards(); });
+      }
+      if (query) {
+        addChip("검색: " + query, function(){ lifeSearch.value = ""; lifeLimit = PAGE_STEP; renderLifeCards(); });
+      }
+    }
+
+    function renderLifeCards(){
+      var q = lifeSearch.value.trim().toLowerCase();
+      lifeFiltered = [];
+
+      for (var i = 0; i < spaceNotes.length; i++) {
+        var n = spaceNotes[i];
+        if (lifeType === "YOUTUBE" && !n.youtube) continue;
+        if (lifeType === "NOTE" && n.youtube) continue;
+        if (lifeTopic !== "ALL") {
+          var hasTopic = visibleLabels(n).some(function(l){ return l.name === lifeTopic; });
+          if (!hasTopic) continue;
+        }
+        if (lifeMonth !== "ALL" && formatMonthKey(n.createdAt) !== lifeMonth) continue;
+        if (q) {
+          var lbls = visibleLabels(n).map(function(l){ return l.name; }).join(" ");
+          var hay = (n.title + " " + n.body + " " + lbls).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        lifeFiltered.push(n);
+      }
+
+      if (lifeSort === "oldest") {
+        lifeFiltered.sort(function(a, b){ return new Date(a.createdAt) - new Date(b.createdAt); });
+      } else if (lifeSort === "title") {
+        lifeFiltered.sort(function(a, b){ return cleanTitleText(a.title).localeCompare(cleanTitleText(b.title), "ko"); });
+      } else {
+        lifeFiltered.sort(function(a, b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+      }
+
+      lifeResultCount.textContent = "총 " + lifeFiltered.length + "편";
+      renderLifeActiveChips(lifeSearch.value.trim());
+      lifeCards.innerHTML = "";
+      lifeCards.classList.toggle("is-grid", lifeView === "grid");
+      lifeCards.classList.toggle("is-list", lifeView === "list");
+
+      if (!lifeFiltered.length) {
+        lifeEmptyBox.classList.add("show");
+        if (!spaceNotes.length) {
+          lifeEmptyTitle.textContent = "아직 첫 번째 일상 기록을 기다리고 있습니다.";
+          lifeEmptyDesc.textContent = "유튜브를 보며 스친 생각과 일상의 짧은 단상들이 이곳에 차곡차곡 쌓입니다.";
+          lifeResetBtn.hidden = true;
+        } else {
+          lifeEmptyTitle.textContent = "조건에 맞는 기록이 없습니다.";
+          lifeEmptyDesc.textContent = "선택한 주제·월별 필터나 검색어를 초기화해 보세요.";
+          lifeResetBtn.hidden = false;
+        }
+        lifeMoreWrap.hidden = true;
+        lifeMoreBtn.textContent = "";
+        return;
+      }
+
+      lifeEmptyBox.classList.remove("show");
+      var slice = lifeFiltered.slice(0, lifeLimit);
+      for (var idx = 0; idx < slice.length; idx++) {
+        lifeCards.appendChild(lifeView === "list" ? buildLifeListCard(slice[idx], idx) : buildLifeGridCard(slice[idx], idx));
+      }
+
+      if (lifeFiltered.length > PAGE_STEP) {
+        lifeMoreWrap.hidden = false;
+        if (lifeLimit < lifeFiltered.length) {
+          lifeMoreBtn.textContent = "더 보기 ↓ (" + (lifeFiltered.length - lifeLimit) + "편)";
+        } else {
+          lifeMoreBtn.textContent = "접기 ↑";
+        }
+      } else {
+        lifeMoreWrap.hidden = true;
+        lifeMoreBtn.textContent = "";
+      }
+    }
+
+    function buildLifeGridCard(note, idx){
+      var li = document.createElement("li");
+      li.className = "life-grid-card";
       li.tabIndex = 0;
       li.setAttribute("role", "button");
 
-      var main = document.createElement("div");
-      main.className = "life-card-main";
+      var cover = document.createElement("div");
+      cover.className = "life-grid-cover";
+      if (note.thumbnail) {
+        var img = document.createElement("img");
+        img.src = note.thumbnail;
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        applySmartImageFallback(img, note, function(){
+          cover.innerHTML = "";
+          cover.appendChild(buildLifeQuoteCover(note));
+        });
+        cover.appendChild(img);
+        if (note.youtube) {
+          var ytBadge = document.createElement("span");
+          ytBadge.className = "feat-yt-badge";
+          ytBadge.innerHTML = '<span class="feat-yt-dot"></span>YOUTUBE';
+          cover.appendChild(ytBadge);
+        }
+      } else {
+        cover.appendChild(buildLifeQuoteCover(note));
+      }
+
+      var body = document.createElement("div");
+      body.className = "life-grid-body";
 
       var meta = document.createElement("div");
       meta.className = "life-card-meta";
@@ -2869,7 +3732,95 @@
       dot.className = "life-card-dot";
       var cat = document.createElement("span");
       cat.className = "life-card-cat";
-      cat.textContent = primaryCategory(note);
+      cat.textContent = primaryTopicForLife(note);
+      var sep = document.createElement("span");
+      sep.textContent = "·";
+      var dt = document.createElement("span");
+      dt.className = "life-card-date";
+      dt.textContent = formatDateShort(note.createdAt);
+      meta.appendChild(dot);
+      meta.appendChild(cat);
+      meta.appendChild(sep);
+      meta.appendChild(dt);
+
+      var title = document.createElement("h3");
+      title.className = "life-card-title";
+      title.textContent = cleanTitleText(note.title);
+
+      var quote = document.createElement("p");
+      quote.className = "life-card-quote";
+      quote.textContent = extractTriggerQuote(note.body);
+
+      body.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(quote);
+
+      var noteVisLabels = visibleLabels(note).filter(function(l){
+        var low = l.name.toLowerCase();
+        return !isRoutingOnlyLabel(l.name) && low !== "유튜브" && low !== "youtube";
+      });
+      if (noteVisLabels.length) {
+        var tags = document.createElement("div");
+        tags.className = "life-card-tags";
+        for (var t = 0; t < Math.min(noteVisLabels.length, 4); t++) {
+          var tag = document.createElement("span");
+          tag.className = "ed-tag";
+          tag.textContent = "#" + noteVisLabels[t].name;
+          tags.appendChild(tag);
+        }
+        body.appendChild(tags);
+      }
+
+      li.appendChild(cover);
+      li.appendChild(body);
+
+      function openCard(){
+        openModalFromList(lifeFiltered, idx);
+      }
+      li.addEventListener("click", openCard);
+      li.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+      return li;
+    }
+
+    function buildLifeQuoteCover(note){
+      var box = document.createElement("div");
+      box.className = "life-quote-cover";
+      var mark = document.createElement("span");
+      mark.className = "life-quote-cover-mark";
+      mark.textContent = "“";
+      var text = document.createElement("p");
+      text.className = "life-quote-cover-text";
+      text.textContent = extractTriggerQuote(note.body);
+      var badge = document.createElement("span");
+      badge.className = "life-quote-cover-badge";
+      badge.textContent = "PERSONAL NOTE · #" + note.number;
+      box.appendChild(mark);
+      box.appendChild(text);
+      box.appendChild(badge);
+      return box;
+    }
+
+    function buildLifeListCard(note, idx){
+      var li = document.createElement("li");
+      li.className = "life-list-card" + (note.thumbnail ? "" : " no-thumb");
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+
+      var main = document.createElement("div");
+      main.className = "life-list-main";
+
+      var meta = document.createElement("div");
+      meta.className = "life-card-meta";
+      var dot = document.createElement("span");
+      dot.className = "life-card-dot";
+      var cat = document.createElement("span");
+      cat.className = "life-card-cat";
+      cat.textContent = primaryTopicForLife(note);
       var sep = document.createElement("span");
       sep.textContent = "·";
       var dt = document.createElement("span");
@@ -2892,11 +3843,14 @@
       main.appendChild(title);
       main.appendChild(quote);
 
-      var noteVisLabels = visibleLabels(note).filter(function(l){ return !isRoutingOnlyLabel(l.name); });
+      var noteVisLabels = visibleLabels(note).filter(function(l){
+        var low = l.name.toLowerCase();
+        return !isRoutingOnlyLabel(l.name) && low !== "유튜브" && low !== "youtube";
+      });
       if (noteVisLabels.length) {
         var tags = document.createElement("div");
         tags.className = "life-card-tags";
-        for (var t = 0; t < noteVisLabels.length; t++) {
+        for (var t = 0; t < Math.min(noteVisLabels.length, 4); t++) {
           var tag = document.createElement("span");
           tag.className = "ed-tag";
           tag.textContent = "#" + noteVisLabels[t].name;
@@ -2909,7 +3863,7 @@
 
       if (note.thumbnail) {
         var thumbWrap = document.createElement("div");
-        thumbWrap.className = "life-card-thumb";
+        thumbWrap.className = "life-list-thumb";
         var img = document.createElement("img");
         img.src = note.thumbnail;
         img.alt = "";
@@ -2930,7 +3884,7 @@
       }
 
       function openCard(){
-        openModalFromList(filteredNotes, idx);
+        openModalFromList(lifeFiltered, idx);
       }
       li.addEventListener("click", openCard);
       li.addEventListener("keydown", function(e){
@@ -3345,6 +4299,63 @@
         visibleLimit = PAGE_STEP;
       }
       renderLedger();
+    });
+
+    lifeTypeTabs.addEventListener("click", function(e){
+      var btn = e.target.closest(".life-type-btn");
+      if (!btn) return;
+      lifeType = btn.getAttribute("data-type") || "ALL";
+      lifeLimit = PAGE_STEP;
+      syncLifeTypeTabs();
+      renderLifeCards();
+    });
+
+    lifeSearch.addEventListener("input", function(){
+      lifeLimit = PAGE_STEP;
+      renderLifeCards();
+    });
+
+    lifeSortSelect.addEventListener("change", function(){
+      lifeSort = lifeSortSelect.value;
+      renderLifeCards();
+    });
+
+    lifeViewToggle.addEventListener("click", function(e){
+      var btn = e.target.closest(".life-view-btn");
+      if (!btn) return;
+      lifeView = btn.getAttribute("data-view") || "grid";
+      syncLifeViewToggle();
+      renderLifeCards();
+    });
+
+    lifeRandomRefresh.addEventListener("click", function(){
+      pickRandomLifeNote(true);
+    });
+
+    lifeRandomOpen.addEventListener("click", function(){
+      if (!lifeRandomNote) return;
+      var idx = spaceNotes.indexOf(lifeRandomNote);
+      openModalFromList(spaceNotes, idx >= 0 ? idx : 0);
+    });
+
+    lifeResetBtn.addEventListener("click", function(){
+      lifeType = "ALL";
+      lifeTopic = "ALL";
+      lifeMonth = "ALL";
+      lifeSearch.value = "";
+      lifeLimit = PAGE_STEP;
+      syncLifeTypeTabs();
+      renderLifeSidebar();
+      renderLifeCards();
+    });
+
+    lifeMoreBtn.addEventListener("click", function(){
+      if (lifeLimit < lifeFiltered.length) {
+        lifeLimit = Math.min(lifeFiltered.length, lifeLimit + PAGE_STEP);
+      } else {
+        lifeLimit = PAGE_STEP;
+      }
+      renderLifeCards();
     });
 
     modalCloseBtn.addEventListener("click", closeModal);
