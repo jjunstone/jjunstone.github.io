@@ -401,7 +401,139 @@
   }
   .life-card:hover .life-card-thumb img{ transform:scale(1.03); }
 
-  /* ── Life Modal Dedicated Callouts (AI Perspective & Raw Memo) ── */
+  /* ── Life Modal Dedicated Callouts, Compact YouTube Banner & Chapter Timeline ── */
+  .modal-yt-card{
+    display:grid;
+    grid-template-columns:228px minmax(0, 1fr);
+    gap:18px;
+    align-items:center;
+    padding:14px;
+    margin-bottom:24px;
+    border-radius:10px;
+    background:#f4efe6;
+    border:1px solid #e4d9c8;
+    text-decoration:none;
+    color:inherit;
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .modal-yt-card:hover{
+    border-color:#c6a98e;
+    background:#efe8dc;
+  }
+  .modal-yt-thumb{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    border-radius:7px;
+    overflow:hidden;
+    background:#1f1e1d;
+  }
+  .modal-yt-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .modal-yt-meta{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:0;
+  }
+  .modal-yt-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:#9c4d32;
+  }
+  .modal-yt-title{
+    margin:0;
+    font-size:15.5px;
+    font-weight:700;
+    line-height:1.42;
+    color:var(--ink-primary);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .modal-yt-sub{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    color:var(--ink-muted);
+    margin-top:2px;
+  }
+  .modal-yt-cta{
+    font-weight:700;
+    color:var(--clay);
+  }
+  .ed-sec-kicker{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--clay);
+    margin:30px 0 4px;
+  }
+  .ed-sec-kicker + h2{
+    margin-top:0 !important;
+  }
+  .md-ai-callout .ed-sec-kicker{
+    margin-top:0;
+  }
+  .chapter-list{
+    list-style:none !important;
+    padding-left:0 !important;
+    margin:14px 0 22px !important;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .chapter-item{
+    display:grid;
+    grid-template-columns:68px minmax(0, 1fr);
+    gap:14px;
+    align-items:baseline;
+    padding:13px 16px;
+    background:#ffffff;
+    border:1px solid var(--border-hairline);
+    border-radius:8px;
+    margin-bottom:0 !important;
+  }
+  .chapter-ts{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:3px 8px;
+    border-radius:5px;
+    background:#f4e6df;
+    color:#9b4528 !important;
+    font-family:var(--font-mono);
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none !important;
+    white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .chapter-ts:hover{
+    background:var(--clay);
+    color:#fffaf5 !important;
+  }
+  .chapter-body{
+    font-size:14.6px;
+    line-height:1.72;
+    color:var(--ink-secondary);
+  }
+  .chapter-body strong{
+    color:var(--ink-primary);
+  }
   .md-ai-callout{
     margin:26px 0 22px;
     padding:20px 22px 14px;
@@ -417,6 +549,62 @@
     font-size:17.5px !important;
   }
   .md-ai-callout ul{ margin-bottom:4px; }
+  .why-track-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+    margin:14px 0 24px;
+  }
+  .why-track-card{
+    background:#ffffff;
+    border:1px solid var(--border-hairline);
+    border-radius:8px;
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .why-track-card.is-life{
+    background:#faf4ea;
+    border-color:#e4d6c2;
+  }
+  .why-track-badge{
+    display:inline-flex;
+    align-self:flex-start;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    padding:2px 8px;
+    border-radius:var(--radius-full);
+    background:var(--bg-pill);
+    color:var(--ink-primary);
+  }
+  .why-track-card.is-life .why-track-badge{
+    background:#ebd5c9;
+    color:#8c3f24;
+  }
+  .why-track-card b{
+    font-size:15px;
+    color:var(--ink-primary);
+  }
+  .why-track-card p{
+    margin:0;
+    font-size:13px;
+    line-height:1.62;
+    color:var(--ink-secondary);
+  }
+  .why-arch-note{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:8px;
+    background:var(--bg-subtle);
+    border:1px solid var(--border-hairline);
+    font-size:13px;
+    line-height:1.68;
+    color:var(--ink-secondary);
+  }
+  .why-arch-note strong{ color:var(--ink-primary); }
   .md-raw-memo{
     margin-top:22px;
     padding-top:4px;
@@ -1373,7 +1561,11 @@
     .col-cat{ grid-column:1 / 2; font-size:12px; color:var(--ink-muted); }
     .col-date{ grid-column:2 / 3; text-align:right; font-size:12px; }
     .expand-grid{ grid-template-columns:1fr; gap:20px; }
-    .why-flow-grid{ grid-template-columns:1fr; }
+    .why-flow-grid,
+    .why-track-grid{ grid-template-columns:1fr; }
+    .modal-yt-card{ grid-template-columns:1fr; gap:12px; }
+    .chapter-item{ grid-template-columns:1fr; gap:6px; padding:12px 14px; }
+    .chapter-ts{ width:fit-content; }
     .slate-cards{ width:100%; }
     .slate-action-card{ flex:1 1 200px; }
     .search-wrap{ width:100%; }
@@ -1433,7 +1625,7 @@
       </nav>
 
       <!-- Featured 3-Column Asymmetrical Newspaper Grid -->
-      <section class="featured-section" aria-label="최신 아티클 하이라이트">
+      <section class="featured-section" id="featuredSection" aria-label="최신 아티클 하이라이트">
         <div class="ed-loading-bar" id="notesLoading">기록을 불러오는 중입니다…</div>
         <div class="ed-state-box" id="notesError">
           <strong id="notesErrorTitle">글을 불러오지 못했습니다.</strong>
@@ -1563,29 +1755,49 @@
         <div class="why-quote-box">Things I don't want to forget.</div>
 
         <div class="markdown-body">
-          <h3>자료가 쌓이는 방식 (GitHub Issues 기반)</h3>
+          <h3>두 공간의 운영 방식</h3>
+        </div>
+        <div class="why-track-grid">
+          <div class="why-track-card">
+            <span class="why-track-badge">TECH BLOG</span>
+            <b>기술 블로그 · 직접 쓰는 기술 리딩 노트</b>
+            <p>실무 트러블슈팅, 공식 문서, 엔지니어링 블로그를 직접 읽고 핵심 아키텍처와 트레이드오프를 Markdown으로 정리해 기록합니다.</p>
+          </div>
+          <div class="why-track-card is-life">
+            <span class="why-track-badge">LIFE BLOG</span>
+            <b>일상 블로그 · 모바일 1-Tap 자동 브리핑</b>
+            <p>유튜브를 보거나 일상에서 떠오른 생각을 핸드폰 공유 버튼으로 바로 보내면, GitHub Actions와 Gemini가 영상 전체를 분석해 챕터·개념표·확장 관점까지 정리합니다.</p>
+          </div>
+        </div>
+
+        <div class="markdown-body">
+          <h3>자료가 쌓이는 4단계 파이프라인</h3>
         </div>
         <div class="why-flow-grid">
           <div class="why-flow-card">
-            <span class="why-flow-num">01 / COLLECT</span>
-            <b>수집</b>
-            <span>기술 블로그, 공식 문서, 아키텍처 사례, 일상 인사이트를 모읍니다.</span>
+            <span class="why-flow-num">01 / CAPTURE</span>
+            <b>수집 · 10초 입력</b>
+            <span>PC에서 기술 노트를 작성하거나, 모바일에서 유튜브 URL과 짧은 생각만 공유(HTTP Shortcuts → GitHub Issues API)로 전송합니다.</span>
           </div>
           <div class="why-flow-card">
-            <span class="why-flow-num">02 / ORGANIZE</span>
-            <b>정리</b>
-            <span>핵심 내용을 이해하고 제목과 분야별 키워드로 구조화합니다.</span>
+            <span class="why-flow-num">02 / ENRICH</span>
+            <b>구조화 · 자동 브리핑</b>
+            <span>일상 메모가 등록되면 GitHub Actions가 자동 실행되어 Gemini가 영상 전체를 시청·분석하고 타임스탬프 챕터, 핵심 개념 표, 반론·확장 관점을 구조화합니다.</span>
           </div>
           <div class="why-flow-card">
             <span class="why-flow-num">03 / STORE</span>
-            <b>저장</b>
-            <span>GitHub Issue와 Label로 기록해 이력과 함께 영구 보관합니다.</span>
+            <b>저장 · 이력 보존</b>
+            <span>모든 기록은 별도 DB 없이 GitHub Issues와 Label(`thoughts`, 분야 라벨)로 영구 저장되며, 수정 전 초안까지 GitHub 편집 이력으로 남습니다.</span>
           </div>
           <div class="why-flow-card">
             <span class="why-flow-num">04 / PUBLISH</span>
-            <b>열람</b>
-            <span>이 아카이브가 GitHub Issues API를 직접 읽어 검색·필터·열람을 제공합니다.</span>
+            <b>열람 · 서버리스 렌더링</b>
+            <span>이 정적 페이지가 GitHub Issues API를 직접 읽어 기술/일상 공간을 자동 분리하고 검색·카테고리 필터·챕터 점프 열람을 제공합니다.</span>
           </div>
+        </div>
+
+        <div class="why-arch-note">
+          <strong>서버비 0원 · Headless CMS 구조:</strong> GitHub Issues를 저장소 겸 편집기로, GitHub Actions를 비동기 정리 워커로, GitHub Pages를 프론트엔드로 연결해 별도 백엔드 운영 부담 없이 오래 유지할 수 있게 설계했습니다.
         </div>
       </div>
     </div>
@@ -1606,6 +1818,19 @@
         </div>
       </div>
       <div class="modal-scroll" id="modalScroll">
+        <a class="modal-yt-card" id="modalYtCard" href="#" target="_blank" rel="noopener" hidden>
+          <div class="modal-yt-thumb">
+            <img id="modalYtImg" src="" alt="">
+          </div>
+          <div class="modal-yt-meta">
+            <span class="modal-yt-kicker"><span class="feat-yt-dot"></span>YOUTUBE BRIEFING</span>
+            <p class="modal-yt-title" id="modalYtTitle"></p>
+            <div class="modal-yt-sub">
+              <span id="modalYtChannel"></span>
+              <span class="modal-yt-cta">▶ 원본 영상 보기 ↗</span>
+            </div>
+          </div>
+        </a>
         <div class="modal-thumb" id="modalThumb" hidden>
           <a class="modal-thumb-link" id="modalThumbLink" href="#" target="_blank" rel="noopener">
             <img id="modalThumbImg" src="" alt="">
@@ -1667,6 +1892,7 @@
     var errorEl = document.getElementById("notesError");
     var errorTitleEl = document.getElementById("notesErrorTitle");
     var errorMsgEl = document.getElementById("notesErrorMsg");
+    var featuredSection = document.getElementById("featuredSection");
     var featuredGrid = document.getElementById("featuredGrid");
 
     var countEl = document.getElementById("notesCount");
@@ -1684,6 +1910,10 @@
     var modal = document.getElementById("articleModal");
     var modalIssueNum = document.getElementById("modalIssueNum");
     var modalDate = document.getElementById("modalDate");
+    var modalYtCard = document.getElementById("modalYtCard");
+    var modalYtImg = document.getElementById("modalYtImg");
+    var modalYtTitle = document.getElementById("modalYtTitle");
+    var modalYtChannel = document.getElementById("modalYtChannel");
     var modalThumb = document.getElementById("modalThumb");
     var modalThumbLink = document.getElementById("modalThumbLink");
     var modalThumbImg = document.getElementById("modalThumbImg");
@@ -1746,13 +1976,22 @@
 
     function extractTriggerQuote(body){
       var s = String(body || "");
-      var m = s.match(/^>\s*\*\*한\s*줄\s*트리거:\*\*\s*(.+)$/m);
+      var m = s.match(/^>\s*\*\*(?:핵심\s*메모|한\s*줄\s*트리거):\*\*\s*(.+)$/m);
       if (m && m[1]) return m[1].replace(/\*\*|__|`/g, "").trim();
       var thoughtMatch = s.match(/##\s*💭?\s*나의\s*생각[\r\n]+([\s\S]*?)(?:\n##\s|$)/);
       if (thoughtMatch && thoughtMatch[1]) {
         return plainExcerpt(thoughtMatch[1], 130);
       }
       return plainExcerpt(s, 130);
+    }
+
+    function extractYoutubeSourceMeta(body){
+      var s = String(body || "");
+      var m = s.match(/[-*]\s*\*\*(?:원본\s*영상|Source):\*\*\s*\[((?:[^\[\]]|\[[^\]]*\])+)\]\((https?:\/\/[^\s)]+)\)(?:\s*(?:·|\()\s*`([^`]+)`\)?)?/);
+      if (m) {
+        return { title: m[1].trim(), url: m[2].trim(), channel: (m[3] || "").trim() };
+      }
+      return null;
     }
 
     function isHiddenMetaLabel(name){
@@ -1889,7 +2128,7 @@
       });
 
       var linkSlots = [];
-      masked = masked.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function(_, label, url){
+      masked = masked.replace(/\[((?:[^\[\]]|\[[^\]]*\])+)\]\((https?:\/\/[^\s)]+)\)/g, function(_, label, url){
         var idx = linkSlots.length;
         linkSlots.push('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(label) + "</a>");
         return "\u0000LINK" + idx + "\u0000";
@@ -2358,6 +2597,7 @@
       featuredGrid.classList.remove("is-single", "is-pair");
 
       if (!spaceNotes.length) {
+        featuredSection.hidden = false;
         featuredGrid.hidden = true;
         spaceEmpty.classList.add("show");
         ledgerSection.hidden = true;
@@ -2366,6 +2606,15 @@
 
       spaceEmpty.classList.remove("show");
       ledgerSection.hidden = false;
+
+      // Avoid duplicating the exact same 1-3 articles in both Featured and Feed when a space is still small.
+      if (spaceNotes.length < 4) {
+        featuredGrid.hidden = true;
+        featuredSection.hidden = true;
+        return;
+      }
+
+      featuredSection.hidden = false;
       featuredGrid.hidden = false;
 
       // Pick a sector-balanced sequence inside the active space only.
@@ -2855,36 +3104,53 @@
       modalGithubLink.href = n.url;
 
       if (n.youtube) {
+        var ytMeta = extractYoutubeSourceMeta(n.body);
         modalYoutubeLink.href = n.youtube.url;
         modalYoutubeLink.hidden = false;
-      } else {
-        modalYoutubeLink.href = "#";
-        modalYoutubeLink.hidden = true;
-      }
 
-      if (n.thumbnail) {
-        modalThumbImg.onload = function(){
-          if (n.youtube && modalThumbImg.src.indexOf("maxresdefault.jpg") !== -1 && modalThumbImg.naturalWidth <= 120) {
-            modalThumbImg.src = n.youtube.thumbFallback;
+        modalYtCard.href = n.youtube.url;
+        modalYtTitle.textContent = (ytMeta && ytMeta.title) ? ytMeta.title : cleanTitleText(n.title);
+        modalYtChannel.textContent = (ytMeta && ytMeta.channel) ? ytMeta.channel : "YouTube";
+        modalYtImg.onload = function(){
+          if (modalYtImg.src.indexOf("maxresdefault.jpg") !== -1 && modalYtImg.naturalWidth <= 120) {
+            modalYtImg.src = n.youtube.thumbFallback;
           }
         };
-        modalThumbImg.onerror = function(){
-          if (n.youtube && modalThumbImg.src !== n.youtube.thumbFallback) {
-            modalThumbImg.src = n.youtube.thumbFallback;
-          } else {
-            modalThumb.hidden = true;
+        modalYtImg.onerror = function(){
+          if (modalYtImg.src !== n.youtube.thumbFallback) {
+            modalYtImg.src = n.youtube.thumbFallback;
           }
         };
-        modalThumbImg.src = n.thumbnail;
-        modalThumbLink.href = n.youtube ? n.youtube.url : n.url;
-        modalThumbYtPill.hidden = !n.youtube;
-        modalThumb.hidden = false;
-      } else {
+        modalYtImg.src = n.thumbnail || n.youtube.thumbMax;
+        modalYtCard.hidden = false;
+
         modalThumbImg.onload = null;
         modalThumbImg.onerror = null;
         modalThumbImg.src = "";
         modalThumbYtPill.hidden = true;
         modalThumb.hidden = true;
+      } else {
+        modalYoutubeLink.href = "#";
+        modalYoutubeLink.hidden = true;
+        modalYtCard.hidden = true;
+        modalYtImg.onload = null;
+        modalYtImg.onerror = null;
+        modalYtImg.src = "";
+
+        if (n.thumbnail) {
+          modalThumbImg.onload = null;
+          modalThumbImg.onerror = function(){ modalThumb.hidden = true; };
+          modalThumbImg.src = n.thumbnail;
+          modalThumbLink.href = n.url;
+          modalThumbYtPill.hidden = true;
+          modalThumb.hidden = false;
+        } else {
+          modalThumbImg.onload = null;
+          modalThumbImg.onerror = null;
+          modalThumbImg.src = "";
+          modalThumbYtPill.hidden = true;
+          modalThumb.hidden = true;
+        }
       }
 
       modalTags.innerHTML = "";
@@ -2897,7 +3163,7 @@
       }
 
       modalBody.innerHTML = renderSafeMarkdown(n.body);
-      enhanceLifeModalContent(modalBody);
+      enhanceLifeModalContent(modalBody, n);
       prevNoteBtn.disabled = idx <= 0;
       nextNoteBtn.disabled = idx >= list.length - 1;
 
@@ -2906,18 +3172,93 @@
       modalScroll.scrollTop = 0;
     }
 
-    function enhanceLifeModalContent(root){
+    function enhanceLifeModalContent(root, note){
       if (!root || !root.children) return;
+      var sectionDefs = [
+        { match: /나의\s*생각/, kicker: "01 · MY NOTE", clean: "나의 생각" },
+        { match: /영상\s*핵심\s*흐름|원본\s*&\s*핵심\s*요약/, kicker: "02 · VIDEO BRIEFING", clean: "영상 핵심 흐름", isVideo: true },
+        { match: /핵심\s*개념\s*정리/, kicker: "03 · KEY CONCEPTS", clean: "핵심 개념 정리" },
+        { match: /더\s*생각해\s*볼\s*관점|AI의\s*확장\s*관점/, kicker: "04 · PERSPECTIVE", clean: "더 생각해 볼 관점", isCallout: true }
+      ];
+
       var nodes = Array.prototype.slice.call(root.children);
       for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i];
-        if (el.tagName === "H2" && el.textContent.indexOf("AI의 확장 관점") !== -1) {
-          var box = document.createElement("div");
-          box.className = "md-ai-callout";
-          el.parentNode.insertBefore(box, el);
-          box.appendChild(el);
-          while (box.nextElementSibling && box.nextElementSibling.tagName !== "H2" && box.nextElementSibling.tagName !== "HR") {
-            box.appendChild(box.nextElementSibling);
+        if (el.tagName === "H2") {
+          var rawText = el.textContent.trim();
+          var matched = null;
+          for (var s = 0; s < sectionDefs.length; s++) {
+            if (sectionDefs[s].match.test(rawText)) {
+              matched = sectionDefs[s];
+              break;
+            }
+          }
+          if (!matched) continue;
+
+          el.textContent = matched.clean;
+          var kicker = document.createElement("span");
+          kicker.className = "ed-sec-kicker";
+          kicker.textContent = matched.kicker;
+
+          if (matched.isCallout) {
+            var box = document.createElement("div");
+            box.className = "md-ai-callout";
+            el.parentNode.insertBefore(box, el);
+            box.appendChild(kicker);
+            box.appendChild(el);
+            while (box.nextElementSibling && box.nextElementSibling.tagName !== "H2" && box.nextElementSibling.tagName !== "HR") {
+              box.appendChild(box.nextElementSibling);
+            }
+          } else {
+            el.parentNode.insertBefore(kicker, el);
+          }
+
+          if (matched.isVideo) {
+            var sib = el.nextElementSibling;
+            while (sib && sib.tagName !== "H2" && sib.tagName !== "HR" && !sib.classList.contains("ed-sec-kicker")) {
+              if (sib.tagName === "UL") {
+                var items = Array.prototype.slice.call(sib.children);
+                var hasChapters = false;
+                for (var liIdx = 0; liIdx < items.length; liIdx++) {
+                  var li = items[liIdx];
+                  var txt = li.textContent.trim();
+                  if (note && note.youtube && /^(?:원본\s*영상|Source):/i.test(txt)) {
+                    li.remove();
+                    continue;
+                  }
+                  var firstLink = li.querySelector("a[href*='youtube.com/watch']");
+                  if (firstLink && /^\d{1,2}:\d{2}(?::\d{2})?$/.test(firstLink.textContent.trim())) {
+                    hasChapters = true;
+                    var tsClone = firstLink.cloneNode(true);
+                    tsClone.className = "chapter-ts";
+                    var parentStrong = firstLink.parentElement;
+                    firstLink.remove();
+                    if (parentStrong && parentStrong.tagName === "STRONG") {
+                      if (parentStrong.firstChild && parentStrong.firstChild.nodeType === 3) {
+                        parentStrong.firstChild.nodeValue = parentStrong.firstChild.nodeValue.replace(/^\s+/, "");
+                      }
+                      if (!parentStrong.textContent.trim()) {
+                        parentStrong.remove();
+                      }
+                    }
+                    var bodyWrap = document.createElement("div");
+                    bodyWrap.className = "chapter-body";
+                    while (li.firstChild) bodyWrap.appendChild(li.firstChild);
+                    li.className = "chapter-item";
+                    li.appendChild(tsClone);
+                    li.appendChild(bodyWrap);
+                  }
+                }
+                if (hasChapters) sib.classList.add("chapter-list");
+                if (!sib.children.length) {
+                  var emptyUl = sib;
+                  sib = sib.nextElementSibling;
+                  emptyUl.remove();
+                  continue;
+                }
+              }
+              sib = sib.nextElementSibling;
+            }
           }
         } else if (el.tagName === "H3" && el.textContent.trim() === "원문 메모") {
           var memoBox = document.createElement("div");
